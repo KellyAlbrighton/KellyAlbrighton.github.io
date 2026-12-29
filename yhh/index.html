@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; media-src blob:; frame-src blob:; connect-src wss://broker.emqx.io:8084; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="version" content="Alpha-11229c-1">
+<meta name="version" content="Alpha-11230a">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>圆乎乎</title>
 <meta name="apple-mobile-web-app-title" content="圆乎乎">
@@ -948,12 +948,14 @@ function parseYhhInvite(raw) {
   if(b64(bytes)!==found[1])return null;
   const hex=(i,j)=>Array.from(bytes.slice(i,j),c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
   let endpoint='emqx';
-  if(bytes.charCodeAt(0)===2&&bytes.length===115){
+  const kind=bytes.charCodeAt(0);
+  if((kind===2||kind===3)&&bytes.length===115){
    const ip=hex(97,113),port=parseInt(hex(113,115),16);
    if(!port||/^(?:0{32}$|0{20}ffff|ff|fe[89ab])/.test(ip))return null;
    endpoint=new URL('https://['+ip.match(/.{4}/g).join(':')+']').hostname+':'+port
   }else if(bytes.charCodeAt(0)!==1||bytes.length!==97)return null;
-  return {endpoint,project:hex(1,17),grant:hex(17,33),pin:hex(33,65).toUpperCase(),secret:b64(bytes.slice(65,97))}
+  // Browsers always use the relay. The native client reads the original invitation.
+  return {endpoint:kind===3?'emqx':endpoint,...(kind===3?{automatic:true}:{}),project:hex(1,17),grant:hex(17,33),pin:hex(33,65).toUpperCase(),secret:b64(bytes.slice(65,97))}
  }catch{return null}
 }
 
@@ -1350,8 +1352,8 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
     clearTimeout(deadline);waiting=true;last=Date.now();disconnected=0;
     if(!confirming)confirming=last;
     if(challenge!==msg.value){challenge=state.challenge=msg.value;notify('申请已获接受，正在确认连接…');publish()}
-   }else if(msg.status==='joined'&&challenge&&/^[\w-]{130}$/.test(msg.value)){
-    stop();attempts.clear();complete(msg.value)
+   }else if(msg.status==='joined'&&challenge&&/^(?:[\w-]{130}|[\w-]{154})$/.test(msg.value)){
+    stop();attempts.clear();complete(typeof msg.universal==='string'&&/^[\w-]{154}$/.test(msg.universal)?msg.universal:msg.value)
    }else if(msg.status==='rejected')end('申请已被拒绝。');
    else if(msg.status==='expired')end('本次邀请已失效，请重新申请。');
    else if(msg.status==='invalid')end(msg.value.slice(0,80));
@@ -2611,7 +2613,7 @@ function settings(){
  ${input('每日写作目标（字）','goal',prefs.goal,'','type="number" required min="1" max="99999"')}
  <label class="check"><input type="checkbox" name="smart" ${prefs.smart?'checked':''}>已知人物名补全，回车识别「人物：对白」</label>
  <label class="check"><input type="checkbox" name="pics" ${prefs.pics?'checked':''}>在场景列表显示插图</label>
- <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Alpha 11229c-1</small></div>`,d=>{
+ <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Alpha 11230a</small></div>`,d=>{
   Object.assign(prefs,{theme:d.theme,goal:+d.goal,smart:!!d.smart,pics:!!d.pics});applyPrefs();counts();renderSide();schedule()
  },'保存设置')
 }
@@ -2965,7 +2967,7 @@ function updateModes(){
 function sampleDialog(){workDialog(null,true,true)}
 function localWorkSamples(){return []}
 function localSampleProject(){throw Error('请从服务器载入示例')}
-function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Alpha 11229c-1 · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
+function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Alpha 11230a · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
 function parseWork(raw,name,kind,sample=false,names=[]){
  if(kind==='film'){const parsed=normalize(Formats.parse(raw,name,names));parsed.people=Array.from(new Set(parsed.scenes.flatMap(s=>s.blocks.filter(b=>b.type==='character'&&b.text.trim()).map(roleOf)))).map(name=>({id:uid(),name,note:''}));return parsed}
  const title=name.replace(/\.[^.]+$/,'').trim()||'未命名作品',p=makeProject(title);
@@ -4196,7 +4198,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   startProject(q);markStatus()
  };
  const relay=c=>c?.endpoint==='emqx';
- const route=c=>relay(c)?'EMQX 中转':'IPv6 直连';
+ const route=c=>c.automatic?'自动连接':relay(c)?'EMQX 中转':'IPv6 直连';
  const ipv6=/^\[[a-fA-F0-9:]+\]:\d{1,5}$/;
  window.directRoute=()=>session()?.state==='online'?route(session()):'离线';
  const errors={
@@ -4213,13 +4215,20 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   conflict:'无法安全合并，已保留本机稿和服务器稿。请重新打开并对照。',
   full:'本作品最多 8 人同时在线，请稍后重试。',limit:'操作太频繁，请稍后重试。',
   blocked:'Windows 拒绝了套接字访问 (10013)。请检查网络过滤和防火墙策略。',
-  route:'当前网络无法通过 IPv6 直连。请向管理员索取中转邀请。',
+  route:'当前网络无法直连。请向服务器管理员索取新版通用邀请。',
   refused:'目标拒绝连接。请核对服务是否启动、监听地址及端口。',
   relay:'暂时联系不上 EMQX 中转或作品所在的电脑。请检查网络，确认服务器已启动后重试。',
   offline:'连接已中断或超时。请核对服务器地址、入站放行和网络路径。'
  };
  let cards=[],joining=null,issue='';
- const send=(op,params={},l=session())=>bridge.postMessage({type:'direct',op,ticket:l?.ticket||'',...params});
+ const send=(op,params={},l=session())=>{
+  if(op==='open'&&DESKTOP&&!params.endpoint){
+   const known=params.invite?parseYhhInvite(params.invite):cards.find(c=>c.grant===params.grant);
+   if(known&&!known.automatic&&known.endpoint!=='emqx'&&known.pin===YHH_REQUEST_HOST.pin)
+    params={...params,legacyHome:known.pin}
+  }
+  bridge.postMessage({type:'direct',op,ticket:l?.ticket||'',...params})
+ };
  const unpack=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
  function encode(buf){
   let raw='';for(let i=0;i<buf.length;i+=16384)raw+=String.fromCharCode(...buf.subarray(i,i+16384));
@@ -4349,10 +4358,14 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  window.directPanel=panel;
   function reconnect(l){
   if(l!==session())return;
-  clearTimeout(l.retry);send('close',{},l);l.state='connecting';l.error='';l.ticket=uid();l.flight=null;l.single=null;l.queue=[];
-  l.peers.clear();l.paint();send('open',{grant:l.grant,target:l.switchTarget||l.wireId,previous:l.session},l)
+  clearTimeout(l.deadline);clearTimeout(l.retry);send('close',{},l);l.state='connecting';l.error='';l.ticket=uid();l.flight=null;l.single=null;l.queue=[];
+  l.peers.clear();l.paint();send('open',{grant:l.grant,target:l.switchTarget||l.wireId,previous:l.session,relayFirst:l.relayFirst?1:0},l);l.relayFirst=false
  }
  function broken(l,m){
+  if(m.code==='failover'){
+   l.relayFirst=true;
+   schedule();flush();reconnect(l);return
+  }
   if(m.code==='scope'&&l.spaces&&!l.lobby&&!l.switchTarget){
    toast('共享已结束，正在返回我的空间。',4500);switchTo(l,lobbyId,true);return
   }
@@ -5989,10 +6002,18 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   busy(false);field.value='';status(errors[reason]||errors.denied);
   field.focus()
  }
- function check(raw){
+ // Only the server already configured for join requests has opted in to
+ // accepting its old, direct-only authorizations through the relay.
+ function browserCard(raw){
   const card=parseYhhInvite(raw);
+  if(card && card.endpoint!=='emqx' && card.pin===YHH_REQUEST_HOST.pin)
+   return {...card,endpoint:'emqx'};
+  return card
+ }
+ function check(raw){
+  const card=browserCard(raw);
   if(!card){status('请填写有效的服务器邀请码或邀请链接。');return}
-  if(card.endpoint!=='emqx'){status('IPv6 直连仅支持客户端。请向服务器管理员索取中转邀请。');return}
+  if(card.endpoint!=='emqx'){status('仅Windows版可直连。请使用新版服务器的通用邀请。');return}
   return card
  }
  async function resumeDevice(){
@@ -6003,7 +6024,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   try{
    const code=await deviceAccess.read(ref);
    if(!active()){if(seq===attempt&&!current&&!entered&&!closing)busy(false);return}
-   const card=parseYhhInvite(code);
+   const card=browserCard(code);
    if(!card||card.endpoint!=='emqx'){
     forget(ref);busy(false);status('已保存的邀请不可用，请重新验证。');return
    }
