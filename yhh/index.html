@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; media-src blob:; frame-src blob:; connect-src wss://broker.emqx.io:8084; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="version" content="Alpha-11229a">
+<meta name="version" content="Alpha-11229b">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>圆乎乎</title>
 <meta name="apple-mobile-web-app-title" content="圆乎乎">
@@ -438,18 +438,46 @@ dialog:has(#shelfPanel) #toast{position:absolute;top:auto;bottom:12px;min-width:
 
 /* Shared controls; project format is independent of personal display scale. */
 #app [hidden],#toolbar [hidden]{display:none!important}
-#sampleShelf{margin:0 16px 6px;min-height:34px;flex:none;padding:0 12px;color:var(--text);font-size:13px}
-#sampleShelf .i:first-child,.sampleList .i:first-child{color:var(--rose)}
-.workChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+#newWork{margin:0 16px 6px;min-height:38px;flex:none;padding:0 12px;color:var(--text);font-size:14px}
+#newWork .i:first-child{color:var(--rose)}
+.workChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .workChoices label{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:16px 3px;font-size:14px;position:relative}
-.workChoices input{opacity:0;position:absolute;width:1px}
+.workChoices label input,.workToggle label input{opacity:0;position:absolute;width:1px;height:1px}
 .workChoices label:has(:checked){background:var(--soft);color:var(--rose);border-color:var(--edge);font-weight:600}
 .workChoices label:focus-within{outline:2px solid var(--pink)}
 #dialog details{padding:10px 0 5px;border-top:1px solid var(--line)}
 #dialog summary{color:var(--rose);font-size:14px;cursor:pointer;line-height:2}
 #dialog details[open] summary{margin-bottom:10px}
 #creditFold .fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.sampleList button>span:nth-last-child(2){font-size:12px;color:var(--rose)}
+.workSource{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:12px;background:var(--desk);padding:4px}
+.workSource button{min-height:36px;color:var(--muted)}
+.workSource button[aria-pressed=true]{background:var(--chrome);box-shadow:0 1px 5px #563e4020;color:var(--ink);font-weight:600}
+.workDest{display:grid;gap:9px;margin:14px 0 18px}
+.workDest small{line-height:1.65}
+.workLine{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--text)}
+.workToggle{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.workToggle label{display:grid;place-items:center;position:relative;min-width:76px;border:1px solid var(--line);border-radius:8px;min-height:34px;cursor:pointer}
+.workToggle label:has(:checked){color:var(--rose);background:var(--soft);border-color:var(--edge);font-weight:600}
+.workToggle label:has(:focus-visible){outline:2px solid var(--pink)}
+.workLine select[name=publicRole]{width:157px;font-size:13px;padding:6px 9px}
+.workFeedback:not(:empty){padding-top:8px;font-size:13px;color:var(--rose)}
+.sampleList{display:grid;gap:4px}
+.sampleList button{gap:13px;padding:8px 10px;justify-content:start;min-width:0}
+.sampleList button .rowtext{flex:1;min-width:0;text-align:left}
+.sampleList button .rowtext small{margin-top:2px}
+.sampleList button>.i{color:var(--muted)}
+.sampleBadge{display:grid;place-items:center;border-radius:11px;width:39px;height:39px;background:var(--goal);color:var(--rose);flex:none}
+@media(max-width:550px){
+ .workSource button{min-height:40px;font-size:13px;padding:0 4px}
+ .workLine,.workToggle{gap:6px}
+ .workToggle label{min-height:36px;min-width:68px}
+ .workLine select[name=publicRole]{width:142px}
+ .workDest{margin:12px 0;gap:7px}
+ .workChoices{gap:8px}
+ .workChoices label{padding:10px 3px}
+ #workFields input:not([type=radio]),#workFields textarea{font-size:16px}
+ .sampleList button{padding:7px 3px;gap:10px}
+}
 .draftPreview{max-height:33vh;overflow:auto;background:var(--desk);padding:12px 18px;line-height:1.7;border-radius:10px}
 .draftPreview p{white-space:pre-wrap;font-size:13px}
 #toolbar{padding-inline:clamp(10px,1.5vw,26px)}
@@ -796,6 +824,62 @@ body[data-locking] *{visibility:hidden!important}
  #mnDate{font-size:11px}
  #app[data-kind=memo] #heading .mnBar button{padding:0 4px}
 }
+
+#joinRequest{box-sizing:border-box;width:min(408px,calc(100vw - 30px));max-height:calc(100dvh - 28px);margin:auto;padding:24px;overflow:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);color:var(--text);background:var(--paper)}
+#joinRequest::backdrop{background:#35242c55}
+#joinRequest h2{margin:0 0 20px;font-size:19px;color:var(--ink)}
+#joinRequest label{display:block;font-weight:600;margin:0 0 7px}
+#joinRequest input{width:100%;height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);outline:none;font-size:16px;user-select:text}
+#joinRequest input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #c4748d1a}
+#joinFeedback{min-height:32px;padding-top:6px;font-size:13px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+#joinRequest .joinError{color:#b23352}
+.dark #joinRequest .joinError{color:#ff99ae}
+#joinRequest .joinActions{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:8px}
+#joinRequest button{height:40px;padding:0 16px;border-radius:10px;white-space:nowrap}
+#joinSend{background:var(--btn);color:white;font-weight:600}
+
+#entryGate [hidden],.spaceActions[hidden],#memberIdentity[hidden],#adminConsole[hidden],#offlineApply[hidden]{display:none!important}
+#entryGate #gateApply,#entryGate #profileJoin,#entryGate #profileCancel{width:100%;display:block;border-radius:11px;font-size:15px;min-height:44px;margin-top:10px;cursor:pointer;font-weight:600;color:#95455e;background:#faedf0}
+#entryGate #profileJoin{background:#b95370;color:white;margin-top:0}
+#entryGate #profileCancel{background:transparent}
+.profileError,#spaceFeedback{font-size:12px;color:#b83c54;line-height:1.5;min-height:20px;padding:3px 1px}
+#memberIdentity,#adminConsole{color:var(--rose);font-size:13px;font-weight:600;max-width:176px;text-overflow:ellipsis;display:block;white-space:nowrap;overflow:hidden}
+#adminConsole{background:var(--soft);padding-inline:9px}
+#offlineApply{font-size:13px;display:flex;align-items:center;gap:9px;margin:3px 14px;padding:11px 12px;text-align:left;border-radius:10px;flex:none}
+#offlineApply:hover{background:var(--soft);color:var(--rose)}
+.spaceActions,#personRights,.adminInvite{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#memberTools h3{margin:0 0 8px;font-size:15px}
+#memberTools section{padding:14px;background:var(--soft);border-radius:13px}
+#memberTools select{max-width:100%;width:auto;min-width:80px;border-radius:9px;font-size:13px}
+#memberTools #manageWork,#memberTools #managePerson{width:100%;margin-bottom:12px}
+#personRights label{display:flex;align-items:center;gap:4px;font-size:13px;padding:5px 3px}
+#personRights input{width:16px;height:16px;accent-color:var(--rose)}
+.adminInvite{align-items:flex-end}
+.adminInvite .field{flex:1;min-width:130px;margin:10px 0 0}
+#withdrawMember{color:#b84052}
+#webLanding{display:none}
+#app.webLobby main>*:not(#webLanding),#app.webLobby aside,#app.webLobby .head>*:not(#modeSwitch,#memberIdentity,#adminConsole,#collab,#aiButton,.gap){display:none!important}
+#app.webLobby main{grid-column:1/-1;display:flex;align-items:center;justify-content:center}
+#app.webLobby #webLanding{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:230px;text-align:center;padding:28px}
+#webLanding h2{margin:0;font-size:24px;font-family:var(--serif)}
+#webLanding p{line-height:1.75;margin:0;font-size:14px}
+#webLanding button{padding:10px 20px;border-radius:10px}
+#webLanding img{width:86px}
+#webLanding .spaceActions{justify-content:center}
+@media(max-width:1220px){#memberIdentity{max-width:110px}.head:has(#memberIdentity:not([hidden])) [data-do=focus] span{display:none}}
+@media(max-width:850px){#memberIdentity{max-width:96px}#app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) [data-do=focus],#app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) [data-do=history]{display:none!important}#adminConsole{font-size:12px}}
+@media(max-width:600px){#memberIdentity:not([hidden]){display:block!important;max-width:78px;font-size:12px;padding:2px}#adminConsole:not([hidden]){display:block!important;padding:4px;font-size:12px}#app.webLobby .head{flex-wrap:wrap}#app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) #referencesButton{display:none}#app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) .projectTitle{min-width:0;flex-shrink:1}}
+
+.adminInvite[hidden],#aiTabs button[hidden]{display:none!important}
+@media(max-width:600px){
+ #app.webLobby .head>#collab span{display:inline}
+ #app.webLobby .head>#collab{width:auto;gap:4px;padding:5px 9px}
+ #app.webLobby .head>#collab:before{display:none}
+ #app.webLobby .head>.gap{flex:1}
+ #app:not(.webLobby) .head:has(#adminConsole:not([hidden]),#aiButton:not([hidden])) #memberIdentity{max-width:64px}
+ #app:not(.webLobby) .head:has(#adminConsole:not([hidden]),#aiButton:not([hidden])) [data-do=search]{display:none}
+ #app:not(.webLobby) .head:has(#adminConsole:not([hidden])):has(#aiButton:not([hidden])){overflow-x:auto}
+}
 </style><style id="printStyle"></style></head>
 <body><section id="entryGate" aria-labelledby="gateTitle">
  <div class="welcomeCard">
@@ -809,7 +893,15 @@ body[data-locking] *{visibility:hidden!important}
    <button id="gateJoin" type="submit" disabled>验证并进入</button>
    <button id="cancelCheck" type="button" hidden>取消验证</button>
   </form>
-  <p id="privateNote">仅限受邀成员 · 通过服务器验证后打开作品</p>
+  <button id="gateApply" type="button" disabled>申请加入服务器</button>
+  <form id="profileForm" hidden autocomplete="off">
+   <label for="firstName">用户名</label>
+   <input id="firstName" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="profileError">
+   <div id="profileError" class="profileError" role="alert"></div>
+   <button type="submit" id="profileJoin">进入</button>
+   <button type="button" id="profileCancel">取消</button>
+  </form>
+  <p id="privateNote">通过服务器验证后才能打开作品</p>
   <noscript>请启用 JavaScript 后验证邀请。</noscript>
  </div>
 </section>
@@ -1006,7 +1098,7 @@ const utf=s=>enc.encode(s),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).
         if(bytes.length!==32)throw Error();
         [this.outKey,this.inKey]=await Promise.all([this.key(bytes,'c2s','encrypt'),this.key(bytes,'s2c','decrypt')]);
         const {project,grant,secret}=this.card;
-        this.message({op:'open',version:1,schema:2,project,grant,secret,spaces:1,target:this.card.target||"",previous:this.card.previous||""});return
+        this.message({op:'open',version:1,schema:2,project,grant,secret,spaces:1,profile:1,target:this.card.target||"",previous:this.card.previous||""});return
       }
       // Allocate at most one declared frame at a time, even for multi-MiB manuscripts.
       let pos=0;
@@ -1025,7 +1117,7 @@ const utf=s=>enc.encode(s),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).
         this.frame=null;
         const value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(plain));
         this.deadline=Date.now()+65000;
-        if(value.op==='welcome')this.ready=true;
+        if(value.op==='welcome'||value.op==='nameRequired')this.ready=true;
         if(value.op!=='pong')await this.deliver(value)
       }
     }
@@ -1112,9 +1204,206 @@ async function unlockedStore(card){
  return store
 }
 
+const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB1FE42ED285C1CC2","n":"sSPOk5XxFZZ7YFwmuE1Yzv7DBJvLhaCDWSQmBPxCBBFs-ZPkG2Fautw_dHQMKaNqoQgD0SXqzB6F8JV8c3vjB1RDSWUO9MWT2AG8ndmRhzH886tmwdtBtEC0yJulf5PfVPNVpV0DkCC8h59rovmAx1D5Cok6B4bsqo5l11ufhZySlnq9pj15J8SaVvgofRaiNg5lBkfJzkczC8agFyYxHuz7sT4ZNSLdlNMz8gqNfbQ4bb7toSGNFd1MX05engYJhRjommwfMUMhjBlHUgQsDzF7ZRS4zF3aEOyBMiTJbQtLXLTowdY15BC3nvoijC3cuONDgmCyFjATS-kdMtoN1jzpMdNxm6K8BQeMrnDxK2iqqHT3GtlXVz5zrC2ctXd2NJSPkccQo6jPUyT_kXjfAC7RtT7lwB0Tmrt1vPjOYL539Aj8F2TXVLmllcweKWD9dZXyGUBlz-IhLP_XWGvvxxke7XvpB0ORBKRqgewqbKTXBjH_pL3lRObxfc-zHFxN","e":"AQAB"};
+;(()=>{
+ 'use strict';
+ // Each attempt has its own in-memory response key. Neither topic nor username
+ // is a credential. This transport is only created on an explicit submission.
+ const encode=new TextEncoder(),decode=new TextDecoder('utf-8',{fatal:true});
+ const utf=s=>encode.encode(s);
+ const rand=n=>crypto.getRandomValues(new Uint8Array(n));
+ const hex=buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
+ const token=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const digest=s=>crypto.subtle.digest('SHA-256',utf(s));
+ function join(...parts){
+  const b=new Uint8Array(parts.reduce((s,p)=>s+p.length,0));let pos=0;
+  for(const p of parts){b.set(p,pos);pos+=p.length}
+  return b
+ }
+ function field(s){
+  const b=utf(s);return join([b.length>>8,b.length&255],b)
+ }
+ function packet(op,...parts){
+  const size=parts.reduce((n,p)=>n+p.length,0);
+  return join(size<128?[op,size]:[op,128+(size&127),size>>7],...parts)
+ }
+ function nameError(text){
+  if(!/^[\p{L}\p{Nd}_ ]*$/u.test(text))return '只能使用汉字、字母、数字、空格和下划线。';
+  const n=[...text].length;
+  return n<2||n>24?'用户名须为 2–24 个字符。':''
+ }
+ const notDelivered='暂未确认送达。请确认服务器在线后重试。';
+ // Retry a lost receipt or resume waiting in the same tab without creating
+ // another approval row. Never put this temporary secret in Web Storage.
+ const attempts=new Map();
+ function connect(source,name,notify,fail,complete){
+  const lookup=source+'|'+name;
+  const state=attempts.get(lookup)||{id:hex(rand(16)),secret:token(rand(32)),challenge:'',waiting:false};
+  attempts.delete(lookup);attempts.set(lookup,state);
+  if(attempts.size>8)attempts.delete(attempts.keys().next().value);
+  const {id,secret}=state,reply=field('yuanhuhu/join/1/c/'+id);
+  let host,rsa,key,dest,ws,stopped=false,waiting=state.waiting,challenge=state.challenge,rx=Promise.resolve(),pending=0;
+  let timer,retry,deadline,phase=0,tail=new Uint8Array(0),last=0,disconnected=0,confirming=0;
+  function disconnect(){
+   clearTimeout(retry);clearInterval(timer);
+   const old=ws;ws=null;
+   if(old){old.onmessage=old.onerror=old.onclose=old.onopen=null;try{old.close()}catch{}}
+  }
+  function stop(){stopped=true;disconnect();clearTimeout(deadline)}
+  function end(msg){if(stopped)return;stop();fail(msg)}
+  function offline(){
+   if(stopped)return;
+   disconnect();
+   if(!disconnected)disconnected=Date.now();
+   if(waiting)notify('申请已送达，正在重新连接…');
+   retry=setTimeout(open,2400)
+  }
+  function send(b){
+   try{if(ws?.readyState===1)ws.send(b)}catch{offline()}
+  }
+  async function publish(){
+   const socket=ws;
+   if(stopped||phase!==2||!socket)return;
+   const msg=['YHH-JOIN-1',challenge?'confirm':waiting?'poll':'apply',id,Date.now(),secret,source,challenge||name].join('|');
+   try{
+    const enc=await crypto.subtle.encrypt({name:'RSA-OAEP'},rsa,utf(msg));
+    if(!stopped&&socket===ws)send(packet(48,dest,new Uint8Array(enc)))
+   }catch{end('无法发送申请，请检查服务器设置。')}
+  }
+  async function receive(b){
+   if(stopped)return;
+   let msg;
+   try{
+    const aes=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:b.slice(0,32),
+     info:utf('yhh/join/1/s2c/'+id)},key,{name:'AES-GCM',length:256},false,['decrypt']);
+    const iv=new Uint8Array(12);iv[11]=1;
+    msg=JSON.parse(decode.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},aes,b.slice(32))))
+   }catch{return}
+   if(stopped||msg?.id!==id||typeof msg.value!=='string')return;
+   if(['joined','rejected','expired','invalid'].includes(msg.status))attempts.delete(lookup);
+   if(msg.status==='pending'&&!challenge){
+    clearTimeout(deadline);waiting=state.waiting=true;last=Date.now();disconnected=0;
+    notify('已送达，等待审批。请保持此窗口开启。')
+   }else if(msg.status==='challenge'&&/^[\w-]{43}$/.test(msg.value)){
+    clearTimeout(deadline);waiting=true;last=Date.now();disconnected=0;
+    if(!confirming)confirming=last;
+    if(challenge!==msg.value){challenge=state.challenge=msg.value;notify('申请已获接受，正在确认连接…');publish()}
+   }else if(msg.status==='joined'&&challenge&&/^[\w-]{130}$/.test(msg.value)){
+    stop();attempts.clear();complete(msg.value)
+   }else if(msg.status==='rejected')end('申请已被拒绝。');
+   else if(msg.status==='expired')end('本次邀请已失效，请重新申请。');
+   else if(msg.status==='invalid')end(msg.value.slice(0,80));
+   else if(msg.status==='busy')end('申请较多，请稍后再试。');
+   else if(msg.status==='unsaved')end('服务器未能保存申请，请稍后再试。')
+  }
+  function read(op,b){
+   if(phase===0){
+    if(op!==32||b.length!==2||b[0]||b[1])throw Error();
+    phase=1;send(packet(130,[0,1],reply,[0]));return
+   }
+   if(phase===1){
+    if(op===144&&b.length===3&&!b[0]&&b[1]===1&&!b[2]){phase=2;publish()}
+    return
+   }
+   if(op!==48||b.length<reply.length+50||b.length>reply.length+1024||pending>=10||reply.some((v,i)=>v!==b[i]))return;
+   const body=b.slice(reply.length);
+   pending++;rx=rx.then(()=>receive(body)).catch(()=>{}).finally(()=>pending--)
+  }
+  function frame(data){
+   if(!(data instanceof ArrayBuffer)||data.byteLength>65536)throw Error();
+   const bytes=join(tail,new Uint8Array(data));
+   let i=0;
+   while(i+1<bytes.length){
+    const op=bytes[i];let n=bytes[i+1],head=i+2;
+    if(n&128){
+     if(head===bytes.length)break;
+     if(bytes[head]&128)throw Error();
+     n=n-128+bytes[head++]*128
+    }
+    if(n>4096)throw Error();
+    if(head+n>bytes.length)break;
+    read(op,bytes.subarray(head,head+n));i=head+n
+   }
+   tail=bytes.slice(i)
+  }
+  function open(){
+   if(stopped)return;
+   if(disconnected&&Date.now()-disconnected>90000)return end('连接中断，未能确认审批结果。请联系服务器所有者。');
+   phase=0;tail=new Uint8Array(0);last=Date.now();let sent=last;
+   try{
+    const socket=ws=new WebSocket('wss://broker.emqx.io:8084/mqtt','mqtt');
+    socket.binaryType='arraybuffer';
+    socket.onopen=()=>send(packet(16,field('MQTT'),[4,2,0,45],field(token(rand(15)))));
+    socket.onmessage=e=>{try{frame(e.data)}catch{offline()}};
+    socket.onerror=socket.onclose=offline;
+    timer=setInterval(()=>{
+     const now=Date.now();
+     if(confirming&&now-confirming>75000)return end('未能确认连接结果，请联系服务器所有者。');
+     if(now-last>(phase===2?30000:9000))return offline();
+     if(phase===2&&now-sent>=(waiting&&!challenge?11000:3200)){sent=now;publish()}
+    },500)
+   }catch{offline()}
+  }
+  async function setup(){
+   host=YHH_REQUEST_HOST;
+   if(!/^[0-9A-F]{64}$/.test(host.pin))throw Error();
+   rsa=await crypto.subtle.importKey('jwk',{kty:'RSA',n:host.n,e:host.e},{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+   key=await crypto.subtle.importKey('raw',await digest(secret),'HKDF',false,['deriveKey']);
+   dest=field('yuanhuhu/join/1/s/'+hex(await digest('join/'+host.pin)).toUpperCase());
+   open()
+  }
+  deadline=setTimeout(()=>end(notDelivered),16000);
+  setup().catch(()=>end('申请通道暂不可用，请改用服务器邀请。'));
+  return stop
+ }
+ window.openJoinRequest=(source,onJoin)=>{
+  if(document.getElementById('joinRequest')||!['web','desktop'].includes(source))return;
+  const dialog=document.createElement('dialog');
+  dialog.id='joinRequest';dialog.setAttribute('aria-labelledby','joinHeading');
+  dialog.innerHTML='<form autocomplete="off"><h2 id="joinHeading">申请加入服务器</h2>'+
+   '<label for="joinName">用户名</label><input id="joinName" name="nickname" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="joinFeedback">'+
+   '<div id="joinFeedback" aria-live="polite"></div><div class="joinActions"><button type="button" id="joinCancel">取消</button>'+
+   '<button type="submit" id="joinSend">发送申请</button></div></form>';
+  const $=id=>dialog.querySelector('#'+id);
+  const form=dialog.querySelector('form'),input=$('joinName'),submit=$('joinSend'),cancel=$('joinCancel'),info=$('joinFeedback');
+  let stop;
+  const message=(msg,error=false)=>{
+   input.setAttribute('aria-invalid',String(error));info.classList.toggle('joinError',error);info.textContent=msg
+  };
+  const busy=on=>{submit.disabled=input.disabled=on;cancel.textContent=on?'停止等待':'取消';submit.textContent=on?'等待回复':'发送申请'};
+  input.oninput=()=>message('');
+  dialog.onkeydown=e=>e.stopPropagation();
+  dialog.addEventListener('close',()=>{stop?.();dialog.remove()},{once:true});
+  cancel.onclick=()=>{stop?.();dialog.close()};
+  form.onsubmit=e=>{
+   e.preventDefault();
+   if(submit.disabled)return;
+   const name=input.value.replace(/^ +| +$/g,''),invalid=nameError(name);
+   if(invalid){message(invalid,true);input.focus();return}
+   if(!window.crypto?.subtle){message('请使用支持安全连接的新版浏览器。',true);return}
+   busy(true);message('正在发送申请…');
+   stop=connect(source,name,message,reason=>{busy(false);message(reason,true);input.focus()},code=>{
+    if(!dialog.open||!dialog.isConnected)return;
+    dialog.close();onJoin(code)
+   })
+  };
+  document.body.append(dialog);
+  dialog.showModal();input.focus()
+ };
+})();
+
+// A member's display name and authorized shelves come only from the server.
+// Member references never double as invitations. No administrator notes here.
+function profileIssue(name){
+ const s=name.replace(/^ +| +$/g,'');
+ if(Array.from(s).length<2||Array.from(s).length>24)return '用户名须为 2–24 个字符。';
+ if(/[^\p{L}\p{Nd} _]/u.test(s))return '只能使用汉字、字母、数字、空格和下划线。';
+ return ''
+}
+
 function mountEditor(boot){
  const frame=document.createElement('template');
- frame.innerHTML="\n<div id=\"app\">\n<header>\n<div class=\"brand\"><button data-do=\"workspace\" title=\"我的空间\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA3OCI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYwNDMzZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNCI+CjxwYXRoIGZpbGw9IiNmZmZhZjEiIGQ9Ik0xMSAzOFE3IDggMTQgOFEyMCA3IDI5IDE4UTM3IDE2IDQ1IDE4UTU2IDUgNjEgOFE2NCAxMCA2MyAzM0M3MyA0OCA2MCA2NSAzOCA2NUMxMyA2NSAyIDU0IDExIDM4WiIvPgo8cGF0aCBmaWxsPSIjZWZhY2FjIiBzdHJva2U9Im5vbmUiIGQ9Ik0xNSAyN0wxNSAxNEwyNCAyMlpNNTEgMjFMNTkgMTRMNTkgMjdaIi8+CjxwYXRoIGQ9Ik0zMSAxOWwxIDVtNi02djZtNi01LTEgNSIgc3Ryb2tlPSIjZDQ5NTc3IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTI0IDM3djJtMjQtMnYyIiBzdHJva2Utd2lkdGg9IjQuMiIvPgo8cGF0aCBkPSJNMzMgNDFRMzYgNDUgMzkgNDFtLTMgMXYyIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8ZWxsaXBzZSBjeD0iMTkiIGN5PSI0NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZjNiMmFlIiBzdHJva2U9Im5vbmUiLz48ZWxsaXBzZSBjeD0iNTIiIGN5PSI0NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZjNiMmFlIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExIDQybC03LTJtNyA3LTYgMm01Ni03IDYtMW0tNiA2IDYgMiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPHBhdGggZD0iTTEzIDUwUTI2IDQ3IDM2IDU0UTQ3IDQ3IDYwIDUwTDU4IDY5UTQ1IDY2IDM2IDcyUTI1IDY2IDE0IDY5WiIgZmlsbD0iI2VjYTVhOSIvPgo8cGF0aCBkPSJNMzYgNTR2MTYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxwYXRoIGZpbGw9IiNmZmZhZjEiIGQ9Ik0xNSA0OWMtNy0xLTkgMTAtMiAxMnMxMi0xMCAyLTEyem00MCAwYzctMiAxMSA4IDUgMTFzLTEyLTgtNS0xMXoiIHN0cm9rZS13aWR0aD0iMi45Ii8+CjxwYXRoIHN0cm9rZT0ibm9uZSIgZmlsbD0iI2ZmZjZlZiIgZD0iTTM5IDU5cTEtNSA0LTN0LTQgOHEtNi0zLTUtNnQ1IDEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcgMSkiLz4KPC9nPgo8L3N2Zz4NCg==\" alt=\"\"><strong>圆乎乎创作小窝</strong></button><button data-do=\"side\" title=\"收起侧栏  Ctrl + B\"><svg class=\"i sidebar\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3.5h14Q22 3.5 22 6.5v11q0 3-3 3H5q-3 0-3-3v-11q0-3 3-3ZM9 4v16\"/></svg></button></div>\n<div class=\"head\">\n<button class=\"showSide\" data-do=\"side\" title=\"展开侧栏  Ctrl + B\"><svg class=\"i sidebar\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3.5h14Q22 3.5 22 6.5v11q0 3-3 3H5q-3 0-3-3v-11q0-3 3-3ZM9 4v16\"/></svg></button>\n<button class=\"projectTitle\" data-do=\"projectMenu\" title=\"作品菜单\"><span id=\"projectTitle\"></span><svg class=\"i down\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>\n<button id=\"saved\" data-do=\"save\" title=\"保存  Ctrl + S\"></button><div class=\"gap\"></div>\n<button id=\"referencesButton\" title=\"关联索引\" aria-label=\"关联索引\"><svg class=\"i link\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 14.5l5-5m-7 2L5 14a4.2 4.2 0 1 0 6 6l3-3a4.2 4.2 0 0 0-.4-6.3M16.5 12.5L19 10a4.2 4.2 0 1 0-6-6l-3 3a4.2 4.2 0 0 0 .4 6.3\"/></svg></button>\n<button data-do=\"find\" title=\"查找与替换  Ctrl + F\"><svg class=\"i search\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5\"/></svg></button>\n<button data-do=\"history\" title=\"版本记录\"><svg class=\"i history\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 5v5h5M3.5 10a9 9 0 1 1 1.5 8M12 7v5l3 2\"/></svg></button>\n<i class=\"vr\"></i>\n<button id=\"modeSwitch\" type=\"button\" hidden><i></i><span>离线模式</span><small hidden></small></button>\n<button data-do=\"collaborate\" id=\"collab\" title=\"查看协作状态\"><svg class=\"i people\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 21v-2a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3.5a4 4 0 0 1 0 7.4M18.5 14.5q4 1 4 5V21\"/></svg><span>协作</span></button>\n<button data-do=\"focus\" title=\"专注模式  F8\"><svg class=\"i focus\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3H5Q3 3 3 5v3M16 3h3q2 0 2 2v3M21 16v3q0 2-2 2h-3M3 16v3q0 2 2 2h3\"/></svg><span>专注</span></button>\n<button class=\"primary export\" data-do=\"export\"><svg class=\"i export\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V3m-5 5 5-5 5 5M4 13v5q0 2 2 2h12q2 0 2-2v-5\"/></svg>导出</button>\n<button data-do=\"settings\" title=\"写作设置\"><svg class=\"i settings\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4.5 10 2h4l1 2.5 2 .9 2.6-.8 2 3.5-1.8 2 .1 3.5 1.8 2-2 3.5-2.6-.5-2 .9L14 22h-4l-1-2.5-2-.9-2.6.5-2-3.5 1.8-2v-3.5l-1.8-2 2-3.5 2.6.8ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0\"/></svg></button>\n</div></header>\n<aside>\n<nav id=\"tabs\">\n<button data-tab=\"scenes\"><svg class=\"i scenes\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10h18v9q0 2-2 2H5q-2 0-2-2ZM3 10l-1-4q-.2-1.2 1-1.4l15.5-3q1.2-.2 1.6 1l.8 4L3 10ZM7 4l3 4M14 2.6l3 4\"/></svg>场景</button><button data-tab=\"songs\" hidden><svg class=\"i song\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V5l12-3v13M9 9l12-3M9 18a3.5 2.6 0 1 1-7 0 3.5 2.6 0 0 1 7 0ZM21 15a3.5 2.6 0 1 1-7 0 3.5 2.6 0 0 1 7 0Z\"/></svg>曲目</button><button data-tab=\"people\"><svg class=\"i people\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 21v-2a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3.5a4 4 0 0 1 0 7.4M18.5 14.5q4 1 4 5V21\"/></svg>人物</button><button data-tab=\"note\"><svg class=\"i note\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3h14q2 0 2 2v10l-6 6H5q-2 0-2-2V5q0-2 2-2M15 21v-4q0-2 2-2h4M8 8h8M8 12h4\"/></svg>便笺</button>\n</nav>\n<div id=\"memoNav\" hidden></div>\n<div id=\"sideScroll\"></div>\n<button id=\"webSignOut\" type=\"button\">退出并锁定</button>\n<button data-do=\"goal\" id=\"goal\">\n<img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxnIHN0cm9rZT0iI2NhOTA4NCIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNMzMgMzVxMSA2IDYgN3EtNSAxLTYgN3EtMS02LTYtN3E1LTEgNi03WiIgZmlsbD0iI2ZmZTFiMCIvPgo8cGF0aCBkPSJNNzAgOWwxIDQgMyAxLTMgMS0xIDQtMS00LTMtMSAzLTFaIiBmaWxsPSIjZmZlMWIwIi8+CjxwYXRoIGQ9Ik0xNyA1Nmg1bS0yLjUtMi41djVNMTQxIDE2aDVtLTIuNS0yLjV2NSIvPgo8cGF0aCBkPSJNMzcgMjJxLTUtMTIgNS05cTUtNiA4IDBxMiA1LTEzIDkiIGZpbGw9IiNmNWI2YmEiIHRyYW5zZm9ybT0icm90YXRlKC0xMCA0MiAxNSkiLz4KPC9nPgo8cGF0aCBkPSJNOCA4M1E0IDc5IDQ1IDc4SDE0NFExNTIgODIgMTQ2IDg1UTc2IDkyIDggODMiIGZpbGw9IiNlYWM1YjkiIG9wYWNpdHk9Ii42Ii8+CjxnIHN0cm9rZT0iIzc3NTI0YiIgc3Ryb2tlLXdpZHRoPSIyLjMiPgo8cGF0aCBkPSJNMTI1IDc4QzE0OSA3OSAxNTMgNTYgMTQyIDU1QzEyOCA1NCAxNDQgNzIgMTE4IDY4IiBmaWxsPSIjZmZlOGQ2Ii8+CjxwYXRoIGQ9Ik03NiA3NEM4MiA0MiAxMzIgMzEgMTM0IDY0UTEzNyA4NSAxMDUgODJaIiBmaWxsPSIjZmZmOWVkIi8+CjxwYXRoIGQ9Ik0xMDQgNDdxNCAwIDcgMTBtNC0xMnE2IDQgNiAxMW0zLTlxNiAzIDYgOSIgc3Ryb2tlPSIjZWRiMjg3IiBzdHJva2Utd2lkdGg9IjUiLz4KPHBhdGggZD0iTTkzIDQzcTE1IDEzIDkgMjRsNyAxMy0xNS0zLTEtMTAtMTEtOSIgZmlsbD0iI2VjOTM5NCIvPgo8cGF0aCBkPSJNNTAgNDNDNDUgMTAgNDggMTEgNjYgMjdRNzQgMjUgODQgMjdRMTAxIDcgMTAyIDIxTDEwMiA0MkMxMTEgNTcgOTggNjkgNzQgNjhDNDkgNjcgNDAgNTUgNTAgNDNaIiBmaWxsPSIjZmZmYWYwIi8+CjxwYXRoIGQ9Ik01MiAzNGwtMS0xMyAxMCA5bTI4IDAgMTAtOS0xIDEzIiBmaWxsPSIjZjNhY2FiIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY5IDI4bDEgNW01LTV2Nm02LTYtMSA0IiBzdHJva2U9IiNlZmJhOTAiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNNTggNDZxNCA0IDggMG0xNyAwcTQgNCA4LTFtLTIwIDVxMSA0IDQgMSAyIDMgNC0xIiBzdHJva2Utd2lkdGg9IjEuOSIvPgo8cGF0aCBkPSJNNDggNDlsLTctMm02IDYtNiAxbTYxLTUgNi0ybS02IDYgNyAxIiBzdHJva2Utd2lkdGg9IjEuNyIvPgo8ZWxsaXBzZSBjeD0iNTgiIGN5PSI1MyIgcng9IjUiIHJ5PSIyLjYiIGZpbGw9IiNmNmJiYjQiIHN0cm9rZT0ibm9uZSIvPjxlbGxpcHNlIGN4PSI5MCIgY3k9IjUzIiByeD0iNSIgcnk9IjIuNiIgZmlsbD0iI2Y2YmJiNCIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0xNCA3N2wxNy0xNyAyMyAzIDE3LTMgMjEgMTYtMjkgNS05IDFaIiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xNSA3NWwyIDUgMzcgNCA0MC01LTItNC0zOCA1WiIgZmlsbD0iI2VkOTk5ZSIvPgo8cGF0aCBkPSJNMTQgNzZsMTYtMTlxMTMgMCAyNCA2IDgtNSAyMi01bDE2IDE3cS0yNCAxLTM4IDYtMjAtNi00MC01WiIgZmlsbD0iI2ZmZmRmOSIvPgo8cGF0aCBkPSJNNTQgNjN2MTdtLTIzLTE3IDE1IDNtLTE5IDEgMTQgM20yMCAyIDEzLTIiIHN0cm9rZT0iI2Q5YjRhNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0iTTY3IDU2QzU2IDUzIDUyIDY4IDYwIDY5UTcyIDcwIDcyIDYybTE2LTFxLTIgMTAgOSA5dDctMTAiIGZpbGw9IiNmZmZhZjAiLz4KPHBhdGggZD0iTTc3IDc5bDUtNyAzMi0xMCAzIDYtMzEgMTBaIiBmaWxsPSIjZjRiYzcyIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTc3IDc5bDYtNyAyIDZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTEwOSA2NGwyIDUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjwvZz48L3N2Zz4NCg==\" alt=\"\">\n<span class=\"goalLabel\"><svg class=\"i target\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l6-6 1-4m-1 4 4-1\"/></svg>今日目标</span>\n<span id=\"goalText\"></span>\n<span class=\"progress\"><i id=\"progress\"></i></span>\n</button>\n</aside>\n<main>\n<div id=\"toolbar\">\n<button id=\"undo\" data-do=\"undo\" title=\"撤销  Ctrl + Z\"><svg class=\"i undo\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v2\"/></svg></button><button id=\"redo\" data-do=\"redo\" title=\"重做  Ctrl + Y\"><svg class=\"i redo\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m16 5 5 5-5 5M21 10H10a6 6 0 0 0-6 6v2\"/></svg></button><i class=\"vr\"></i>\n<span id=\"typeLabel\">段落格式</span><div id=\"types\" role=\"group\" aria-label=\"段落格式\"></div><div class=\"gap\"></div>\n<button data-do=\"bindRole\" id=\"bindRole\" title=\"为所选文字指定关联人物\"><svg class=\"i link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 14.5l5-5m-7 2L5 14a4.2 4.2 0 1 0 6 6l3-3a4.2 4.2 0 0 0-.4-6.3M16.5 12.5L19 10a4.2 4.2 0 1 0-6-6l-3 3a4.2 4.2 0 0 0 .4 6.3\"/></svg></button>\n<button data-do=\"media\" title=\"关联音频或 PDF 乐谱\"><svg class=\"i audio\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 10v4m4-9v14m4-16v18m4-14v10m4-12v14m4-9v4\"/></svg><span>素材</span></button>\n<button data-do=\"font\" class=\"font\" title=\"整篇格式\"><span id=\"fontName\">格式</span><svg class=\"i down\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>\n</div>\n<div id=\"scroller\">\n<article id=\"paper\">\n<button id=\"ribbon\" data-do=\"bookmark\" title=\"书签\"></button>\n<div id=\"heading\"></div>\n<div id=\"paraGuide\" hidden aria-hidden=\"true\"></div>\n<div id=\"script\" contenteditable=\"true\" spellcheck=\"false\" autocapitalize=\"off\" role=\"textbox\" aria-multiline=\"true\" aria-label=\"作品正文\"></div>\n<div id=\"turn\"></div>\n</article>\n</div>\n<footer>\n<button class=\"summary\" data-do=\"stats\" title=\"作品统计\"><svg class=\"i chart\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20v-6m5 6V9m5 11V4m5 16V11\"/></svg><span id=\"count\"></span></button>\n<div class=\"gap\"></div>\n<button data-do=\"help\" class=\"hint\" title=\"写作快捷键\"><kbd>Tab</kbd> 切换格式 <kbd>Enter</kbd> <span id=\"nextText\">下一段</span></button>\n<button data-do=\"help\" title=\"写作快捷键\"><svg class=\"i keyboard\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8\"/></svg></button>\n<i class=\"vr\"></i>\n<button data-do=\"smaller\" title=\"缩小\"><svg class=\"i minus\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button><button id=\"zoom\" data-do=\"resetZoom\" title=\"恢复默认大小\">100%</button><button data-do=\"larger\" title=\"放大\"><svg class=\"i plus\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>\n</footer>\n</main>\n<button id=\"leaveFocus\" data-do=\"focus\" title=\"退出专注  Esc\"><svg class=\"i exit\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3v5H3M16 3v5h5M16 21v-5h5M8 21v-5H3\"/></svg>退出专注</button>\n<div id=\"veil\" data-do=\"side\"></div>\n</div>\n<div id=\"menu\" hidden></div>\n<div id=\"suggest\" hidden></div>\n<div id=\"finder\" hidden></div>\n<dialog id=\"dialog\"></dialog>\n<input id=\"openFile\" hidden type=\"file\" accept=\".txt,.fountain,.json,.yhh,.md\">\n<div id=\"toast\" role=\"status\" hidden></div><div id=\"printVersion\"></div>\n";
+ frame.innerHTML="\n<div id=\"app\">\n<header>\n<div class=\"brand\"><button data-do=\"workspace\" title=\"我的空间\"><img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA3OCI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYwNDMzZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNCI+CjxwYXRoIGZpbGw9IiNmZmZhZjEiIGQ9Ik0xMSAzOFE3IDggMTQgOFEyMCA3IDI5IDE4UTM3IDE2IDQ1IDE4UTU2IDUgNjEgOFE2NCAxMCA2MyAzM0M3MyA0OCA2MCA2NSAzOCA2NUMxMyA2NSAyIDU0IDExIDM4WiIvPgo8cGF0aCBmaWxsPSIjZWZhY2FjIiBzdHJva2U9Im5vbmUiIGQ9Ik0xNSAyN0wxNSAxNEwyNCAyMlpNNTEgMjFMNTkgMTRMNTkgMjdaIi8+CjxwYXRoIGQ9Ik0zMSAxOWwxIDVtNi02djZtNi01LTEgNSIgc3Ryb2tlPSIjZDQ5NTc3IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTTI0IDM3djJtMjQtMnYyIiBzdHJva2Utd2lkdGg9IjQuMiIvPgo8cGF0aCBkPSJNMzMgNDFRMzYgNDUgMzkgNDFtLTMgMXYyIiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8ZWxsaXBzZSBjeD0iMTkiIGN5PSI0NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZjNiMmFlIiBzdHJva2U9Im5vbmUiLz48ZWxsaXBzZSBjeD0iNTIiIGN5PSI0NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZjNiMmFlIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTExIDQybC03LTJtNyA3LTYgMm01Ni03IDYtMW0tNiA2IDYgMiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KPHBhdGggZD0iTTEzIDUwUTI2IDQ3IDM2IDU0UTQ3IDQ3IDYwIDUwTDU4IDY5UTQ1IDY2IDM2IDcyUTI1IDY2IDE0IDY5WiIgZmlsbD0iI2VjYTVhOSIvPgo8cGF0aCBkPSJNMzYgNTR2MTYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxwYXRoIGZpbGw9IiNmZmZhZjEiIGQ9Ik0xNSA0OWMtNy0xLTkgMTAtMiAxMnMxMi0xMCAyLTEyem00MCAwYzctMiAxMSA4IDUgMTFzLTEyLTgtNS0xMXoiIHN0cm9rZS13aWR0aD0iMi45Ii8+CjxwYXRoIHN0cm9rZT0ibm9uZSIgZmlsbD0iI2ZmZjZlZiIgZD0iTTM5IDU5cTEtNSA0LTN0LTQgOHEtNi0zLTUtNnQ1IDEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcgMSkiLz4KPC9nPgo8L3N2Zz4NCg==\" alt=\"\"><strong>圆乎乎创作小窝</strong></button><button data-do=\"side\" title=\"收起侧栏  Ctrl + B\"><svg class=\"i sidebar\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3.5h14Q22 3.5 22 6.5v11q0 3-3 3H5q-3 0-3-3v-11q0-3 3-3ZM9 4v16\"/></svg></button></div>\n<div class=\"head\">\n<button class=\"showSide\" data-do=\"side\" title=\"展开侧栏  Ctrl + B\"><svg class=\"i sidebar\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3.5h14Q22 3.5 22 6.5v11q0 3-3 3H5q-3 0-3-3v-11q0-3 3-3ZM9 4v16\"/></svg></button>\n<button class=\"projectTitle\" data-do=\"projectMenu\" title=\"作品菜单\"><span id=\"projectTitle\"></span><svg class=\"i down\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>\n<button id=\"saved\" data-do=\"save\" title=\"保存  Ctrl + S\"></button><div class=\"gap\"></div>\n<button id=\"referencesButton\" title=\"关联索引\" aria-label=\"关联索引\"><svg class=\"i link\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 14.5l5-5m-7 2L5 14a4.2 4.2 0 1 0 6 6l3-3a4.2 4.2 0 0 0-.4-6.3M16.5 12.5L19 10a4.2 4.2 0 1 0-6-6l-3 3a4.2 4.2 0 0 0 .4 6.3\"/></svg></button>\n<button data-do=\"find\" title=\"查找与替换  Ctrl + F\"><svg class=\"i search\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5 5\"/></svg></button>\n<button data-do=\"history\" title=\"版本记录\"><svg class=\"i history\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 5v5h5M3.5 10a9 9 0 1 1 1.5 8M12 7v5l3 2\"/></svg></button>\n<i class=\"vr\"></i>\n<button id=\"modeSwitch\" type=\"button\" hidden><i></i><span>离线模式</span><small hidden></small></button>\n<button data-do=\"collaborate\" id=\"collab\" title=\"查看协作状态\"><svg class=\"i people\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 21v-2a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3.5a4 4 0 0 1 0 7.4M18.5 14.5q4 1 4 5V21\"/></svg><span>协作</span></button>\n<button data-do=\"focus\" title=\"专注模式  F8\"><svg class=\"i focus\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3H5Q3 3 3 5v3M16 3h3q2 0 2 2v3M21 16v3q0 2-2 2h-3M3 16v3q0 2 2 2h3\"/></svg><span>专注</span></button>\n<button class=\"primary export\" data-do=\"export\"><svg class=\"i export\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V3m-5 5 5-5 5 5M4 13v5q0 2 2 2h12q2 0 2-2v-5\"/></svg>导出</button>\n<button data-do=\"settings\" title=\"写作设置\"><svg class=\"i settings\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4.5 10 2h4l1 2.5 2 .9 2.6-.8 2 3.5-1.8 2 .1 3.5 1.8 2-2 3.5-2.6-.5-2 .9L14 22h-4l-1-2.5-2-.9-2.6.5-2-3.5 1.8-2v-3.5l-1.8-2 2-3.5 2.6.8ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0\"/></svg></button>\n</div></header>\n<aside>\n<nav id=\"tabs\">\n<button data-tab=\"scenes\"><svg class=\"i scenes\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10h18v9q0 2-2 2H5q-2 0-2-2ZM3 10l-1-4q-.2-1.2 1-1.4l15.5-3q1.2-.2 1.6 1l.8 4L3 10ZM7 4l3 4M14 2.6l3 4\"/></svg>场景</button><button data-tab=\"songs\" hidden><svg class=\"i song\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V5l12-3v13M9 9l12-3M9 18a3.5 2.6 0 1 1-7 0 3.5 2.6 0 0 1 7 0ZM21 15a3.5 2.6 0 1 1-7 0 3.5 2.6 0 0 1 7 0Z\"/></svg>曲目</button><button data-tab=\"people\"><svg class=\"i people\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 21v-2a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3.5a4 4 0 0 1 0 7.4M18.5 14.5q4 1 4 5V21\"/></svg>人物</button><button data-tab=\"note\"><svg class=\"i note\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3h14q2 0 2 2v10l-6 6H5q-2 0-2-2V5q0-2 2-2M15 21v-4q0-2 2-2h4M8 8h8M8 12h4\"/></svg>便笺</button>\n</nav>\n<div id=\"memoNav\" hidden></div>\n<div id=\"sideScroll\"></div>\n<button data-do=\"new\" id=\"newWork\"><svg class=\"i plus\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>新建作品<span class=\"gap\"></span><svg class=\"i right\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></button>\n<button id=\"webSignOut\" type=\"button\">退出并锁定</button>\n<button data-do=\"goal\" id=\"goal\">\n<img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTYgOTQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxnIHN0cm9rZT0iI2NhOTA4NCIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNMzMgMzVxMSA2IDYgN3EtNSAxLTYgN3EtMS02LTYtN3E1LTEgNi03WiIgZmlsbD0iI2ZmZTFiMCIvPgo8cGF0aCBkPSJNNzAgOWwxIDQgMyAxLTMgMS0xIDQtMS00LTMtMSAzLTFaIiBmaWxsPSIjZmZlMWIwIi8+CjxwYXRoIGQ9Ik0xNyA1Nmg1bS0yLjUtMi41djVNMTQxIDE2aDVtLTIuNS0yLjV2NSIvPgo8cGF0aCBkPSJNMzcgMjJxLTUtMTIgNS05cTUtNiA4IDBxMiA1LTEzIDkiIGZpbGw9IiNmNWI2YmEiIHRyYW5zZm9ybT0icm90YXRlKC0xMCA0MiAxNSkiLz4KPC9nPgo8cGF0aCBkPSJNOCA4M1E0IDc5IDQ1IDc4SDE0NFExNTIgODIgMTQ2IDg1UTc2IDkyIDggODMiIGZpbGw9IiNlYWM1YjkiIG9wYWNpdHk9Ii42Ii8+CjxnIHN0cm9rZT0iIzc3NTI0YiIgc3Ryb2tlLXdpZHRoPSIyLjMiPgo8cGF0aCBkPSJNMTI1IDc4QzE0OSA3OSAxNTMgNTYgMTQyIDU1QzEyOCA1NCAxNDQgNzIgMTE4IDY4IiBmaWxsPSIjZmZlOGQ2Ii8+CjxwYXRoIGQ9Ik03NiA3NEM4MiA0MiAxMzIgMzEgMTM0IDY0UTEzNyA4NSAxMDUgODJaIiBmaWxsPSIjZmZmOWVkIi8+CjxwYXRoIGQ9Ik0xMDQgNDdxNCAwIDcgMTBtNC0xMnE2IDQgNiAxMW0zLTlxNiAzIDYgOSIgc3Ryb2tlPSIjZWRiMjg3IiBzdHJva2Utd2lkdGg9IjUiLz4KPHBhdGggZD0iTTkzIDQzcTE1IDEzIDkgMjRsNyAxMy0xNS0zLTEtMTAtMTEtOSIgZmlsbD0iI2VjOTM5NCIvPgo8cGF0aCBkPSJNNTAgNDNDNDUgMTAgNDggMTEgNjYgMjdRNzQgMjUgODQgMjdRMTAxIDcgMTAyIDIxTDEwMiA0MkMxMTEgNTcgOTggNjkgNzQgNjhDNDkgNjcgNDAgNTUgNTAgNDNaIiBmaWxsPSIjZmZmYWYwIi8+CjxwYXRoIGQ9Ik01MiAzNGwtMS0xMyAxMCA5bTI4IDAgMTAtOS0xIDEzIiBmaWxsPSIjZjNhY2FiIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY5IDI4bDEgNW01LTV2Nm02LTYtMSA0IiBzdHJva2U9IiNlZmJhOTAiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNNTggNDZxNCA0IDggMG0xNyAwcTQgNCA4LTFtLTIwIDVxMSA0IDQgMSAyIDMgNC0xIiBzdHJva2Utd2lkdGg9IjEuOSIvPgo8cGF0aCBkPSJNNDggNDlsLTctMm02IDYtNiAxbTYxLTUgNi0ybS02IDYgNyAxIiBzdHJva2Utd2lkdGg9IjEuNyIvPgo8ZWxsaXBzZSBjeD0iNTgiIGN5PSI1MyIgcng9IjUiIHJ5PSIyLjYiIGZpbGw9IiNmNmJiYjQiIHN0cm9rZT0ibm9uZSIvPjxlbGxpcHNlIGN4PSI5MCIgY3k9IjUzIiByeD0iNSIgcnk9IjIuNiIgZmlsbD0iI2Y2YmJiNCIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0xNCA3N2wxNy0xNyAyMyAzIDE3LTMgMjEgMTYtMjkgNS05IDFaIiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xNSA3NWwyIDUgMzcgNCA0MC01LTItNC0zOCA1WiIgZmlsbD0iI2VkOTk5ZSIvPgo8cGF0aCBkPSJNMTQgNzZsMTYtMTlxMTMgMCAyNCA2IDgtNSAyMi01bDE2IDE3cS0yNCAxLTM4IDYtMjAtNi00MC01WiIgZmlsbD0iI2ZmZmRmOSIvPgo8cGF0aCBkPSJNNTQgNjN2MTdtLTIzLTE3IDE1IDNtLTE5IDEgMTQgM20yMCAyIDEzLTIiIHN0cm9rZT0iI2Q5YjRhNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0iTTY3IDU2QzU2IDUzIDUyIDY4IDYwIDY5UTcyIDcwIDcyIDYybTE2LTFxLTIgMTAgOSA5dDctMTAiIGZpbGw9IiNmZmZhZjAiLz4KPHBhdGggZD0iTTc3IDc5bDUtNyAzMi0xMCAzIDYtMzEgMTBaIiBmaWxsPSIjZjRiYzcyIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTc3IDc5bDYtNyAyIDZaIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTEwOSA2NGwyIDUiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjwvZz48L3N2Zz4NCg==\" alt=\"\">\n<span class=\"goalLabel\"><svg class=\"i target\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l6-6 1-4m-1 4 4-1\"/></svg>今日目标</span>\n<span id=\"goalText\"></span>\n<span class=\"progress\"><i id=\"progress\"></i></span>\n</button>\n</aside>\n<main>\n<div id=\"toolbar\">\n<button id=\"undo\" data-do=\"undo\" title=\"撤销  Ctrl + Z\"><svg class=\"i undo\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v2\"/></svg></button><button id=\"redo\" data-do=\"redo\" title=\"重做  Ctrl + Y\"><svg class=\"i redo\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m16 5 5 5-5 5M21 10H10a6 6 0 0 0-6 6v2\"/></svg></button><i class=\"vr\"></i>\n<span id=\"typeLabel\">段落格式</span><div id=\"types\" role=\"group\" aria-label=\"段落格式\"></div><div class=\"gap\"></div>\n<button data-do=\"bindRole\" id=\"bindRole\" title=\"为所选文字指定关联人物\"><svg class=\"i link\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 14.5l5-5m-7 2L5 14a4.2 4.2 0 1 0 6 6l3-3a4.2 4.2 0 0 0-.4-6.3M16.5 12.5L19 10a4.2 4.2 0 1 0-6-6l-3 3a4.2 4.2 0 0 0 .4 6.3\"/></svg></button>\n<button data-do=\"media\" title=\"关联音频或 PDF 乐谱\"><svg class=\"i audio\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 10v4m4-9v14m4-16v18m4-14v10m4-12v14m4-9v4\"/></svg><span>素材</span></button>\n<button data-do=\"font\" class=\"font\" title=\"整篇格式\"><span id=\"fontName\">格式</span><svg class=\"i down\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>\n</div>\n<div id=\"scroller\">\n<article id=\"paper\">\n<button id=\"ribbon\" data-do=\"bookmark\" title=\"书签\"></button>\n<div id=\"heading\"></div>\n<div id=\"paraGuide\" hidden aria-hidden=\"true\"></div>\n<div id=\"script\" contenteditable=\"true\" spellcheck=\"false\" autocapitalize=\"off\" role=\"textbox\" aria-multiline=\"true\" aria-label=\"作品正文\"></div>\n<div id=\"turn\"></div>\n</article>\n</div>\n<footer>\n<button class=\"summary\" data-do=\"stats\" title=\"作品统计\"><svg class=\"i chart\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20v-6m5 6V9m5 11V4m5 16V11\"/></svg><span id=\"count\"></span></button>\n<div class=\"gap\"></div>\n<button data-do=\"help\" class=\"hint\" title=\"写作快捷键\"><kbd>Tab</kbd> 切换格式 <kbd>Enter</kbd> <span id=\"nextText\">下一段</span></button>\n<button data-do=\"help\" title=\"写作快捷键\"><svg class=\"i keyboard\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8\"/></svg></button>\n<i class=\"vr\"></i>\n<button data-do=\"smaller\" title=\"缩小\"><svg class=\"i minus\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button><button id=\"zoom\" data-do=\"resetZoom\" title=\"恢复默认大小\">100%</button><button data-do=\"larger\" title=\"放大\"><svg class=\"i plus\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>\n</footer>\n</main>\n<button id=\"leaveFocus\" data-do=\"focus\" title=\"退出专注  Esc\"><svg class=\"i exit\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3v5H3M16 3v5h5M16 21v-5h5M8 21v-5H3\"/></svg>退出专注</button>\n<div id=\"veil\" data-do=\"side\"></div>\n</div>\n<div id=\"menu\" hidden></div>\n<div id=\"suggest\" hidden></div>\n<div id=\"finder\" hidden></div>\n<dialog id=\"dialog\"></dialog>\n<input id=\"openFile\" hidden type=\"file\" accept=\".txt,.fountain,.json,.yhh,.md\">\n<div id=\"toast\" role=\"status\" hidden></div><div id=\"printVersion\"></div>\n";
  document.body.replaceChildren(frame.content);
  const ART={};
  const paths={
@@ -1701,7 +1990,7 @@ function normalize(o,keep=true){
  const used=new Set(), newid=v=>{const id=keep&&typeof v==='string'&&/^[a-z0-9_-]{1,110}$/i.test(v)&&!used.has(v)?v:uid();used.add(id);return id}, str=v=>typeof v==='string'?v:'';
  if(o.kind&&!['novel','musical','film','memo'].includes(o.kind))throw Error('请用更新版打开本作品');
  const p={...extras(o,'project'),id:newid(o.id),title:str(o.title)||'未命名剧本',author:str(o.author),note:str(o.note),people:[],scenes:[]};
- const defaultProps=o.title==='夏天的回信'&&o.scenes[0]?.location==='海边道口'?['行李箱','唱片','信纸','录音笔']:[];
+ const defaultProps=typeof legacyExampleProps==='function'?legacyExampleProps(o):[];
  p.props=[...new Set((Array.isArray(o.props)?o.props:defaultProps).filter(v=>typeof v==='string'&&v.trim()&&v.trim().length<=64).map(v=>v.trim()))].slice(0,500);
  p.people=(Array.isArray(o.people)?o.people:[]).filter(x=>str(x?.name)).map(x=>({...extras(x,'people'),id:newid(x.id),name:x.name,note:str(x.note)}));
  p.scenes=o.scenes.map(s=>{
@@ -1710,7 +1999,7 @@ function normalize(o,keep=true){
  });return p
 }
 function loadLibrary(){
- const start=makeProject('受邀作品');
+ const start=makeProject('我的空间');
  const base={projects:[start],prefs:{...PREF},versions:{},active:{},today:{},modified:{}};
  const text=boot.vault.previous;boot.vault.previous=null;
  if(!text)return base;
@@ -2145,7 +2434,7 @@ function popup(anchor,items,align='left'){
  menu.hidden=false;position(menu,anchor.getBoundingClientRect?anchor.getBoundingClientRect():anchor,align)
 }
 function projectMenu(btn){
- popup(btn,[['people','协作状态',()=>window.directPanel()],['edit','作品信息',()=>projectDialog(P)],['backup','备份工程',()=>exportFile('json')],['history','版本记录',historyDialog],['focus','专注模式',toggleFocus],null,['chart','作品统计',stats],['keyboard','写作快捷键',help],['swatch','关于',aboutDialog],['exit','退出并锁定',()=>live?.leave()]])
+ popup(btn,[['plus','新建作品',()=>workDialog(null,true)],['people','协作状态',()=>window.directPanel()],['edit','作品信息',()=>projectDialog(P)],['backup','备份工程',()=>exportFile('json')],['history','版本记录',historyDialog],['focus','专注模式',toggleFocus],null,['chart','作品统计',stats],['keyboard','写作快捷键',help],['swatch','关于',aboutDialog],['exit','退出并锁定',()=>window.yhhDisconnect()]])
 }
 function sceneMenu(btn,s){
  if(P.kind==='memo')return Memo.menu(btn,s);
@@ -2189,7 +2478,7 @@ function startProject(p){
 function projectDialog(p){workDialog(p)}
 function duplicate(p){if(!notLive())return;closeDialog();const v=forkProject(p);v.title+=' · 副本';startProject(v)}
 function projects(){
- const form=modal('我的作品',`<div class="flex spread"><button type="button" class="primary" data-do="new">${icon('plus')}新建作品</button><button type="button" class="secondary" data-do="samples">示例作品</button><button type="button" class="secondary" data-do="import">${icon('import')}导入</button></div><div class="records">${db.projects.map((p,i)=>`<div class="record">
+ const form=modal('我的作品',`<div class="flex spread"><button type="button" class="primary" data-do="new">${icon('plus')}新建作品</button><button type="button" class="secondary" data-do="import">${icon('import')}导入</button></div><div class="records">${db.projects.map((p,i)=>`<div class="record">
  <button type="button" data-open="${i}">${icon('file',22)}<span class="rowtext"><b>${esc(p.title)}${p===P?'　· 当前':''}</b><small>${kindName(p)} · ${p.scenes.length} ${p.kind==='memo'?'篇':p.kind==='novel'?'部分':'场'}　${total(p)} 字　${db.modified[p.id]?when(db.modified[p.id]):''}</small></span></button>
  <button type="button" data-copy="${i}" title="创建副本">${icon('copy',16)}</button><button type="button" data-remove="${i}" title="删除">${icon('trash',16)}</button></div>`).join('')}</div><p class="subtle">作品保存在${DESKTOP?'这台电脑':'本浏览器'}，重要稿件请定期导出工程备份。</p>`,null,'',520);
  form.onclick=e=>{
@@ -2260,7 +2549,7 @@ function settings(){
  ${input('每日写作目标（字）','goal',prefs.goal,'','type="number" required min="1" max="99999"')}
  <label class="check"><input type="checkbox" name="smart" ${prefs.smart?'checked':''}>已知人物名补全，回车识别「人物：对白」</label>
  <label class="check"><input type="checkbox" name="pics" ${prefs.pics?'checked':''}>在场景列表显示插图</label>
- <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Alpha 11229a</small></div>`,d=>{
+ <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Alpha 11229b</small></div>`,d=>{
   Object.assign(prefs,{theme:d.theme,goal:+d.goal,smart:!!d.smart,pics:!!d.pics});applyPrefs();counts();renderSide();schedule()
  },'保存设置')
 }
@@ -2270,7 +2559,7 @@ function goal(){
 function help(){
  if(P.kind==='memo')return Memo.help();
  if(genre(P)!=='film')return modal('写作快捷键','<p>回车另起一段，Shift + Enter 段内换行。Tab 切换段落类型，Ctrl + Enter 新增章节或场次，Ctrl + S 记录版本，Ctrl + F 查找，F8 切换专注。</p><p>选中正文的人物称呼后，点击工具栏的关联按钮。点击素材可以绑定当前段落的音频和乐谱。</p>'+(P.kind==='musical'?'<p>双击曲名打开曲目信息，双击双栏编辑两边内容。</p>':''),null,'',485);
- modal('写作快捷键',`<p>按回车从人物接到对白，再按回车写下一个人物。空的人物行再按一次回车，就回到动作。</p><p>也可以直接写「林夏：等一下。」再按回车。角色名和台词会自动分行。</p><div class="shortcuts">${[['Tab / Shift + Tab','切换段落格式'],['Ctrl + 1 至 6','动作、人物、对白、括注、转场、镜头'],['↑ ↓ / Enter','选择并确认补全的人物'],['Shift + Enter','在段落内换行'],['Ctrl + Enter','新增场景'],['Ctrl + Z / Y','撤销 / 重做'],['Ctrl + F','查找与替换'],['Ctrl + S','保存到本机并记录版本'],['Ctrl + Alt + N','新建作品'],['Ctrl + B','收起或展开侧栏'],['F8 / Esc','进入或退出专注模式']].map(([k,d])=>`<div><kbd>${k}</kbd>${d}</div>`).join('')}</div>`,null,'',510)
+ modal('写作快捷键',`<p>按回车从人物接到对白，再按回车写下一个人物。空的人物行再按一次回车，就回到动作。</p><p>已添加人物后，输入「人物名：台词」并按回车，两者会自动分行。未收录的人名保持原文。</p><div class="shortcuts">${[['Tab / Shift + Tab','切换段落格式'],['Ctrl + 1 至 6','动作、人物、对白、括注、转场、镜头'],['↑ ↓ / Enter','选择并确认补全的人物'],['Shift + Enter','在段落内换行'],['Ctrl + Enter','新增场景'],['Ctrl + Z / Y','撤销 / 重做'],['Ctrl + F','查找与替换'],['Ctrl + S','保存并记录版本'],['Ctrl + Alt + N','新建作品'],['Ctrl + B','收起或展开侧栏'],['F8 / Esc','进入或退出专注模式']].map(([k,d])=>`<div><kbd>${k}</kbd>${d}</div>`).join('')}</div>`,null,'',510)
 }
 
 ;
@@ -2468,7 +2757,7 @@ document.addEventListener('compositionend',()=>{if(live){
 window.addEventListener('resize',paintCursor);
 
 ;
-const literature={film:'影视剧本',novel:'小说',musical:'音乐剧',memo:'随笔'};
+const literature={memo:'随笔',novel:'小说',film:'影视剧本',musical:'音乐剧'};
 const workTypes={film:keys,memo:['prose','heading','quote','bullet','ordered','task','divider','checked'],novel:['prose','heading','divider','quote','epigraph'],musical:['stage','character','dialogue','song','singer','lyric','duet','cue']};
 const modeKeys=()=>workTypes[genre(P)],bodyType=()=>modeKeys()[0],unit=()=>P.kind==='memo'?'篇':P.kind==='novel'?'章':'场';
 const kindName=p=>literature[genre(p)];
@@ -2481,26 +2770,114 @@ function forkProject(p){
  if(window.VersionDesk?.fork)return window.VersionDesk.fork(base);
  return {...base,id:uid()}
 }
-function workDialog(p,privateSpace=false){
- if((!p&&!privateSpace&&!notLive())||(p&&live?.readOnly))return;
- const mode=p?genre(p):P.kind==='memo'?'memo':'film';
+function workDetails(p,mode){
  const field=(key,label)=>input(label,key,p?.[key]||'','选填','maxlength="120"');
- const form=modal(p?'作品信息 · '+kindName(p):privateSpace?'新建私人作品':'新建作品',(!p?`<div class="workChoices">${Object.entries(literature).map(([v,label])=>`<label><input type="radio" name="kind" value="${v}" ${v===mode?'checked':''}>${icon(workIcons[v],21)}${label}</label>`).join('')}</div>`:'')+
- `<div class="fields">${input('作品名','title',p?.blankTitle?'':p?.title||'','未命名作品','maxlength="100" autofocus')}${field('author','作者')}</div>
- <details id="creditFold" ${mode==='musical'?'open':''}><summary>更多信息 · 署名与版权</summary>
- <div class="fields">${Object.entries({subtitle:'副标题',copyright:'版权归属',writer:'编剧',created:'创作日期',composer:'作曲',lyricist:'作词',artist:'艺术家'}).map(([k,l])=>field(k,l)).join('')}</div>
- <label class="field">作品简介${noteField("synopsis",p?.synopsis||'','选填，保存在工程内')}</label></details>
- <p class="subtle">所有信息都可以留空，之后可从作品菜单补充。</p>`,d=>{
-  const {title,author,kind,...meta}=d;
-  if(p&&P.id!==p.id)return false;
-  const q=p?P:makeProject();
-  if(!p){q.kind=kind;q.scenes=[newPart(kind)]}else remember();
-  opts(q,{...meta,blankTitle:title.trim()?'':'1'});
-  q.title=title.trim()||(q.kind==='memo'?'我的随笔':'未命名作品');q.author=author.trim();closeDialog();
-  if(!p){if(privateSpace)window.newPrivateWork(q);else startProject(q)}else{changed();renderHeading()}return false
- },p?'保存':'开始写作',555);
- const hint=()=>{const m=form.elements.kind?.value||mode;form.elements.title.placeholder=m==='memo'?'我的随笔':'未命名作品';form.querySelector('.subtle').textContent=m==='memo'?'一本随笔可以写很多篇。作品名和作者都可以留空。':'所有信息都可以留空，之后可从作品菜单补充。'};
- hint();form.querySelectorAll('[name=kind]').forEach(r=>r.onchange=()=>{form.querySelector('details').open=r.value==='musical';hint()})
+ return '<div class="fields">'+input('作品名','title',p?.blankTitle?'':p?.title||'',mode==='memo'?'我的随笔':'未命名作品','maxlength="100"'+(p?' autofocus':''))+field('author','作者')+'</div>'+
+  '<details id="creditFold" '+(mode==='musical'?'open':'')+'><summary>更多信息 · 署名与版权</summary><div class="fields">'+
+  Object.entries({subtitle:'副标题',copyright:'版权归属',writer:'编剧',created:'创作日期',composer:'作曲',lyricist:'作词',artist:'艺术家'}).map(([k,l])=>field(k,l)).join('')+
+  '</div><label class="field">作品简介'+noteField('synopsis',p?.synopsis||'','选填，保存在工程内')+'</label></details>'
+}
+function applyWorkDetails(q,{title,author,subtitle,copyright,writer,created,composer,lyricist,artist,synopsis}){
+ opts(q,{subtitle,copyright,writer,created,composer,lyricist,artist,synopsis,blankTitle:title.trim()?'':'1'});
+ q.title=title.trim()||(q.kind==='memo'?'我的随笔':'未命名作品');q.author=author.trim();
+ return q
+}
+function workDialog(p,preferServer=false,showSamples=false){
+ if(p){
+  if(live?.readOnly)return;
+  return modal('作品信息 · '+kindName(p),workDetails(p,genre(p))+'<p class="subtle">所有信息都可以留空。</p>',d=>{
+   if(P.id!==p.id||live?.readOnly)return false;
+   remember();applyWorkDetails(P,d);changed();renderHeading()
+  },'保存',555)
+ }
+ const context=()=>window.yhhWorkContext?.()||{web:typeof boot!=='undefined',online:false};
+ const initial=context();
+ const serverAvailable=initial.online&&initial.canCreate;
+ if(initial.web&&!serverAvailable){toast(initial.online?'没有新建作品权限。':'请等待服务器重新连接。');return}
+ const startOnline=serverAvailable&&(initial.web||preferServer||initial.preferServer);
+ const choice=(name,id,label,on)=>'<label><input type="radio" name="'+name+'" value="'+id+'" '+(on?'checked':'')+'>'+label+'</label>';
+ const kindOptions=Object.entries(literature).map(([k,title])=>choice('kind',k,icon(workIcons[k],21)+title,k==='memo')).join('');
+ const destination=!initial.web&&serverAvailable?
+  '<div class="workLine"><span>保存位置</span><div class="workToggle">'+choice('destination','local','本机',!startOnline)+choice('destination','server','服务器',startOnline)+'</div></div>':'';
+ const visibility=serverAvailable&&initial.canPublic?
+  '<div class="workLine" id="workVisibility"><span>谁可以看</span><div class="workToggle">'+choice('visibility','private','私人',true)+choice('visibility','public','公共',false)+'</div></div>'+
+  '<label class="workLine" id="workAccess"><span>全体成员</span><select name="publicRole"><option value="read">只读</option><option value="edit">可编辑</option></select></label>':'';
+ const form=modal('新建作品',
+  '<div class="workSource" role="group" aria-label="新建方式"><button id="workBlank" type="button">从模板新建</button><button id="workSamples" type="button">打开示例作品</button></div>'+
+  '<div class="workDest">'+destination+visibility+'<small id="workPlace"></small></div>'+
+  '<div id="workFields"><div class="workChoices" role="group" aria-label="作品模板">'+kindOptions+'</div>'+workDetails(null,'memo')+'<p class="subtle" id="workHint"></p></div>'+
+  '<div id="workExamples" hidden><p class="subtle">打开可编辑的独立副本，示例原稿保留在资料库中。</p><div class="sampleList"></div></div>'+
+  '<div class="workFeedback" role="alert"></div>',
+  d=>{if(!samples){const q=makeProject();q.kind=d.kind;q.scenes=[newPart(d.kind)];create(applyWorkDetails(q,d))}return false},'开始写作',580);
+ const el=s=>form.querySelector(s);
+ const fields=form.elements;
+ const toServer=()=>initial.web||fields.destination?.value==='server';
+ const isPublic=()=>toServer()&&fields.visibility?.value==='public';
+ const issue=message=>{el('.workFeedback').textContent=message};
+ let samples=!!showSamples;
+ const submit=el('.modalFoot button[type=submit]');
+ const sampleIDs=['memo','novel1','novel2','film','musical'];
+ function catalog(ctx){
+  const list=toServer()?ctx.samples:localWorkSamples();
+  return sampleIDs.map(id=>Array.isArray(list)&&list.find(x=>x?.id===id&&typeof x.title==='string'&&Object.hasOwn(literature,x.kind))).filter(Boolean)
+ }
+ function create(q){
+  const current=context();
+  if(toServer()){
+   if(!current.online)return issue('连接已中断。请在重新连接后再试。');
+   if(!current.canCreate||(isPublic()&&!current.canPublic))return issue('权限已变更，请重新选择保存位置。');
+   if(q.sample&&!catalog(current).some(x=>x.id===q.sample))return issue('该示例暂不可用。');
+   if(!window.startServerWork)return issue('当前服务器版本不支持新建作品。');
+   const visible=isPublic()?'public':'private',role=isPublic()?fields.publicRole.value:'read';
+   if(window.startServerWork(q,visible,role)===false)return false
+  }else{
+   if(current.web)return issue('网页版仅允许在服务器上新建。');
+   const project=q.sample?localSampleProject(q.sample):q;
+   if(!window.startLocalWork&&live)return issue('暂时无法切换作品，请稍后重试。');
+   // The editor must no longer be inert when switching the caret into a new draft.
+   closeDialog();
+   if(window.startLocalWork){
+    if(window.startLocalWork(project)===false&&form.isConnected&&!dialog.open)dialog.showModal()
+   }else startProject(project);
+   return
+  }
+  if(form.isConnected)closeDialog()
+ }
+ function refresh(){
+  issue('');
+  const online=toServer(),shared=isPublic(),kind=fields.kind.value;
+  if(el('#workVisibility'))el('#workVisibility').hidden=!online;
+  if(el('#workAccess'))el('#workAccess').hidden=!shared;
+  el('#workPlace').textContent=!online?'仅保存在本机，不会自动上传。':shared?'公共作品对本服务器全体成员可见。':'私人作品保存在服务器。其他成员不可见，服务器所有者可查看。';
+  fields.title.placeholder=kind==='memo'?'我的随笔':'未命名作品';
+  el('#workHint').textContent=kind==='memo'?'一本随笔可以写很多篇。作品名和作者都可以留空。':'所有信息都可留空，之后可从作品菜单补充。';
+  el('#workBlank').setAttribute('aria-pressed',String(!samples));
+  el('#workSamples').setAttribute('aria-pressed',String(samples));
+  el('#workFields').hidden=samples;el('#workExamples').hidden=!samples;
+  submit.hidden=samples;submit.disabled=samples;
+  if(!samples)return;
+  const items=catalog(context());
+  el('.sampleList').innerHTML=items.map(x=>
+   '<button type="button" data-sample="'+['film','novel1','novel2','musical','memo'].indexOf(x.id)+'" data-sample-id="'+x.id+'"><span class="sampleBadge">'+icon(workIcons[x.kind],20)+'</span>'+
+   '<span class="rowtext"><b>'+esc(x.title)+'</b><small>'+literature[x.kind]+(x.note?' · '+esc(x.note):'')+'</small></span>'+icon('right',15)+'</button>'
+  ).join('')||'<p class="subtle">暂时没有可用示例。</p>'
+ }
+ el('#workBlank').onclick=()=>{samples=false;refresh()};
+ el('#workSamples').onclick=()=>{samples=true;refresh()};
+ el('.sampleList').onclick=e=>{
+  const chosen=e.target.closest('button[data-sample-id]');
+  if(chosen&&samples)create({sample:chosen.dataset.sampleId})
+ };
+ form.onchange=e=>{
+  const key=e.target.name;
+  if(!['kind','destination','visibility'].includes(key))return;
+  if(key==='kind')el('#creditFold').open=fields.kind.value==='musical';
+  if(key==='destination'&&fields.visibility)fields.visibility.value='private';
+  if(key!=='kind'&&fields.publicRole)fields.publicRole.value='read';
+  refresh()
+ };
+ refresh();
+ return form
 }
 function workPrefs(){
  const mode=genre(P);
@@ -2523,8 +2900,10 @@ function updateModes(){
  if(mode==='memo')return Memo.toolbar();
  $('#types').innerHTML=modeKeys().map((t,i)=>`<button data-type="${t}" title="更改段落类型 · ${TYPES[t]}">${icon(workIcons[t]||t,17)}<span>${TYPES[t]}</span></button>`).join('')
 }
-function sampleDialog(){window.directPanel()}
-function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Alpha 11229a · 网页协作</p><p>网页仅显示本次邀请授权的作品。退出或刷新后需重新验证。离线写作和示例作品请使用 Windows 客户端。</p>',null,'',460)}
+function sampleDialog(){workDialog(null,true,true)}
+function localWorkSamples(){return []}
+function localSampleProject(){throw Error('请从服务器载入示例')}
+function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Alpha 11229b · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。退出或刷新后需重新验证。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
 function parseWork(raw,name,kind,sample=false,names=[]){
  if(kind==='film'){const parsed=normalize(Formats.parse(raw,name,names));parsed.people=Array.from(new Set(parsed.scenes.flatMap(s=>s.blocks.filter(b=>b.type==='character'&&b.text.trim()).map(roleOf)))).map(name=>({id:uid(),name,note:''}));return parsed}
  const title=name.replace(/\.[^.]+$/,'').trim()||'未命名作品',p=makeProject(title);
@@ -3482,15 +3861,89 @@ renderAll();
 })();
 
 ;
+// All lists, available actions and role checks originate on the connected server.
+function showAdminInvitation(link,back){
+ const form=modal('私人邀请',input('邀请链接','issued',link,'','readonly autofocus')+
+  '<p class="subtle">请单独发给受邀成员。原成员换设备请联系服务器所有者重新授权。</p>'+
+  '<div class="spaceActions"><button id="copyAdminInvite" type="button" class="primary">复制邀请</button><button type="button" id="adminBack">返回管理</button></div>',null,'',475);
+ $('#adminBack').onclick=back;
+ $('#copyAdminInvite').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('已复制邀请')}catch{form.elements.issued.select();toast('请选择复制')}}
+}
+function adminTools(m,request,back,sharing){
+ const all=!!m.serverAdmin&&!m.readOnlyAll,books=m.books.filter(b=>b.manage&&!m.readOnlyAll);
+ if(!all&&!books.length)return back();
+ const btn=(id,name)=>'<button type="button" class="secondary" id="'+id+'">'+name+'</button>';
+ const grantable=m.manage||[],current=$('#managePerson')?.value,selected=$('#manageWork')?.value;
+ const members=grantable.filter(x=>!x.serverAdmin&&x.id!==m.self);
+ const base='0'.repeat(32);
+ const f=modal(all?'服务器管理':'项目管理',
+  '<div id="memberTools" class="spaceWrap"><div id="spaceFeedback" role="alert"></div>'+
+  (all?'<p class="spaceNotice">在这里管理成员和公共作品。未向你共享的私人作品不可见。</p>':'')+
+  (all&&members.length?'<section><h3>成员权限</h3><select id="managePerson" aria-label="选择成员">'+
+   options(members.map(x=>[x.id,x.name||'未设置用户名']),current)+'</select><div id="personRights"></div></section>':'')+
+  '<section><h3>邀请与作品权限</h3><select aria-label="选择管理范围" id="manageWork">'+
+   options([...(all?[[base,'加入服务器']]:[]),...books.map(b=>[b.id,b.title])],selected)+'</select>'+
+   '<div id="bookRights" class="spaceActions">'+btn('manageShares','管理成员')+btn('createBackup','备份')+
+   '<select aria-label="备份时间" id="restoreSlot"></select>'+btn('restoreBook','恢复为副本')+'</div>'+
+   '<div class="adminInvite">'+input('新成员备注','name','','填写备注','maxlength="24"')+'<select id="manageInviteRole" aria-label="邀请身份"></select>'+btn('createInvite','复制新邀请')+'</div></section>'+
+   '<div class="spaceActions">'+btn('returnSpace','返回我的空间')+'</div></div>',null,'',570);
+ $('#returnSpace').onclick=back;
+ const target=()=>$('#manageWork').value;
+ const person=()=>members.find(x=>x.id===$('#managePerson')?.value);
+ const action=(op,args)=>{if(!window.yhhSession()?.directory){return back()}request(op,args)};
+ function paintMember(){
+  const x=person();if(!x)return;
+  const labels=[['disable','暂停访问',x.disabled],['memberReadOnly','全部只读',x.readOnlyAll],
+    ['memberCreate','新建作品',!x.noCreate],['memberPublic','创建公共作品',x.canPublic],['memberAI','使用 AI',!x.noAI]];
+  $('#personRights').innerHTML=labels.map(([key,label,on])=>'<label><input type="checkbox" data-right="'+key+'" '+(on?'checked':'')+'>'+label+'</label>').join('')+btn('withdrawMember','撤销授权');
+  f.querySelectorAll('[data-right]').forEach(el=>el.onchange=()=>{
+   const value=+el.checked;el.disabled=true;
+   action('manage',{field:el.dataset.right,member:x.id,value})
+  });
+  $('#withdrawMember').onclick=()=>{if(confirm('撤销「'+x.name+'」的授权并断开连接？'))action('manage',{field:'revoke',member:x.id,value:1})}
+ }
+ function paintBook(){
+  const item=books.find(x=>x.id===target());
+  $('#bookRights').hidden=!item;
+  const inviteAllowed=item?item.canInvite===true:all;
+  f.querySelector('.adminInvite').hidden=$('#createInvite').disabled=!inviteAllowed;
+  $('#manageInviteRole').innerHTML=options([['edit','编辑者'],['read','游客（只读）'],...(item&&all?[['admin','项目管理员']]:[])],'edit');
+  const slots=item?.slots||[];
+  $('#restoreSlot').innerHTML=options(slots.map(x=>[x.slot,(x.slot==='manual'?'手动备份':x.slot==='previous'?'上一版':'自动备份')+' · '+x.time]));
+  $('#restoreBook').disabled=$('#restoreSlot').hidden=!slots.length;
+  $('#manageShares').onclick=()=>sharing(m,target());
+  $('#createBackup').onclick=()=>action('backup',{target:target()});
+  $('#restoreBook').onclick=()=>action('recover',{target:target(),slot:$('#restoreSlot').value})
+ }
+ if($('#managePerson')){$('#managePerson').onchange=paintMember;paintMember()}
+ $('#manageWork').onchange=paintBook;paintBook();
+ $('#createInvite').onclick=()=>{
+  const name=f.elements.name.value.trim();
+  if(!name){f.elements.name.focus();$('#spaceFeedback').textContent='请填写成员备注。';return}
+  action('invite',{target:target(),role:$('#manageInviteRole').value,name})
+ }
+}
+
+;
 // A member's display name and authorized shelves come only from the server.
 // Member references never double as invitations. No administrator notes here.
-function spaceTools({send,roles,switchTo,panel}){
+function profileIssue(name){
+ const s=name.replace(/^ +| +$/g,'');
+ if(Array.from(s).length<2||Array.from(s).length>24)return '用户名须为 2–24 个字符。';
+ if(/[^\p{L}\p{Nd} _]/u.test(s))return '只能使用汉字、字母、数字、空格和下划线。';
+ return ''
+}
+window.resumeLocalWork=id=>{
+ const p=db.projects.find(x=>x.id===id);
+ if(p)switchTo(p,db.active[id]||p.scenes[0].id,false);
+};
+function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  const shortcut=document.createElement('button');
  shortcut.id='spaceOpen';shortcut.type='button';shortcut.hidden=true;
  $('#sideScroll').after(shortcut);
- const ready=()=>live?.direct&&live.spaces&&live.state==='online'&&!live.switchTarget;
+ const ready=()=>session()?.spaces&&session().state==='online'&&!session().switchTarget;
  function paint(){
-  const l=live;
+  const l=session();
   shortcut.hidden=!l?.spaces;
   if(shortcut.hidden)return;
   const label=l.nickname||'设置用户名';
@@ -3504,16 +3957,17 @@ function spaceTools({send,roles,switchTo,panel}){
  }
  function open(){
   if(!ready())return panel();
-  if(live.directory)show(live.directory);
+  if(session().directory)show(session().directory);
   else modal('我的空间','<p class="subtle" id="spaceLoading" role="status">正在读取作品列表…</p>',null,'',480);
   request('list')
  }
  shortcut.onclick=open;
  ACTIONS.workspace=open;
- const local=ACTIONS.projects;ACTIONS.projects=(...args)=>live?.spaces?open():local(...args);
- const start=ACTIONS.new;ACTIONS.new=(...args)=>live?.spaces?open():start(...args);
+ const local=ACTIONS.projects;ACTIONS.projects=(...args)=>session()?.spaces?open():local(...args);
+ ACTIONS.new=()=>workDialog();
+ const admin=()=>{const m=session()?.directory;if(!ready())return panel();if(m)adminTools(m,request,open,sharing);else open()};
  function show(m){
-  const l=live;
+  const l=session();
   function group(title,items){
    if(!items.length)return '';
    return '<div class="spaceSection"><h3>'+title+'</h3><small>'+items.length+' 部</small></div>'+items.map(b=>{
@@ -3525,18 +3979,35 @@ function spaceTools({send,roles,switchTo,panel}){
    }).join('')
   }
   const owned=m.books.filter(b=>b.owner),shared=m.books.filter(b=>!b.owner);
+  const role=m.serverAdmin?'服务器管理员':m.books.some(b=>b.manage&&!b.owner)?'项目管理员':'';
+  const control=(id,text)=>'<button type="button" class="secondary" id="'+id+'">'+text+'</button>';
   const f=modal('我的空间','<div class="spaceWrap" id="spaceList"><div class="spaceProfile">'+
-   input('用户名','nickname',l.nickname||'','其他成员看到的名字','id="spaceName" maxlength="24" spellcheck="false"')+
+   input('用户名','nickname',l.nickname||'','','id="spaceName" maxlength="48" spellcheck="false"')+
    '<button type="button" id="spaceRename" class="secondary">保存用户名</button></div>'+
    '<p class="subtle">用户名会显示在协作和共享列表中，不用于登录。换设备时，请联系管理员重新签发邀请。</p>'+
-   '<p class="spaceNotice">私人作品默认仅本人可见。服务器管理员可以查看服务器上的作品。请勿转发个人邀请。</p>'+
+   '<p class="spaceNotice">私人作品默认仅本人可见。本版本中服务器所有者可以查看私人作品，服务器管理员不能查看未共享的私人作品。请勿转发个人邀请。</p>'+
    '<div id="spaceFeedback" role="status"></div>'+
-   (m.readOnlyAll?'<p class="subtle">管理员已将全部作品设为只读。仍可阅读作品和设置用户名。</p>':m.canCreate?'<button type="button" class="primary" id="spaceCreate">＋ 新建私人作品</button>':'<p class="subtle">管理员已暂停新建私人作品。已有作品仍可按权限打开。</p>')+
+   (m.readOnlyAll?'<p class="subtle">管理员已将全部作品设为只读。仍可阅读作品和设置用户名。</p>':m.canCreate?'<button type="button" class="primary" id="spaceCreate">＋ 新建作品</button>':'<p class="subtle">管理员已暂停新建私人作品。已有作品仍可按权限打开。</p>')+
+   '<div class="spaceActions">'+(role?control('spaceAdmin','管理 · '+role):'')+
+   (!l.lobby?control('spaceCloseBook','关闭作品，保持在线'):'')+
+   (!web&&l.lobby?control('spaceLocal','本机作品'):'')+
+   (web&&boot.joinedCode?control('saveCredential','复制我的重连邀请'):'')+
+   control('spaceDisconnect',web?'退出并锁定':'断开连接')+'</div>'+
+   (!m.books.length?'<p class="subtle">还没有作品。'+(m.canCreate?'可以新建作品，或从示例开始。':'等待管理员分配作品。')+'</p>':'')+
    group('我的作品',owned)+group('与我共享',shared)+'</div>',null,'',560);
+  if($('#spaceAdmin'))$('#spaceAdmin').onclick=admin;
+  if($('#spaceCloseBook'))$('#spaceCloseBook').onclick=()=>switchTo(l,lobbyId);
+  if($('#spaceLocal'))$('#spaceLocal').onclick=()=>local();
+  if($('#saveCredential'))$('#saveCredential').onclick=async()=>{
+   try{await navigator.clipboard.writeText(boot.joinedCode);toast('已复制私人邀请，请妥善保存，切勿转发。')}
+   catch{modal('保存我的重连邀请','<p>仅供本人下次登录。请妥善保存，不要转发。</p>'+input('我的邀请','invite',boot.joinedCode,'','readonly autofocus'),null,'',470)}
+  };
+  $('#spaceDisconnect').onclick=()=>l.leave();
   const name=f.elements.nickname;
+  name.oninput=()=>{$('#spaceFeedback').textContent=''};
   const rename=()=>{
-   const nickname=name.value.trim();
-   if(!nickname){name.focus();$('#spaceFeedback').textContent='请填写用户名。';return}
+   const nickname=name.value.replace(/^ +| +$/g,'');
+   if(profileIssue(nickname)){name.focus();$('#spaceFeedback').textContent=profileIssue(nickname);return}
    request('rename',{nickname})
   };
   $('#spaceRename').onclick=rename;
@@ -3546,16 +4017,17 @@ function spaceTools({send,roles,switchTo,panel}){
   f.querySelectorAll('[data-share]').forEach(btn=>btn.onclick=()=>sharing(m,btn.dataset.share))
  }
  function sharing(m,id){
-  const b=m.books.find(x=>x.id===id&&x.owner);
+  const b=m.books.find(x=>x.id===id&&(x.owner||x.manage));
   if(!b||m.readOnlyAll)return show(m);
-  const shares=b.shares||[],members=[{id:'all',name:'服务器全体成员'},...m.members];
-  for(const x of shares)if(!members.some(t=>t.id===x.member))members.push({id:x.member,name:'未命名或已暂停的成员'});
+  const shares=b.shares||[],all=b.canBroadcast??(b.manage&&(b.owner||!b.personal)&&b.visibility==='public');
+  const members=[...(all?[{id:'all',name:'服务器全体成员'}]:[]),...m.members];
+  for(const x of shares)if(x.member!=='all'&&!members.some(t=>t.id===x.member))members.push({id:x.member,name:'未命名或已暂停的成员'});
   const form=modal('管理共享','<div class="spaceWrap" id="spaceSharing"><b class="spaceTitle">'+esc(b.title)+'</b>'+
    '<p class="subtle">共享整部作品，包括其中的每一篇。列表只显示已设置用户名的可用成员。取消共享后，对方已保存的本机副本仍会保留。</p>'+
    '<div id="spaceFeedback" role="status"></div>'+members.map((x,i)=>{
     const role=shares.find(t=>t.member===x.id)?.role||'none';
     return '<div class="spaceMember"><span>'+esc(x.name)+'</span>'+
-     (role==='admin'?'<small>由管理员授权</small>':'<select aria-label="'+esc(x.name)+'的权限" data-grantee="'+i+'">'+options([['none','不单独授权'],['read','只读'],['edit','可编辑']].map(([k,t])=>[k,i===0&&k==='none'?'不向全体共享':t]),role)+'</select>')+'</div>'
+     (role==='admin'&&!m.serverAdmin?'<small>由管理员授权</small>':'<select aria-label="'+esc(x.name)+'的权限" data-grantee="'+i+'">'+options([['none','不单独授权'],['read','只读'],['edit','可编辑'],...(b.manage&&m.serverAdmin&&x.id!=='all'?[['admin','项目管理员']]:[])].map(([k,t])=>[k,x.id==='all'&&k==='none'?'不向全体共享':t]),role)+'</select>')+'</div>'
    }).join('')+'<p class="subtle">向全体共享会同时开放给以后加入的成员。涉及私人内容时，建议只指定协作者。</p><button type="button" class="secondary" id="backToSpace">返回我的空间</button></div>',null,'',510);
   form.dataset.sharing=id;
   $('#backToSpace').onclick=open;
@@ -3570,8 +4042,13 @@ function spaceTools({send,roles,switchTo,panel}){
   if(!Array.isArray(m.books)||!Array.isArray(m.members))return;
   if(m.readOnlyAll)m.canCreate=false;
   l.directory=m;l.nickname=m.nickname||'';if(l.nickname)l.name=l.nickname;
-  l.canCreate=!!m.canCreate;paint();
+  l.canCreate=!!m.canCreate;l.serverAdmin=!!m.serverAdmin;l.canPublic=!!m.canPublic;l.samples=m.samples||l.samples;paint();
+  if(m.invite&&!m.error){showAdminInvitation(m.invite,admin);return}
+  if(!m.error&&!m.created&&dialog.open&&$('#memberTools')){
+    if(!m.serverAdmin&&!m.books.some(b=>b.manage&&!b.owner)||m.action!=='update'||!$('#memberTools').contains(document.activeElement))admin();l.paint();return
+  }
   if(m.error){
+   if(dialog.open&&$('#memberTools'))admin();
    if(dialog.open&&$('#spaceFeedback')){$('#spaceFeedback').textContent=m.error;dialog.querySelectorAll('[data-grantee]').forEach(x=>x.disabled=false)}
    else toast(m.error,5000);
    if(m.action==='share'&&dialog.open&&$('#spaceSharing')){sharing(m,dialog.querySelector('form').dataset.sharing);$('#spaceFeedback').textContent=m.error}
@@ -3591,9 +4068,15 @@ function spaceTools({send,roles,switchTo,panel}){
   }
   l.paint()
  }
- window.newPrivateWork=q=>{if(live?.directory?.readOnlyAll)return toast('当前仅允许阅读。');request('create',{source:JSON.stringify({format:'yhh-1',project:q})})};
+ window.startServerWork=(q,visibility='private',role='read')=>{
+  const l=session();
+  if(!ready()||!l.canCreate||visibility==='public'&&!l.canPublic){toast('当前无权创建这类作品。');return false}
+  if(window.directPending?.()){l.push();toast('请等当前作品保存后再创建。');return false}
+  request('create',{visibility,role,...(q.sample?{sample:q.sample}:{source:JSON.stringify({format:'yhh-1',project:q})})})
+ };
+ window.newPrivateWork=q=>window.startServerWork(q);
  window.openSpace=open;
- return {paint,receive,open}
+ return {paint,receive,open,admin}
 }
 
 ;
@@ -3601,11 +4084,59 @@ function spaceTools({send,roles,switchTo,panel}){
 // contain a grant identifier and Yjs history, never a bearer secret or an address.
 ;(()=>{
  const bridge=boot.bridge,cache=db.directDrafts??={};
- const roles={admin:'管理员',edit:'编辑者',read:'只读者'};
+ const roles={admin:'项目管理员',edit:'编辑者',read:'只读'};
+ const lobbyId='0'.repeat(32),web=typeof boot!=='undefined';
+ let parked=null,resumeLocal='',localNext=null,showSpaceOnArrival=true;
+ const session=()=>live||parked;
+ window.yhhSession=session;
+ window.yhhWorkContext=()=>{
+  const l=session();
+  return {online:l?.state==='online',web,canCreate:!!l?.canCreate,canPublic:!!l?.canPublic,
+   preferServer:web||!!live,samples:l?.directory?.samples||l?.samples||[],transport:l?.state==='online'?route(l):'离线'}
+ };
+ if(web){
+  const landing=document.createElement('section');landing.id='webLanding';
+  landing.innerHTML='<img alt=""><h2>我的空间</h2><p>已连接服务器，可以打开作品或新建作品。</p><div class="spaceActions">'+
+   '<button class="primary" id="landingOpen">打开作品</button><button class="secondary" id="landingNew">新建作品</button>'+
+   '<button id="landingQuit">退出并锁定</button></div>';
+  landing.querySelector('img').src=$('.brand img').src;
+  $('main').append(landing);$('#landingOpen').onclick=()=>spaces.open();
+  $('#landingNew').onclick=()=>workDialog(null,true);$('#landingQuit').onclick=()=>boot.lock()
+ }
+ const identity=document.createElement('button');
+ identity.type='button';identity.id='memberIdentity';identity.hidden=true;identity.onclick=()=>spaces.open();
+ $('#modeSwitch').before(identity);
+ const adminButton=document.createElement('button');
+ adminButton.type='button';adminButton.id='adminConsole';adminButton.textContent='管理';adminButton.hidden=true;
+ adminButton.onclick=()=>spaces.admin();identity.after(adminButton);
+ const apply=document.createElement('button');apply.type='button';apply.id='offlineApply';apply.hidden=true;
+ if(!web){
+  apply.innerHTML=icon('people',16)+'申请加入服务器';
+  $('#libraryShortcut').before(apply);
+  apply.onclick=()=>window.openJoinRequest('desktop',code=>{panel();connect({invite:yhhInviteText(code)})})
+ }
+ function identityStatus(){
+  const l=session(),enabled=l?.state==='online';
+  apply.hidden=web||!!l||!!joining;
+  if(web){$('#landingNew').hidden=!l?.canCreate;$('#newWork').hidden=!l?.canCreate}
+  identity.hidden=!l;identity.disabled=!enabled;
+  const title=l?.serverAdmin?'服务器管理员':l?.directory?.books?.some(b=>b.manage&&!b.owner)||l?.role==='admin'&&!l.owner?'项目管理员':'';
+  identity.textContent=l?(l.nickname||l.name||'我的空间')+(title?' · '+title:''):'';
+  identity.title=identity.textContent;adminButton.hidden=!l||!title;adminButton.disabled=!enabled;
+ }
+ function stopTimers(l){for(const t of [l.move,l.retry,l.timer,l.deadline])clearTimeout(t)}
+ window.startLocalWork=q=>{
+  if(web)return;
+  if(live){
+   if(live.state!=='online'||live.switchTarget||window.directPending()){live.push();toast('请等待连接恢复并保存完成后再新建。');return false}
+   localNext=q;showSpaceOnArrival=false;switchTo(live,lobbyId);return
+  }
+  startProject(q);markStatus()
+ };
  const relay=c=>c?.endpoint==='emqx';
- const route=c=>relay(c)?'中转连接':'IPv6 直连';
+ const route=c=>relay(c)?'EMQX 中转':'IPv6 直连';
  const ipv6=/^\[[a-fA-F0-9:]+\]:\d{1,5}$/;
- window.directRoute=()=>live?.direct&&live.state==='online'?route(live):'离线模式';
+ window.directRoute=()=>session()?.state==='online'?route(session()):'离线';
  const errors={
   upgrade:'请联系管理员更新服务器并刷新网页。',
   denied:'邀请无效、已撤销或不属于这份作品。请联系服务器管理员。',
@@ -3626,7 +4157,7 @@ function spaceTools({send,roles,switchTo,panel}){
   offline:'连接已中断或超时。请核对服务器地址、入站放行和网络路径。'
  };
  let cards=[],joining=null,issue='';
- const send=(op,params={},l=live)=>bridge.postMessage({type:'direct',op,ticket:l?.ticket||'',...params});
+ const send=(op,params={},l=session())=>bridge.postMessage({type:'direct',op,ticket:l?.ticket||'',...params});
  const unpack=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
  function encode(buf){
   let raw='';for(let i=0;i<buf.length;i+=16384)raw+=String.fromCharCode(...buf.subarray(i,i+16384));
@@ -3641,12 +4172,13 @@ function spaceTools({send,roles,switchTo,panel}){
  window.directStatus=()=>live?.direct?(window.directPending()?'待同步':live.state==='online'?'服务器已保存':'仅存本机'):'仅存本机';
  let aiJob=null;
  function aiRefresh(){
+  const live=session();
   if(aiJob&&(aiJob.owner!==live||live?.state!=='online'||!live?.ai||live.ticket!==aiJob.ticket))
    aiJob.finish(false,'连接已改变，AI 任务已结束。');
   window.YhhAssistant?.refresh()
  }
  window.yhhAIRequest=(payload,onUpdate)=>{
-  const l=live;
+  const l=session();
   if(!l?.direct||!l.ready||l.state!=='online'||!l.ai||l.readOnly||aiJob)
    return {cancel(){},promise:Promise.reject(Error(aiJob?'请等待上一次生成完成。':'当前无法使用 AI。'))};
   const job=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -3660,7 +4192,7 @@ function spaceTools({send,roles,switchTo,panel}){
   const stop=reason=>{
    if(aiJob?.job!==job)return;
    finish(false,reason);
-   if(l===live&&l.state==='online')send('aiCancel',{job},l)
+   if(l===session()&&l.state==='online')send('aiCancel',{job},l)
   };
   aiJob={job,owner:l,ticket:l.ticket,onUpdate,finish};
   timer=setTimeout(()=>stop('AI 等待超时，请重试。'),680000);
@@ -3672,7 +4204,7 @@ function spaceTools({send,roles,switchTo,panel}){
  function markStatus(){
   aiRefresh();
   const l=live?.direct?live:null,c=live?null:lastDraft();
-  spaces.paint();
+  spaces.paint();identityStatus();
   badge.hidden=!l&&!c;
   if(l){
    const pending=window.directPending()||l.state!=='online';
@@ -3688,16 +4220,16 @@ function spaceTools({send,roles,switchTo,panel}){
    badge.onclick=()=>panel()
   }
  }
- const spaces=spaceTools({send,roles,switchTo,panel});
+ const spaces=spaceTools({send,roles,switchTo,panel,session,lobbyId,web});
  function switchTo(l,target,revoked=false){
-  if(l!==live||!l.spaces||!target)return;
+  if(l!==session()||!l.spaces||!target||l.switchTarget)return;
   if(target===l.wireId&&!revoked){closeDialog();return}
   if(!revoked&&l.state!=='online')return toast('请等连接恢复后再切换作品。');
   if(!revoked&&window.directPending()){l.push();return toast('还有修改正在同步，请保存完成后再切换。')}
   if(dialog.open)closeDialog();
   if(revoked&&l.dirty)checkpoint('共享结束前的本机稿',true);
   else if(lastChange)checkpoint();
-  lastChange=0;snapshot(l);schedule();flush();
+  lastChange=0;if(!l.lobby)snapshot(l);schedule();flush();
   for(const t of [l.move,l.retry,l.timer,l.deadline])clearTimeout(t);
   l.timer=0;l.switchTarget=target;
   app.inert=true;hideFinder();menu.hidden=true;hideSuggestions();
@@ -3705,6 +4237,8 @@ function spaceTools({send,roles,switchTo,panel}){
  }
  function access(l,m){
   if(!roles[m.role])return;
+  for(const prop of ['serverAdmin','canCreate','canPublic','owner','nickname','samples'])if(m[prop]!==undefined)l[prop]=m[prop];
+  if(l.lobby){l.role=m.role;l.readOnly=m.role==='read';if(m.ai!==undefined){l.ai=!!m.ai;l.aiAdult=!!m.aiAdult}l.paint();return}
   const changed=l.role!==m.role;
   if(m.op==='welcome'){l.nickname=m.nickname||'';l.name=m.name;l.owner=!!m.owner;l.canCreate=!!m.canCreate}
   if(m.ai!==undefined){l.ai=!!m.ai;l.aiAdult=!!m.aiAdult}
@@ -3728,17 +4262,22 @@ function spaceTools({send,roles,switchTo,panel}){
   if(backed&&m.op!=='welcome')reconnect(l)
  }
  function panel(){
-  if(live){
-   const l=live;
-   modal('协作','<div class="dcSummary"><b>'+esc(P.title)+'</b><span id="dcState"></span></div>'+
+  if(session()){
+   const l=session();
+   modal('服务器连接','<div class="dcSummary"><b>'+esc(l.lobby?'服务器':P.title)+'</b><span id="dcState"></span></div>'+
     '<p class="subtle" style="overflow-wrap:anywhere"><span id="dcRoute"></span>　·　'+roles[l.role]+'</p><p id="dcError" role="alert"></p><div id="dcPeople"></div>'+
     '<details><summary>服务器证书指纹 · SHA-256</summary><code class="dcPin">'+esc(l.pin)+'</code></details>'+
     (l.spaces?'<button type="button" class="secondary" id="dcSpace">我的空间 · '+esc(l.nickname||'设置用户名')+'</button>':'')+
     '<p class="subtle">协作期间请保持服务器运行。'+(l.readOnly?'你可以阅读和保存本机副本。':'待同步的修改会在重连后继续合并。')+'</p>'+
-    '<div class="flex spread"><button type="button" class="danger" id="dcLeave">退出协作</button>'+
-    (l.role==='admin'?'<button type="button" class="secondary" id="dcBackup">备份服务器主稿</button>':'')+
+    '<div class="flex spread"><button type="button" class="danger" id="dcLeave">断开连接</button>'+
+    (!l.lobby&&l.role==='admin'?'<button type="button" class="secondary" id="dcBackup">备份服务器主稿</button>':'')+
     '<button type="button" class="primary" id="dcRetry">重新连接</button></div>',null,'',540);
    if($('#dcSpace'))$('#dcSpace').onclick=spaces.open;
+   if(!l.lobby&&l.spaces){
+    const closeBook=document.createElement('button');closeBook.type='button';closeBook.className='secondary';closeBook.id='closeBook';
+    closeBook.textContent='关闭作品，保持在线';closeBook.onclick=()=>switchTo(l,lobbyId);
+    $('#dcSpace').after(closeBook)
+   }
    $('#dcLeave').onclick=()=>{closeDialog();l.leave()};
    $('#dcRetry').onclick=()=>reconnect(l);
    if($('#dcBackup'))$('#dcBackup').onclick=()=>send('snapshot');
@@ -3747,16 +4286,16 @@ function spaceTools({send,roles,switchTo,panel}){
  }
  window.directPanel=panel;
   function reconnect(l){
-  if(l!==live)return;
+  if(l!==session())return;
   clearTimeout(l.retry);send('close',{},l);l.state='connecting';l.error='';l.ticket=uid();l.flight=null;l.single=null;l.queue=[];
   l.peers.clear();l.paint();send('open',{grant:l.grant,target:l.switchTarget||l.wireId,previous:l.session},l)
  }
  function broken(l,m){
-  if(m.code==='scope'&&l.home&&l.wireId!==l.home&&!l.switchTarget){
-   toast('共享已结束，正在返回原作品。',4500);switchTo(l,l.home,true);return
+  if(m.code==='scope'&&l.spaces&&!l.lobby&&!l.switchTarget){
+   toast('共享已结束，正在返回我的空间。',4500);switchTo(l,lobbyId,true);return
   }
   if(l.switchTarget){
-   app.inert=false;l.switchTarget='';
+   app.inert=false;l.switchTarget='';localNext=null;showSpaceOnArrival=true;
    if(m.code==='scope'||m.code==='denied'||m.code==='full'){
     toast('目标作品暂时无法打开，正在恢复上一份作品。',4200);
     reconnect(l);return
@@ -3767,6 +4306,7 @@ function spaceTools({send,roles,switchTo,panel}){
   if(m.code==='conflict'){
    boot.lock('conflict');return
   }
+  if(l.lobby&&['revoked','denied','scope','forbidden'].includes(m.code)){l.leave();toast(l.error);return}
   if(['revoked','denied','scope','forbidden'].includes(m.code)){
    if(dialog.open&&!$('#dcState'))closeDialog();l.directory=null;l.readOnly=true;
    script.contentEditable='false';app.classList.add('directRead');
@@ -3793,7 +4333,50 @@ function spaceTools({send,roles,switchTo,panel}){
    base:l.dirty?encode(l.shadow.encode()):undefined}
  }
  window.beforeDirectBackup=()=>{if(live?.direct)snapshot(live)};
+ function lobby(m,ticket){
+  if(m.project!==lobbyId||!m.spaces)throw Error('无效的服务器会话');
+  const l=parked={...m,ticket,wireId:lobbyId,state:'online',readOnly:m.role==='read',ready:true,direct:true,
+    peers:new Map(),wait:1700,queue:[],unsub(){},cursor(){},cursors(){},push(){},drain(){}};
+  live=null;app.inert=false;app.classList.remove('directRead');
+  if(dialog.open)closeDialog();
+  if(web){
+   app.classList.add('webLobby');
+   if($('#toast').textContent.startsWith('已打开「'))$('#toast').hidden=true;
+   P=db.projects[0];S=P.scenes[0];lastChange=0;active=0;tab='scenes';
+   undoList.length=redoList.length=0;lastEdit='';filter='all';renderAll(true);
+   script.contentEditable='false';document.title='圆乎乎'
+  }else{
+   script.contentEditable='true';
+   if(localNext){const q=localNext;localNext=null;startProject(q)}
+   else if(resumeLocal&&db.projects.some(p=>p.id===resumeLocal))window.resumeLocalWork(resumeLocal);
+   else renderAll(true);
+   resumeLocal=''
+  }
+  l.paint=()=>{
+   if(parked!==l)return;
+   const on=l.state==='online';
+   $('#collab').className='live '+(on?'online':'busy');
+   $('#collab').innerHTML=icon('library',18)+'<span>我的空间</span>';
+   $('#collab').title='查看我的空间';markStatus();window.shelfRefresh?.();
+   if($('#dcState')&&dialog.open){
+    $('#dcRoute').textContent=route(l);$('#dcState').textContent=on?'在线':'连接中';
+    $('#dcRetry').hidden=on;$('#dcError').textContent=l.error||''
+   }
+  };
+  l.leave=()=>{
+   if(web)return boot.lock();
+   stopTimers(l);send('close',{},l);parked=null;localNext=null;
+   $('#collab').className='';$('#collab').innerHTML=icon('people',18)+'<span>协作</span>';$('#collab').title='连接服务器';
+   if(dialog.open)closeDialog();markStatus();window.shelfRefresh?.();toast('已断开连接，本机作品可继续编辑。')
+  };
+  l.paint();
+  if(showSpaceOnArrival)spaces.open();else send('space',{action:'list'});
+  showSpaceOnArrival=true
+ }
  function begin(m,ticket){
+  if(m.lobby)return lobby(m,ticket);
+  if(!web&&!resumeLocal)resumeLocal=P.id;
+  app.classList.remove('webLobby');parked=null;
   const cacheKey=DESKTOP&&m.home&&m.project!==m.home?m.grant+'@'+m.project:m.grant;
   const d=cache[cacheKey];
   let original=d&&db.projects.find(p=>p.id===d.id);
@@ -3820,7 +4403,7 @@ function spaceTools({send,roles,switchTo,panel}){
    }
   }else doc.merge(bytes);
   const l={ticket,cacheKey,home:m.home||m.project,spaces:!!m.spaces,nickname:m.nickname||'',owner:!!m.owner,canCreate:!!m.canCreate,doc,shadow,model:doc,direct:true,ready:true,state:'online',name:m.name,role:m.role,
-   ai:!!m.ai,aiAdult:!!m.aiAdult,wireId:m.project,grant:m.grant,session:m.session||m.grant,endpoint:m.endpoint,pin:m.pin,localId:original?.id||uid(),dirty:pending,
+   serverAdmin:!!m.serverAdmin,canPublic:!!m.canPublic,samples:m.samples||[],ai:!!m.ai,aiAdult:!!m.aiAdult,wireId:m.project,grant:m.grant,session:m.session||m.grant,endpoint:m.endpoint,pin:m.pin,localId:original?.id||uid(),dirty:pending,
    readOnly:m.role==='read',queue:[],peers:new Map(),wait:1700,rev:m.rev,seq:0,version:0};
   if(lastChange)checkpoint();
   const project=fromDoc(doc,l.localId);
@@ -3839,7 +4422,8 @@ function spaceTools({send,roles,switchTo,panel}){
   active=0;filter='all';tab='scenes';lastChange=0;lastEdit='';undoList.length=redoList.length=0;
   install(l);
   if(dialog.open)closeDialog();renderAll(true);l.paint();checkpoint('进入协作');schedule();flush();l.cursor();l.plan();
-  toast(fork?'检测到独立修改或合并冲突，本机稿已放入「版本记录」，可与服务器稿对照。':'已通过 '+route(l)+' 进入「'+P.title+'」',fork?8000:2400)
+  if(l.spaces)send('space',{action:'list'});
+  toast(fork?'检测到独立修改或合并冲突，本机稿已放入「版本记录」，可与服务器稿对照。':'已打开「'+P.title+'」',fork?8000:2400)
  }
  function install(l){
   script.contentEditable=String(!l.readOnly);
@@ -3961,13 +4545,13 @@ function spaceTools({send,roles,switchTo,panel}){
   bridge.addEventListener('message',e=>{
   const frame=e.data;if(frame?.type!=='direct')return;
   const m=frame.data;
-  const l=live;if(!l?.direct||frame.ticket!==l.ticket)return;
-  if(m.op==='space'){spaces.receive(l,m);return}
+  const l=session();if(!l?.direct||frame.ticket!==l.ticket)return;
+  if(m.op==='space'){spaces.receive(l,m);identityStatus();return}
   if(m.op==='permission'){access(l,m);return}
   if(m.op==='welcome'&&l.switchTarget){
    try{
     if(l.switchTarget!==m.project||l.grant!==m.grant)throw Error();
-    l.unsub();l.ready=false;live=null;lastChange=0;
+    l.unsub();l.ready=false;live=null;parked=null;lastChange=0;
     if(typeof boot!=='undefined')boot.changeBook(m);
     app.inert=false;begin(m,frame.ticket);
    }catch{
@@ -3976,6 +4560,10 @@ function spaceTools({send,roles,switchTo,panel}){
     send('close',{},l);script.contentEditable='true';app.classList.remove('directRead');markStatus();toast('无法打开作品，请重新连接。',5200)
    }
    return
+  }
+  if(m.op==='welcome'&&l.lobby){
+   if(!m.lobby||m.project!==lobbyId||m.grant!==l.grant)return broken(l,{code:'denied'});
+   Object.assign(l,m,{state:'online',wait:1700,error:''});access(l,m);send('space',{action:'list'});return
   }
   if(m.op==='welcome')access(l,m);
   if(m.op==='aiStatus'||m.op==='welcome'){
@@ -3991,6 +4579,7 @@ function spaceTools({send,roles,switchTo,panel}){
   }
   if(m.op==='error'){broken(l,m);return}
   if(m.op==='welcome')l.session=m.session||m.grant;
+  if(l.lobby)return;
   if(m.op==='members'){
    l.peers=new Map(m.members.map((p,color)=>[p.session||p.grant,{...p,color}]).filter(([id])=>id!==l.session));
    l.paint();l.cursor();return
@@ -4021,6 +4610,12 @@ function spaceTools({send,roles,switchTo,panel}){
   live.push();schedule();flush()
  });
  window.directBadgeRefresh=markStatus;
+ window.yhhDisconnect=()=>session()?.leave();
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden||!live?.direct||!live.model||!live.ready)return;
+  if(!live.readOnly&&!composing&&!live.noteComposing)live.model.write({...P,id:live.wireId});
+  live.push();schedule();flush()
+ });
  boot.changeBook=welcome=>{
   const old=boot.vault;
   boot.vault=boot.nextVault;delete boot.nextVault;
@@ -4035,6 +4630,7 @@ function spaceTools({send,roles,switchTo,panel}){
  };
  boot.disposeEditor=()=>{
   clearTimeout(statsTimer);clearTimeout(timer);clearTimeout(writeTimer);
+  if(parked){stopTimers(parked);parked=null}
   if(live){
    for(const t of [live.move,live.retry,live.timer,live.deadline])clearTimeout(t);
    live.unsub?.();live=null;
@@ -4042,15 +4638,17 @@ function spaceTools({send,roles,switchTo,panel}){
   window.spaceMediaReset?.()
  };
  boot.saveNow=()=>{if(live){schedule();flush()}};
- $('#webSignOut').onclick=()=>live?.leave();
+ $('#webSignOut').onclick=()=>session()?.leave();
+ boot.pushNow=()=>live?.push?.();
  window.shelfRefresh=()=>{
+  const live=session();
   const mode=$('#modeSwitch');mode.hidden=false;
   mode.dataset.state=live?.state==='online'?'on':'busy';
-  mode.querySelector('span').textContent=live?.state==='online'?'中转连接':'重连中';
+  mode.querySelector('span').textContent=live?.state==='online'?'在线':'连接中';
   mode.title='协作状态';mode.onclick=panel
  };
  begin(boot.welcome,boot.ticket);
- if(!live?.ready)throw Error('Unable to enter');
+ if(!session()?.ready)throw Error('Unable to enter');
 })();
 
 ;
@@ -4100,12 +4698,15 @@ function spaceTools({send,roles,switchTo,panel}){
  const prompt=$('#aiPrompt'),adult=$('#aiAdult'),status=$('#aiStatus'),output=$('#aiText'),name=$('#aiName'),links=$('#aiLinks');
  let owner=null,project,session,grant,allowAdult,task='continue',target=null,job=null,result=false,notice=false,disposed=false;
  function allowed(){
+  const live=window.yhhSession?.()||null;
   return !!(!disposed&&live?.direct&&live.ready&&live.state==='online'&&!live.readOnly&&live.ai)
  }
  function current(){
+  const live=window.yhhSession?.()||null;
   return allowed()&&owner===live&&session===live.session&&grant===live.grant&&project===P.id&&allowAdult===!!live.aiAdult
  }
  function refresh(){
+  const live=window.yhhSession?.()||null;
   if(disposed)return;
   if(!current()){
    reset();desk.close();adult.checked=false;task='continue';owner=null;
@@ -4140,22 +4741,26 @@ function spaceTools({send,roles,switchTo,panel}){
  function controls(){
   const busy=!!job,review=task==='review',canApply=tasks[task][3];
   for(const btn of $('#aiTabs').children){
+   btn.hidden=app.classList.contains('webLobby')&&btn.dataset.ai!=='ask';
    btn.disabled=busy||result;btn.setAttribute('aria-pressed',String(btn.dataset.ai===task))
   }
   $('#aiCompose').hidden=result;prompt.disabled=adult.disabled=busy||result;
   $('#aiRun').hidden=busy||result;$('#aiRun').textContent=review?'检查全文':'开始生成';
   $('#aiStop').hidden=$('#aiFold').hidden=!busy;
   $('#aiResult').hidden=$('#aiCopy').hidden=$('#aiReset').hidden=!result;
-  $('#aiUse').hidden=!result||!canApply;$('#aiUse').textContent=canApply||'';
+  $('#aiUse').hidden=!result||!canApply||app.classList.contains('webLobby');$('#aiUse').textContent=canApply||'';
   $('#aiPerson').hidden=task!=='character';
-  $('#aiResultLabel').textContent=({character:'人物小传',ask:'回答',review:'可能受影响的'+(unit()==='章'?'章节':'场次')+' · 生成时的编号'}[task]||'预览 · 可编辑')+(canApply?'，采纳后会同步给协作者':'');
+  $('#aiResultLabel').textContent=({character:'人物小传',ask:'回答',review:'可能受影响的'+(unit()==='章'?'章节':'场次')+' · 生成时的编号'}[task]||'预览 · 可编辑')+(canApply&&!owner?.lobby?'，采纳后会同步给协作者':'');
   output.readOnly=!canApply;
   $('#aiCaption').textContent=tasks[task][1];prompt.placeholder=tasks[task][2];
-  $('#aiScope').textContent=(review?'服务器上的 AI 将分批检查全文。':'服务器上的 AI 会读取本'+unit()+'光标附近的正文。')+'协作者看不到预览。';
+  $('#aiScope').textContent=app.classList.contains('webLobby')?'只发送本次要求。生成后可复制。':(review?'服务器上的 AI 将分批检查全文。':'服务器上的 AI 会读取本'+unit()+'光标附近的正文。')+'协作者看不到预览。';
   badge()
  }
  function pick(t){
   task=t;showStatus('');
+  if(app.classList.contains('webLobby')){
+   task='ask';$('#aiWhere').textContent='自由问答';$('#aiDetail').textContent='';controls();return
+  }
   $('#aiWhere').textContent=task==='review'?('检查全文 · 共 '+P.scenes.length+' '+unit()):target.title+
    (task==='continue'?' · 从第 '+(target.j+1)+' 段后续写':target.selected?' · 所选文字':task==='polish'?' · 当前段落':' · 当前段落附近');
   $('#aiDetail').textContent=t==='review'?'':t==='continue'?tail(target.rows.at(-1).text,170):head(target.selected||target.rows[0].text,380);
@@ -4169,6 +4774,7 @@ function spaceTools({send,roles,switchTo,panel}){
  function head(value,n){return value.slice(0,Math.max(0,n)).replace(/[\ud800-\udbff]$/,'')}
  function tail(value,n){return value.slice(Math.max(0,value.length-Math.max(0,n))).replace(/^[\udc00-\udfff]/,'')}
  function capture(){
+  if(app.classList.contains('webLobby')){target={};pick('ask');return}
   let {i,j,a,b}=selectionInfo();
   if(!S.blocks[i]||!S.blocks[j]){i=j=0;a=b=0}
   if(i<j&&b===0)b=S.blocks[--j].text.length;
@@ -4190,6 +4796,7 @@ function spaceTools({send,roles,switchTo,panel}){
   return [kindName(P),scene.act,scene.location,P.kind==='novel'?'':scene.place,P.kind==='novel'?'':scene.time].filter(Boolean).join(' · ')
  }
  function nearby(instruction){
+  if(app.classList.contains('webLobby'))return {context:'',selection:''};
   const start=locate(),end=start+target.rows.length-1,polishing=task==='polish';
   const selection=polishing?(target.selected||target.rows[0].text):task==='continue'?'':target.selected;
   if(polishing&&!selection.trim())throw Error('请先选中要润色的文字。');
@@ -4306,7 +4913,7 @@ function spaceTools({send,roles,switchTo,panel}){
  function adopt(){
   if(!current())return refresh();
   if(!result||job||!tasks[task][3])return;
-  if(composing||live.noteComposing)return showStatus('请先完成输入法选字。');
+  if(composing||live?.noteComposing)return showStatus('请先完成输入法选字。');
   const text=output.value;
   if(!text.trim())return showStatus('请先填写内容。');
   if(task==='character'){
@@ -4346,7 +4953,7 @@ function spaceTools({send,roles,switchTo,panel}){
  button.addEventListener('mousedown',e=>e.preventDefault());
  button.onclick=()=>{
   if(!current())return refresh();
-  if(composing||live.noteComposing)return toast('请先完成输入法选字。');
+  if(composing||live?.noteComposing)return toast('请先完成输入法选字。');
   if(!job&&!result){
    const previous=status.textContent;capture();
    if(notice)showStatus(previous)
@@ -5249,9 +5856,34 @@ function spaceTools({send,roles,switchTo,panel}){
   offline:'暂时无法验证，请核对邀请码，并确认服务器已开启中转连接。'
  };
  let current=null,entered=false,closing=false,sessionCard=null,grace=0;
+ const setName=$('profileForm'),firstName=$('firstName'),apply=$('gateApply');
+ function profile(show,feedback=''){
+  setName.hidden=!show;form.hidden=show;apply.hidden=show;
+  $('gateTitle').textContent=show?'设置用户名':'输入邀请码';
+  document.querySelector('.inviteHint').hidden=show;$('privateNote').hidden=show;
+  $('profileJoin').disabled=false;$('profileError').textContent=feedback;
+  if(show)firstName.focus();else firstName.value=''
+ }
+ setName.onsubmit=e=>{
+  e.preventDefault();
+  if(!current||!current.naming||entered||closing)return;
+  const issue=profileIssue(firstName.value);
+  if(issue){$('profileError').textContent=issue;firstName.focus();return}
+  $('profileJoin').disabled=true;
+  current.link.message({op:'setName',nickname:firstName.value.replace(/^ +| +$/g,'')})
+ };
+ firstName.oninput=()=>$('profileError').textContent='';
+ $('profileCancel').onclick=()=>{end();busy(false);field.focus()};
+ apply.onclick=()=>{
+  if(entered||current||closing)return;
+  window.openJoinRequest('web',code=>{
+   if(entered||current||closing)return;
+   field.value=code;form.requestSubmit();if(current)current.joinedCode=code
+  })
+ };
  const status=(s,note=false)=>{info.dataset.tone=note?'note':'error';info.textContent=s};
  function busy(on){
-  field.disabled=submit.disabled=on;cancel.hidden=!on;
+  if(!on)profile(false);apply.disabled=on;field.disabled=submit.disabled=on;cancel.hidden=!on;
   submit.textContent=on?'正在验证…':'验证并进入';
   form.setAttribute('aria-busy',String(on))
  }
@@ -5273,7 +5905,7 @@ function spaceTools({send,roles,switchTo,panel}){
  function check(raw){
   const card=parseYhhInvite(raw);
   if(!card){status('请填写有效的服务器邀请码或邀请链接。');return}
-  if(card.endpoint!=='emqx'){status('IPv6 直连仅支持 EXE。请向服务器管理员索取中转邀请。');return}
+  if(card.endpoint!=='emqx'){status('IPv6 直连仅支持客户端。请向服务器管理员索取中转邀请。');return}
   return card
  }
  function takeLink(){
@@ -5321,7 +5953,7 @@ function spaceTools({send,roles,switchTo,panel}){
   if(op==='change')Object.assign(msg,{seq:m.seq,base:m.base,delta:m.delta});
   else if(op==='cursor')Object.assign(msg,{scene:m.scene,row:m.row,n:m.n,number:m.number});
   else if(op==='ai'||op==='aiCancel')Object.assign(msg,{job:m.job,task:m.task,context:m.context,selection:m.selection,instruction:m.instruction,nsfw:!!m.nsfw});
-    else if(op==='space')Object.assign(msg,{action:m.action,nickname:m.nickname,member:m.member,target:m.target,role:m.role,source:m.source});
+    else if(op==='space')Object.assign(msg,{action:m.action,nickname:m.nickname,member:m.member,target:m.target,role:m.role,source:m.source,visibility:m.visibility,sample:m.sample,name:m.name,field:m.field,value:m.value,slot:m.slot});
     else if(op!=='snapshot')return;
   c.link.message(msg)
  };
@@ -5338,9 +5970,13 @@ function spaceTools({send,roles,switchTo,panel}){
    return
   }
   const card=c.card;
+  if(msg.op==='nameRequired'&&!entered){
+   c.naming=true;profile(true,msg.error||'');return
+  }
   if(msg.op!=='welcome'||msg.schema!==2)return reject(c,'upgrade');
+  if(!card.target&&msg.home===card.project&&msg.lobby&&msg.project==='0'.repeat(32))card.target=msg.project;
   if(msg.grant!==card.grant||msg.project!==(card.target||card.project)||(msg.home&&msg.home!==card.project)||!['edit','read','admin'].includes(msg.role)||
-     !msg.session||!msg.state||!Number.isSafeInteger(msg.rev)||msg.rev<1)return reject(c,'denied');
+     !msg.session||!Number.isSafeInteger(msg.rev)||(msg.lobby?(msg.project!=='0'.repeat(32)||!msg.spaces||msg.rev!==0):(!msg.state||msg.rev<1)))return reject(c,'denied');
   Object.assign(msg,{endpoint:'emqx',endpoints:'emqx',pin:card.pin});
   clearTimeout(grace);grace=0;
   if(entered){
@@ -5356,9 +5992,9 @@ function spaceTools({send,roles,switchTo,panel}){
   }
   // Only a verified server reply allows access to this grant's local cache.
   try{
-   const vault=await unlockedStore(card);
+   const vault=await unlockedStore({...card,project:msg.project});
    if(current!==c||closing)return;
-   sessionCard=card;c.ready=true;entered=true;
+   sessionCard=card;c.ready=true;entered=true;boot.joinedCode=c.joinedCode||'';
    Object.assign(boot,{vault,activeProject:msg.project,role:msg.role,ticket:c.ticket,welcome:msg});
    field.value='';
    document.body.dataset.locking='true';
@@ -5391,6 +6027,7 @@ function spaceTools({send,roles,switchTo,panel}){
   window.YhhAssistant?.dispose();
   field.value='';clearTimeout(grace);sessionCard=null;
   if(entered&&!closing){
+   boot.pushNow?.();
    document.body.dataset.locking='true';document.title=bootTitle;
    try{boot.saveNow?.()}catch{}
   }
