@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; media-src blob:; frame-src blob:; connect-src wss://broker.emqx.io:8084; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="version" content="Alpha-11229b">
+<meta name="version" content="Alpha-11229c-1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>圆乎乎</title>
 <meta name="apple-mobile-web-app-title" content="圆乎乎">
@@ -679,6 +679,13 @@ body[data-locking] *{visibility:hidden!important}
 #webSignOut:hover{background:var(--soft)}
 
 
+#entryGate .rememberLine{display:flex;align-items:center;gap:9px;margin:8px 0 0;min-height:38px;font-size:14px;font-weight:500;cursor:pointer;width:fit-content}
+#entryGate #rememberDevice{appearance:auto;-webkit-appearance:checkbox;accent-color:#b8556e;width:18px;height:18px;margin:0;padding:0;cursor:pointer}
+#entryGate #rememberActions{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}
+#entryGate #rememberActions button{font-size:13px;color:#98465b;width:auto;height:36px;padding-inline:0}
+#entryGate #dcError:empty{min-height:10px}
+#entryGate #privateNote{margin-top:17px}
+
 #aiButton{position:relative;flex:none;color:var(--rose);font-size:14px;font-weight:600;gap:4px}
 #aiButton:hover,#aiButton[aria-expanded=true]{background:var(--soft)}
 #aiButton[data-status]:after{content:"";position:absolute;width:7px;height:7px;top:2px;right:2px;background:var(--pink);border-radius:50%;box-shadow:0 0 0 2px var(--chrome)}
@@ -889,6 +896,8 @@ body[data-locking] *{visibility:hidden!important}
   <form id="entryForm" autocomplete="off">
    <label for="dcInvite">私人邀请</label>
    <input id="dcInvite" placeholder="邀请码或邀请链接" type="password" maxlength="512" required autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="dcError">
+   <label class="rememberLine"><input type="checkbox" id="rememberDevice" checked autocomplete="off">记住此设备</label>
+   <div id="rememberActions" hidden><button type="button" id="deviceRetry">使用已记住的邀请重连</button><button type="button" id="deviceForget">忘记此设备</button></div>
    <div id="dcError" role="status" aria-live="polite"></div>
    <button id="gateJoin" type="submit" disabled>验证并进入</button>
    <button id="cancelCheck" type="button" hidden>取消验证</button>
@@ -1204,6 +1213,59 @@ async function unlockedStore(card){
  return store
 }
 
+// One opt-in credential per browser storage partition. The pointer contains no invite.
+// The non-exportable key is stored separately from drafts; same-origin code is trusted.
+const deviceAccess=(()=>{
+ const pointer='yhh.device.active.v1';
+ const id=()=>{try{return localStorage.getItem(pointer)||''}catch{return ''}};
+ function access(mode,action){
+  return new Promise((resolve,reject)=>{
+   let db,done=false;
+   const timer=setTimeout(()=>finish(Error('device storage timeout')),4000);
+   function finish(error,value){
+    if(done)return;done=true;clearTimeout(timer);db?.close();
+    if(error)reject(error);else resolve(value)
+   }
+   const open=indexedDB.open('yhh.device.v1',1);
+   open.onupgradeneeded=()=>open.result.createObjectStore('device');
+   open.onblocked=open.onerror=()=>finish(Error('device unavailable'));
+   open.onsuccess=()=>{
+    db=open.result;if(done){db.close();return}
+    try{
+     const tx=db.transaction('device',mode),store=tx.objectStore('device');
+     const req=action(store);
+     tx.oncomplete=()=>finish(null,req?.result);
+     tx.onabort=tx.onerror=()=>finish(Error('device transaction'))
+    }catch(e){finish(e)}
+   }
+  })
+ }
+ async function forget(ref){
+  if(!ref)return;
+  if(ref===id())localStorage.removeItem(pointer);
+  await access('readwrite',store=>store.delete(ref))
+ }
+ async function save(code,active){
+  const ref=crypto.randomUUID(),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const box=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(code));
+  if(!active())return '';
+  await access('readwrite',store=>store.put({key,iv,box},ref));
+  if(!active()){await forget(ref);return ''}
+  try{
+   localStorage.setItem(pointer,ref);
+   if(id()!==ref)throw Error('unavailable')
+  }catch(e){await forget(ref);throw e}
+  return ref
+ }
+ async function read(ref){
+  const record=await access('readonly',store=>store.get(ref));
+  if(!record)return '';
+  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},record.key,record.box);
+  return new TextDecoder().decode(clear)
+ }
+ return {id,save,read,forget}
+})();
 const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB1FE42ED285C1CC2","n":"sSPOk5XxFZZ7YFwmuE1Yzv7DBJvLhaCDWSQmBPxCBBFs-ZPkG2Fautw_dHQMKaNqoQgD0SXqzB6F8JV8c3vjB1RDSWUO9MWT2AG8ndmRhzH886tmwdtBtEC0yJulf5PfVPNVpV0DkCC8h59rovmAx1D5Cok6B4bsqo5l11ufhZySlnq9pj15J8SaVvgofRaiNg5lBkfJzkczC8agFyYxHuz7sT4ZNSLdlNMz8gqNfbQ4bb7toSGNFd1MX05engYJhRjommwfMUMhjBlHUgQsDzF7ZRS4zF3aEOyBMiTJbQtLXLTowdY15BC3nvoijC3cuONDgmCyFjATS-kdMtoN1jzpMdNxm6K8BQeMrnDxK2iqqHT3GtlXVz5zrC2ctXd2NJSPkccQo6jPUyT_kXjfAC7RtT7lwB0Tmrt1vPjOYL539Aj8F2TXVLmllcweKWD9dZXyGUBlz-IhLP_XWGvvxxke7XvpB0ORBKRqgewqbKTXBjH_pL3lRObxfc-zHFxN","e":"AQAB"};
 ;(()=>{
  'use strict';
@@ -2549,7 +2611,7 @@ function settings(){
  ${input('每日写作目标（字）','goal',prefs.goal,'','type="number" required min="1" max="99999"')}
  <label class="check"><input type="checkbox" name="smart" ${prefs.smart?'checked':''}>已知人物名补全，回车识别「人物：对白」</label>
  <label class="check"><input type="checkbox" name="pics" ${prefs.pics?'checked':''}>在场景列表显示插图</label>
- <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Alpha 11229b</small></div>`,d=>{
+ <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Alpha 11229c-1</small></div>`,d=>{
   Object.assign(prefs,{theme:d.theme,goal:+d.goal,smart:!!d.smart,pics:!!d.pics});applyPrefs();counts();renderSide();schedule()
  },'保存设置')
 }
@@ -2903,7 +2965,7 @@ function updateModes(){
 function sampleDialog(){workDialog(null,true,true)}
 function localWorkSamples(){return []}
 function localSampleProject(){throw Error('请从服务器载入示例')}
-function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Alpha 11229b · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。退出或刷新后需重新验证。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
+function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Alpha 11229c-1 · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
 function parseWork(raw,name,kind,sample=false,names=[]){
  if(kind==='film'){const parsed=normalize(Formats.parse(raw,name,names));parsed.people=Array.from(new Set(parsed.scenes.flatMap(s=>s.blocks.filter(b=>b.type==='character'&&b.text.trim()).map(roleOf)))).map(name=>({id:uid(),name,note:''}));return parsed}
  const title=name.replace(/\.[^.]+$/,'').trim()||'未命名作品',p=makeProject(title);
@@ -5845,6 +5907,28 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  'use strict';
  const $=id=>document.getElementById(id),field=$('dcInvite'),form=$('entryForm'),submit=$('gateJoin'),cancel=$('cancelCheck');
  const info=$('dcError'),bootTitle=document.title;
+ const remember=$('rememberDevice'),actions=$('rememberActions');
+ let deviceId='',attempt=0;
+ const invalid=reason=>['denied','revoked','forbidden'].includes(reason);
+ function forget(ref){
+  return deviceAccess.forget(ref).catch(()=>{})
+ }
+ function deviceButtons(){
+  actions.hidden=!!current||entered||closing||!deviceAccess.id();
+  $('deviceRetry').disabled=!remember.checked
+ }
+ remember.onchange=()=>{
+  attempt++;
+  if(!remember.checked&&deviceAccess.id()){
+   forget(deviceAccess.id());status('已取消记住此设备。',true)
+  }
+  deviceButtons()
+ };
+ $('deviceForget').onclick=()=>{
+  attempt++;forget(deviceAccess.id());remember.checked=false;deviceButtons();
+  status('已忘记此设备。',true)
+ };
+ $('deviceRetry').onclick=()=>{if(!current&&!entered)resumeDevice()};
  const errors={
   occupied:'此邀请已在另一个网页打开。请先退出原网页，再试一次。',
   revoked:'授权已失效。请联系管理员获取新邀请。',
@@ -5876,6 +5960,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  $('profileCancel').onclick=()=>{end();busy(false);field.focus()};
  apply.onclick=()=>{
   if(entered||current||closing)return;
+  attempt++;
   window.openJoinRequest('web',code=>{
    if(entered||current||closing)return;
    field.value=code;form.requestSubmit();if(current)current.joinedCode=code
@@ -5883,6 +5968,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  };
  const status=(s,note=false)=>{info.dataset.tone=note?'note':'error';info.textContent=s};
  function busy(on){
+  remember.disabled=on;actions.hidden=on||!deviceAccess.id();
   if(!on)profile(false);apply.disabled=on;field.disabled=submit.disabled=on;cancel.hidden=!on;
   submit.textContent=on?'正在验证…':'验证并进入';
   form.setAttribute('aria-busy',String(on))
@@ -5899,6 +5985,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    emit(c.ticket,{op:'error',code:reason});return
   }
   sessionCard=null;
+  if(c.device&&invalid(reason))forget(c.device);
   busy(false);field.value='';status(errors[reason]||errors.denied);
   field.focus()
  }
@@ -5908,7 +5995,25 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   if(card.endpoint!=='emqx'){status('IPv6 直连仅支持客户端。请向服务器管理员索取中转邀请。');return}
   return card
  }
+ async function resumeDevice(){
+  const ref=deviceAccess.id(),seq=++attempt;
+  if(!ref||!remember.checked||current||entered||closing||location.hash)return;
+  const active=()=>seq===attempt&&!current&&!closing&&!entered&&!location.hash&&ref===deviceAccess.id();
+  busy(true);status('正在使用已记住的邀请连接服务器…',true);
+  try{
+   const code=await deviceAccess.read(ref);
+   if(!active()){if(seq===attempt&&!current&&!entered&&!closing)busy(false);return}
+   const card=parseYhhInvite(code);
+   if(!card||card.endpoint!=='emqx'){
+    forget(ref);busy(false);status('已保存的邀请不可用，请重新验证。');return
+   }
+   connect(card,crypto.randomUUID(),code,ref)
+  }catch{
+   if(active()){busy(false);status('无法读取本机授权，请重试或粘贴邀请。')}
+  }
+ }
  function takeLink(){
+  attempt++;
   const hash=location.hash;
   if(hash){try{history.replaceState(null,'',location.pathname+location.search)}catch{location.replace(location.pathname);return}}
   if(closing||entered)return;
@@ -5926,18 +6031,18 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  form.onsubmit=e=>{
   e.preventDefault();
   if(current||entered||closing)return;
-  const card=check(field.value);
+  attempt++;const code=yhhInviteText(field.value),card=check(code);
   if(!card)return;
   if(!window.crypto?.subtle||!window.crypto.randomUUID){status('请使用新版浏览器，通过 HTTPS 打开本页。');return}
   field.value='';busy(true);status('正在连接服务器…',true);
-  connect(card,crypto.randomUUID())
+  connect(card,crypto.randomUUID(),code)
  };
- cancel.onclick=()=>{if(!entered){end();busy(false);field.value='';status('已取消验证。',true);field.focus()}};
+ cancel.onclick=()=>{if(!entered){attempt++;end();busy(false);field.value='';status('已取消验证。',true);field.focus()}};
  window.addEventListener('hashchange',()=>{if(entered){if(location.hash)lock('',true);return}takeLink()});
  const bridge=new EventTarget();
  const emit=(ticket,data)=>bridge.dispatchEvent(new MessageEvent('message',{data:{type:'direct',ticket,data}}));
  const boot={bridge,lock};
- // No saved account list. Only an already verified tab can automatically reconnect.
+ // Automatic reconnect still requires a fresh server welcome.
  bridge.postMessage=m=>{
   if(closing||!entered||m.type!=='direct'||!m.ticket)return;
   const {ticket,op}=m;
@@ -5957,8 +6062,8 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
     else if(op!=='snapshot')return;
   c.link.message(msg)
  };
- function connect(card,ticket){
-  const c=current={ticket,card};
+ function connect(card,ticket,code='',device=''){
+  const c=current={ticket,card,code,device,keep:remember.checked};
   try{c.link=new Relay(card,value=>receive(c,value),code=>reject(c,code))}
   catch{reject(c,'relay')}
  }
@@ -5993,14 +6098,35 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   // Only a verified server reply allows access to this grant's local cache.
   try{
    const vault=await unlockedStore({...card,project:msg.project});
-   if(current!==c||closing)return;
-   sessionCard=card;c.ready=true;entered=true;boot.joinedCode=c.joinedCode||'';
+   const active=()=>current===c&&!closing;
+   if(!active()){vault.close();return}
+   let warning=false;
+   if(c.device){
+    if(deviceAccess.id()!==c.device){vault.close();return reject(c,'denied')}
+    deviceId=c.device
+   }else{
+    const old=deviceAccess.id();
+    if(old)await forget(old);
+    if(!active()){vault.close();return}
+    if(c.keep){
+     try{deviceId=await deviceAccess.save(c.code,active)}catch{warning=true}
+    }
+   }
+   if(!active()){vault.close();return}
+   sessionCard=card;c.ready=true;entered=true;boot.joinedCode=c.joinedCode||c.code;
    Object.assign(boot,{vault,activeProject:msg.project,role:msg.role,ticket:c.ticket,welcome:msg});
    field.value='';
    document.body.dataset.locking='true';
    mountEditor(boot);
    delete boot.welcome;
    delete document.body.dataset.locking;
+   if(warning){
+    const note=document.createElement('div');note.setAttribute('role','alert');
+    note.textContent='浏览器无法记住此设备，请在「我的空间」复制重连邀请。';
+    note.style.cssText='position:fixed;z-index:9999;left:50%;top:8px;transform:translateX(-50%);width:min(90vw,440px);padding:12px;border-radius:12px;background:#713849;color:white';
+    (document.querySelector('dialog[open]')||document.body).append(note);
+    setTimeout(()=>note.remove(),10000)
+   }
   }catch{if(entered)lock('conflict');else reject(c,'conflict')}
  }
  function cover(){
@@ -6013,7 +6139,9 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  }
  function lock(reason='',preserveHash=false){
   if(closing)return;
-  closing=true;clearTimeout(grace);
+  closing=true;attempt++;clearTimeout(grace);
+  const erase=(!reason&&!preserveHash)||invalid(reason);
+  const cleared=erase?forget(deviceId):Promise.resolve();
   try{boot.saveNow?.()}catch{}
   end();sessionCard=null;cover();
   const dest=location.pathname+location.search+(preserveHash?location.hash:'');
@@ -6021,9 +6149,10 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    try{history.replaceState({gate:reason},'',dest)}catch{}
   }
   const reload=()=>{if(location.hash&&!preserveHash)location.replace(dest);else location.reload()};
-  Promise.race([boot.vault?.pending,new Promise(resolve=>setTimeout(resolve,2200))]).then(reload,reload)
+  Promise.race([Promise.allSettled([boot.vault?.pending,cleared]),new Promise(resolve=>setTimeout(resolve,2200))]).then(reload,reload)
  }
  window.addEventListener('pagehide',()=>{
+  attempt++;
   window.YhhAssistant?.dispose();
   field.value='';clearTimeout(grace);sessionCard=null;
   if(entered&&!closing){
@@ -6039,10 +6168,11 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    else takeLink()
   }
  });
+ const explicitLink=!!location.hash;
  takeLink();
  if(!field.value&&Object.hasOwn(errors,history.state?.gate)){
   status(errors[history.state.gate]);history.replaceState(null,'',location.href)
- }
+ }else if(!explicitLink)resumeDevice();
 })();
 
 })();</script></body></html>
