@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; media-src blob:; frame-src blob:; connect-src wss://broker.emqx.io:8084; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="version" content="Alpha-11230b">
+<meta name="version" content="Beta-1 11230c">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>圆乎乎</title>
 <meta name="apple-mobile-web-app-title" content="圆乎乎">
@@ -716,6 +716,68 @@ body[data-locking] *{visibility:hidden!important}
 #aiLinks:empty{display:none}
 #aiLinks button{max-width:100%;gap:3px;font-size:13px}
 #aiDesk #aiStop{color:var(--rose)}
+
+#aiDesk.chatMode{width:670px;max-width:calc(100vw - 28px);height:min(825px,93dvh);max-height:93dvh}
+#aiDesk.chatMode .modalBody{flex:1;min-height:0;gap:9px;display:flex;overflow-y:auto;padding-bottom:6px}
+#aiDesk.chatMode #aiTabs{grid-template-columns:1fr 1fr 1fr 1.3fr 1fr}
+#aiDesk.chatMode #aiTabs:has(button[hidden]){display:none}
+#aiDesk.chatMode #aiTabs+section+div,#aiDesk.chatMode #aiCompose span{display:none}
+#aiDesk.chatMode #aiPrompt{min-height:58px;height:74px;max-height:28dvh;resize:vertical;margin:0;font-size:16px;padding:9px 12px}
+#aiDesk.chatMode .modalFoot{padding-block:10px}
+#aiDesk.chatMode #aiScope{font-size:12px}
+#aiDesk.chatMode #aiRun{min-width:95px}
+#chatPane{display:flex;flex:1!important;gap:8px;flex-direction:column;min-height:184px}
+#chatPane[hidden],#chatPane [hidden]{display:none!important}
+#chatPane input[type=text],#chatPane select{color:var(--text);background:var(--paper);padding:5px 9px;border:1px solid var(--line);border-radius:9px;min-width:0;max-width:100%;font:inherit;height:36px}
+#chatPane :is(input,select,button){font-size:14px}
+#chatPane button{min-width:0;padding-inline:10px}
+#chatPane .chatBar,#chatPane .chatLine,#chatActor,#chatTime,#chatPane .chatActor,#chatActions{display:flex;gap:6px;align-items:center}
+#chatThreads,#chatActor,#chatName,#chatSource,#chatRow,#chatScene{flex:1}
+#chatActions{flex-wrap:wrap}
+#chatPane .chatBar{display:grid;grid-template-columns:112px minmax(0,1fr) auto 40px}
+#chatPane #chatScope,#chatPane #chatThreads{width:100%;max-width:100%}
+#chatPane #chatBelief{width:98px}
+#chatPane #chatNew,#chatPane #chatMemory,#chatPane #chatAuthor,#chatPane #chatMore{white-space:nowrap;flex:none}
+#chatConfirm{width:100%;font-size:13px;color:var(--rose)}
+#chatWork{display:grid;gap:6px}
+#chatLog,#chatFacts{flex:1;min-height:105px;overflow:auto;overscroll-behavior:contain;user-select:text;overflow-wrap:anywhere;scrollbar-width:thin;padding:4px 10px 8px 0;border-bottom:1px solid var(--line)}
+#chatNotes{display:flex;flex:1;min-height:165px;flex-direction:column;gap:7px;align-items:stretch}
+#chatFacts{min-height:90px}
+#chatEditNote input[type=text]{width:100%}
+#chatEditNote .chatLine{margin-top:4px}
+#chatPane .chatPair{margin:10px 0 18px}
+.chatQuestion,.chatAnswer{white-space:pre-wrap;line-height:1.7;font-size:15px}
+.chatQuestion{margin-left:auto;padding:9px 14px;background:var(--soft);border-radius:14px 14px 3px 14px;width:fit-content;max-width:85%}
+.chatQuestion blockquote{font-size:13px;margin:0 0 4px;padding-left:10px;border-left:2px solid var(--rose);opacity:.75}
+.chatAnswer{padding:0 4px;font-family:var(--reading);line-height:1.85}
+.chatError,.chatTag,#chatEditHint{font-size:12px;color:var(--rose);margin:8px 4px 4px}
+.chatTools{display:flex;gap:4px;flex-wrap:wrap;padding-top:4px}
+#chatLog .chatTools button,#chatFacts button,#chatLog .chatEvidence button{font-size:13px;color:var(--rose);padding-inline:5px;min-height:30px;height:auto}
+.chatEvidence summary{cursor:pointer;font-size:13px;margin:4px}
+#chatLog .chatEvidence button,#chatFacts button{display:block;text-align:left;white-space:normal;padding-block:5px;max-width:100%;overflow-wrap:anywhere}
+.chatRecord{display:grid;gap:5px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.chatRecord button{justify-self:start}
+.chatEmpty{margin:22px auto;text-align:center;line-height:1.65;font-size:14px;color:var(--muted)}
+#chatAttachLine{display:flex;align-items:center;gap:6px;font-size:13px;min-width:0;cursor:pointer}
+#chatExcerpt{font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
+@media(max-width:600px){
+ #aiDesk.chatMode{width:100%;height:var(--chat-screen,100dvh);max-width:none;max-height:var(--chat-screen,100dvh);border-radius:0;top:var(--chat-inset,0px);margin:0}
+ #aiDesk.chatMode .modalHead{padding:calc(env(safe-area-inset-top) + 8px) 15px 7px}
+ #aiDesk.chatMode .modalFoot{padding:8px 14px calc(env(safe-area-inset-bottom) + 8px)}
+ #chatPane button{padding-inline:6px;min-height:38px}
+ #chatPane .chatBar,#chatPane .chatActor{gap:4px}
+ #chatPane input[type=text],#chatPane select{font-size:16px;height:38px;padding-inline:5px}
+ #chatPane .chatQuestion,#chatPane .chatAnswer{font-size:16px}
+ #chatPane .chatBar{grid-template-columns:100px minmax(0,1fr) auto 38px}
+ #chatPane #chatMore{width:38px}
+ #aiDesk.chatMode #aiScope{line-height:1.4}
+ #aiDesk.chatMode #aiPrompt{height:62px}
+ #chatPane{min-height:215px}
+ #aiDesk.chatMode.memoryMode #chatPane{min-height:470px}
+ #aiDesk.chatMode:focus-within .chatAnswer{line-height:1.7}
+ #aiDesk.chatMode.shortChat:has(#aiPrompt:focus) :is(.modalHead,#aiTabs,.chatBar,#chatWork,#aiScope){display:none}
+ #aiDesk.chatMode.shortChat:has(#aiPrompt:focus) #chatPane{min-height:105px}
+}
 @media(max-width:1040px){#aiButton svg{display:none}}
 @media(max-width:520px){
  #aiDesk .modalFoot{padding:10px 15px 14px;gap:4px}
@@ -754,7 +816,76 @@ body[data-locking] *{visibility:hidden!important}
 .spaceMember{padding:8px 0;border-top:1px solid var(--line)}
 .spaceMember select{max-width:48%;width:auto;padding:8px;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px}
 #app[inert]{opacity:.55;pointer-events:none}
+#app.retiredWork :is(aside,main){visibility:hidden}
 #dcSpace{margin:8px 0;width:100%}
+.spaceBar,.spaceTabs,.spaceBackup,.binTabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.spaceBar>details{flex:1;min-width:96px;max-width:100%}
+.spaceBar>details[open]{flex-basis:100%}
+.spaceBar summary{display:flex;align-items:center;gap:6px;color:var(--rose);font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.spaceBar summary .cut{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.spaceBar summary svg{flex:none}
+.spaceBar details[open] summary svg:last-child{transform:rotate(180deg)}
+.spaceBar summary::-webkit-details-marker{display:none}
+#spaceProfile .spaceActions{margin-top:9px}
+#spaceProfile .spaceProfile{padding:4px 0}
+.spaceActions button,.spaceBook button,.spaceBar button,.spaceBackup button,#moderation button{flex:none;min-height:36px;white-space:nowrap}
+.spaceBar .spaceProfile button,.spaceBackup button,.spaceBar>button,.spaceActions button,.spaceBook .secondary{padding:7px 12px}
+.spaceTabs,.binTabs{border-radius:12px;padding:4px;gap:3px;background:var(--hover)}
+.spaceTabs{display:grid;grid-template-columns:1fr 1.7fr 1fr .9fr}
+.spaceTabs button,.binTabs button{width:100%;min-width:0;min-height:38px;border-radius:9px;font-size:14px;font-weight:500;padding:6px 3px;white-space:normal}
+.binTabs{display:grid;grid-template-columns:1fr 1fr}
+.spaceTabs button[aria-pressed=true],.binTabs button[aria-pressed=true]{background:var(--paper);color:var(--rose);box-shadow:0 1px 4px #6e434516}
+.spaceTabs em{background:var(--rose);color:var(--paper);font:600 12px/20px var(--sans);padding:1px 6px;border-radius:12px;margin-left:3px}
+#spaceRows{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#spaceList .spaceSection{padding-top:0;flex-wrap:wrap}
+#spaceRows .spaceEmpty,#localTrash .spaceEmpty{margin:0;padding:30px 12px;text-align:center;color:var(--muted);font-size:14px;border-radius:12px;border:1px dashed var(--line)}
+.spaceSub,.spaceBackup h3{font-size:15px;color:var(--ink);margin:6px 0;flex-basis:100%}
+.spaceBackup select{min-width:120px;flex:1;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--text);padding:8px;max-width:100%;width:auto}
+.spaceBackup small,.spaceMember small{color:var(--muted)}
+.spaceBook .rowtext b,.spaceBook .rowtext small{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.spaceBook .rowtext b{font-weight:600}
+.spaceBook .rowtext small{margin-top:0}
+.spaceBook button[data-book]:hover{background:var(--hover);border-radius:9px}
+.spaceDanger{color:#b43c55;font-weight:500;font-size:14px;min-width:44px}
+.dark .spaceDanger{color:#ff96a6}
+.spaceDanger:hover{background:var(--soft);border-radius:9px}
+.spaceBinRow{padding:12px 14px}
+.spaceBinRow .rowtext{gap:3px}
+#memberTools [hidden]{display:none!important}
+#memberTools section{min-width:0}
+#memberTools .adminInvite{flex-wrap:wrap}
+#publicReading{max-width:39em;margin:6px auto 0;line-height:1.95;font-size:17px;color:var(--ink);user-select:text}
+#publicReading :is(h1,h2,p){white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:var(--serif)}
+#publicReading h1{font-size:1.6em;text-align:center}
+#publicReading h2{font-size:1.15em;line-height:1.6;margin:1.2em 0 .8em;padding-bottom:.38em;border-bottom:1px solid var(--line)}
+#publicReading .Byline{text-align:center;color:var(--muted);font-size:.84em;margin:.7em 0 1.5em}
+#publicReading .character,#publicReading .center,#publicReading .parenthetical{text-align:center}
+#publicReading .character{margin-top:.9em;font-weight:600}
+#publicReading .dialogue{margin-inline:10%}
+#publicReading .transition{text-align:right;font-weight:600}
+#publicReading .direction,#publicReading .parenthetical{font-size:.94em;color:var(--muted);margin-inline:8%}
+#publicReading .voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:center}
+#publicReading img{display:block;margin:10px auto;max-width:100%;height:auto}
+@media(max-width:600px){
+ .spaceTabs{grid-template-columns:1fr 1.5fr}
+ .spaceBar button,.spaceTabs button,.spaceBook button,.spaceActions button,.binTabs button,.spaceMember select,.spaceMember button,#showLocalTrash,.spaceBackup button{min-height:42px}
+ .spaceBook,.spaceBar,.spaceProfile{gap:5px}
+ .spaceBook{padding-right:4px}
+ .spaceBook .secondary,.spaceBook .primary,.spaceBar button,.spaceActions button{padding-inline:8px}
+ .spaceBook [data-book]{flex-wrap:wrap;flex-basis:110px}
+ .spaceBook .rowtext{min-width:90px}
+ .spaceBinRow{padding-left:10px;flex-wrap:wrap}
+ .spaceBar summary{min-height:42px}
+ .spaceMember span{min-width:0}
+ #spaceName,.spaceMember select,.spaceBackup select{font-size:16px}
+ #publicReading{font-size:16px}
+ .spaceSection .spaceActions{flex-wrap:wrap;gap:5px}
+}
+@media(max-width:355px){
+ .spaceBook{flex-wrap:wrap;padding:6px}
+ .spaceBook [data-book],.spaceBinRow .rowtext{flex-basis:100%}
+ .spaceTabs button{font-size:13px}
+}
 @media(max-width:480px){.spaceBook .rowtext small{font-size:11px}.spaceBook [data-book]{gap:6px;padding:10px 6px}.spaceBook [data-book] svg{display:none}.spaceMember{font-size:13px}}
 
 .workChoices{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -881,6 +1012,139 @@ body[data-locking] *{visibility:hidden!important}
  #app:not(.webLobby) .head:has(#adminConsole:not([hidden]),#aiButton:not([hidden])) [data-do=search]{display:none}
  #app:not(.webLobby) .head:has(#adminConsole:not([hidden])):has(#aiButton:not([hidden])){overflow-x:auto}
 }
+
+/* Content can shrink. Action names remain intact. */
+#app .head{min-width:0;gap:clamp(3px,.42vw,9px);padding-inline:clamp(11px,1.2vw,25px)}
+#app .head>*{flex-shrink:0}
+#app .head>.projectTitle{flex:0 1 auto;overflow:hidden;min-width:0;max-width:34vw}
+#app .head>.gap{flex:1 1 0;min-width:0}
+#app .head #memberIdentity:not([hidden]){display:inline-flex!important;align-items:center;min-width:0;max-width:clamp(130px,15vw,260px);gap:6px}
+#memberIdentity .memberLabel{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#memberIdentity .memberLevel{font-weight:500;white-space:nowrap;flex:none;font-size:12px;color:var(--muted)}
+#app .head #adminConsole:not([hidden]){min-width:52px;overflow:visible;padding:0 10px;flex:none}
+#compactMenu{display:none}
+#app:not(.webLobby) #memberIdentity:hover,#app #adminConsole:hover{background:var(--soft);color:var(--ink)}
+#app .head #modeSwitch{border-radius:22px;padding:0 12px;font-size:13px;min-height:32px}
+#app .head .projectTitle svg{flex:none}
+#app .head #collab{flex:none}
+#entryGate #gateKey{display:block;width:100%;margin-top:8px;min-height:42px;font-size:14px;cursor:pointer;color:#95455e;background:transparent}
+#entryGate #gateKey:hover{background:#f9f4f4}
+#entryGate .welcomeCard{padding-bottom:25px}
+#entryGate #privateNote{margin:8px auto 0}
+#offlineKey{font-size:13px;color:var(--muted);justify-content:flex-start;gap:9px;margin:0 14px 6px;text-align:left;padding:7px 12px 7px 37px;flex:none}
+#offlineKey:hover{background:var(--soft);color:var(--rose)}
+#offlineApply{justify-content:flex-start}
+#joinRequest .rememberLine,.keyRow .rememberLine{display:flex;align-items:center;gap:8px;width:fit-content;white-space:nowrap;margin:0;color:var(--text);cursor:pointer;font-size:14px}
+#joinRequest #joinKeep,.keyRow #dcKeep{width:17px;height:17px;padding:0;appearance:auto;margin:0;accent-color:var(--rose)}
+.keyRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;flex-wrap:wrap}
+#menu{max-height:calc(var(--usable-height,100dvh) - 28px);overflow-y:auto;overscroll-behavior:contain}
+#webLanding .landingLinks{border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+#webLanding .landingLinks button{color:var(--rose);background:var(--panel);border:1px solid var(--line)}
+#webLanding .landingLinks button:hover{background:var(--soft)}
+#app.webLobby main{overflow-y:auto}
+#app.webLobby #webLanding{margin:auto;max-height:100%;max-width:100%;justify-content:flex-start}
+#app.webLobby #veil{display:none!important}
+#dialog .modalBody,#menu,#joinRequest{overscroll-behavior:contain}
+@media(min-width:1280px){
+ #app .head .projectTitle{min-width:120px}
+ #app .head #saved{max-width:175px;overflow:hidden}
+ #app:not(.closed) .head #memberIdentity{border-left:1px solid var(--line);border-radius:0;padding-left:16px}
+ #app .head .vr{display:none}
+ #app header{padding-right:3px}
+}
+@media(max-width:1199px){
+ #app .head :is([data-do=history],[data-do=focus],#referencesButton,[data-do=settings],.vr){display:none}
+ #app .head #compactMenu{display:inline-flex}
+ #app .head #memberIdentity:not([hidden]){max-width:166px}
+ #app .head .export{margin:0}
+}
+@media(max-width:1199px){
+ #app .head :is(.export,[data-do=find],#saved){display:none!important}
+ #app .head #modeSwitch{padding-inline:8px}
+ #app .head .projectTitle{font-size:16px}
+}
+@media(max-width:700px){
+ #app{--top:52px;--bar:50px}
+ #app header{padding-top:env(safe-area-inset-top);height:calc(var(--top) + env(safe-area-inset-top))}
+ #app:not(.webLobby):has(#memberIdentity:not([hidden])){--top:92px}
+ #app .head,.head:has(#adminConsole:not([hidden])):has(#aiButton:not([hidden])){overflow:visible!important;padding-inline:10px;gap:4px}
+ #app .head button{min-height:40px}
+ #app .head #adminConsole:not([hidden]){min-width:46px;min-height:34px;font-size:13px;padding-inline:7px}
+ #app .head #memberIdentity:not([hidden]){max-width:44vw;font-size:13px;padding-inline:4px;gap:5px;flex:1 1 auto;justify-content:flex-start}
+ #app .head #memberIdentity .memberLevel{font-size:11px}
+ #app.webLobby .head{flex-wrap:nowrap}
+ #app .head #modeSwitch{min-height:30px;gap:5px;font-size:12px;padding-inline:7px}
+ #app .head #collab{padding-inline:9px;min-width:40px}
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])){
+  display:grid;grid-template-columns:40px minmax(0,1fr) auto auto 40px;
+  grid-template-rows:42px 45px;gap:0 5px;align-content:center
+ }
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) #memberIdentity{grid-row:1;grid-column:1/3;max-width:100%;padding-left:4px}
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) #adminConsole{grid-row:1;grid-column:3}
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) #modeSwitch{grid-row:1;grid-column:4;justify-self:center}
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) #collab{grid-row:1;grid-column:5}
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) #collab span{display:none}
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) .gap{display:none}
+ #app:not(.webLobby) .head .showSide{grid-row:2;grid-column:1}
+ #app .head .projectTitle{max-width:100%;grid-row:2;grid-column:2/4;justify-content:flex-start;font-size:16px}
+ #app .head #aiButton{grid-row:2;grid-column:4;min-width:40px}
+ #app .head #compactMenu{grid-row:2;grid-column:5;min-width:40px}
+ #app #toolbar{gap:4px;padding-inline:8px}
+ #app #toolbar>button{min-width:36px;min-height:39px}
+ #app #toolbar #types{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+ #app #types button{min-height:38px;flex:none;font-size:14px}
+ #app #toolbar :is(.vr,[data-do=font]){display:none}
+ #app footer{padding-bottom:env(safe-area-inset-bottom);height:calc(38px + env(safe-area-inset-bottom))}
+ #app footer #count{max-width:36vw}
+ #app footer .tools{flex:none}
+ #app footer .tools button{min-width:31px}
+ #app #script{scroll-padding-bottom:90px}
+ #app #script [data-type]{scroll-margin-block:45px 105px}
+ #menu button{min-height:42px}
+ #dialog input,#dialog textarea,#dialog select,#joinRequest input,#entryGate input,#aiDesk textarea{font-size:16px}
+ #dialog:not(#aiDesk),#joinRequest{max-height:calc(var(--usable-height,100dvh) - 22px)}
+ #app.webLobby #webLanding{padding:20px;gap:14px}
+ #webLanding button{min-height:44px;padding:9px 13px}
+ #app.webLobby .head #collab span{display:none}
+ #app.webLobby .head #collab{padding:5px}
+ #app.webLobby .head .gap{flex:0}
+}
+@media(max-width:380px){
+ #app.webLobby .head #memberIdentity .memberLevel{display:none}
+ #app .head{gap:1px;padding-inline:6px}
+ #app #directBadge{max-width:115px}
+}
+@media(max-height:510px) and (max-width:1000px){
+ #app:not(.webLobby):has(#memberIdentity:not([hidden])){--top:48px}
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])){display:flex}
+ #app:not(.webLobby) .head:has(#memberIdentity:not([hidden])) #memberIdentity{display:none!important}
+ #app:not(.webLobby) .head .projectTitle{flex:1}
+ #app #paper{padding-top:20px}
+}
+
+#toast{overflow-wrap:anywhere}
+@media(max-width:700px){
+ #toast{width:max-content;max-width:calc(100vw - 36px);font-size:13px}
+ #app main,#app header,#app footer,#app #toolbar{min-width:0;max-width:100vw}
+ #app footer{gap:4px}
+ #app #heading{min-width:0}
+ #app .head:has(#memberIdentity:not([hidden])) #memberIdentity .memberLabel{min-width:0}
+ #app footer #directBadge{max-width:32vw}
+}
+@media(max-width:390px){#app footer .tools button:not(#zoom){display:none}}
+@media(min-width:1200px) and (max-width:1499px){#app .head:has(#memberIdentity:not([hidden])) :is([data-do=focus],[data-do=history],#referencesButton,[data-do=settings]){display:none!important}#app .head:has(#memberIdentity:not([hidden])) #compactMenu{display:inline-flex}#app .head{gap:4px}#app .head #saved{max-width:114px}}
+
+@media(max-width:700px){
+ #app footer .summary{min-width:0;flex:0 1 auto;overflow:hidden;justify-content:flex-start}
+ #app footer .summary #count{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #app footer>button:not(.summary){flex:none;overflow:hidden;text-overflow:ellipsis}
+ #app footer #directBadge{min-width:0;max-width:35vw;font-size:11px;padding-inline:6px}
+ #app footer{gap:1px;padding-left:5px;padding-right:5px}
+ #app footer [data-do=larger],#app footer [data-do=smaller]{width:32px;min-height:34px}
+}
+
+@media(min-width:701px) and (max-width:1199px){#app .head:has(#memberIdentity[hidden]) #referencesButton{display:inline-flex}}
+@media(max-width:700px){#app #toolbar [data-do=media] span{display:none}#app #toolbar [data-do=media]{display:flex;min-width:33px}}
 </style><style id="printStyle"></style></head>
 <body><section id="entryGate" aria-labelledby="gateTitle">
  <div class="welcomeCard">
@@ -897,6 +1161,7 @@ body[data-locking] *{visibility:hidden!important}
    <button id="cancelCheck" type="button" hidden>取消验证</button>
   </form>
   <button id="gateApply" type="button" disabled>申请加入服务器</button>
+  <button id="gateKey" type="button">使用临时密钥</button>
   <form id="profileForm" hidden autocomplete="off">
    <label for="firstName">用户名</label>
    <input id="firstName" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="profileError">
@@ -1294,8 +1559,8 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
  // Retry a lost receipt or resume waiting in the same tab without creating
  // another approval row. Never put this temporary secret in Web Storage.
  const attempts=new Map();
- function connect(source,name,notify,fail,complete){
-  const lookup=source+'|'+name;
+ function connect(source,name,notify,fail,complete,temporary=false){
+  const lookup=temporary?'temp-'+hex(rand(8)):source+'|'+name;
   const state=attempts.get(lookup)||{id:hex(rand(16)),secret:token(rand(32)),challenge:'',waiting:false};
   attempts.delete(lookup);attempts.set(lookup,state);
   if(attempts.size>8)attempts.delete(attempts.keys().next().value);
@@ -1322,7 +1587,7 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
   async function publish(){
    const socket=ws;
    if(stopped||phase!==2||!socket)return;
-   const msg=['YHH-JOIN-1',challenge?'confirm':waiting?'poll':'apply',id,Date.now(),secret,source,challenge||name].join('|');
+   const msg=['YHH-JOIN-1',temporary?'redeem':challenge?'confirm':waiting?'poll':'apply',id,Date.now(),secret,source,challenge||name].join('|');
    try{
     const enc=await crypto.subtle.encrypt({name:'RSA-OAEP'},rsa,utf(msg));
     if(!stopped&&socket===ws)send(packet(48,dest,new Uint8Array(enc)))
@@ -1346,12 +1611,12 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
     clearTimeout(deadline);waiting=true;last=Date.now();disconnected=0;
     if(!confirming)confirming=last;
     if(challenge!==msg.value){challenge=state.challenge=msg.value;notify('申请已获接受，正在确认连接…');publish()}
-   }else if(msg.status==='joined'&&challenge&&/^(?:[\w-]{130}|[\w-]{154})$/.test(msg.value)){
+   }else if(((msg.status==='joined'&&challenge&&!temporary)||(temporary&&msg.status==='connected'))&&/^(?:[\w-]{130}|[\w-]{154})$/.test(msg.value)){
     stop();attempts.clear();complete(typeof msg.universal==='string'&&/^[\w-]{154}$/.test(msg.universal)?msg.universal:msg.value)
    }else if(msg.status==='rejected')end('申请已被拒绝。');
    else if(msg.status==='expired')end('本次邀请已失效，请重新申请。');
    else if(msg.status==='invalid')end(msg.value.slice(0,80));
-   else if(msg.status==='busy')end('申请较多，请稍后再试。');
+   else if(msg.status==='busy')end(temporary?'尝试过于频繁，请稍后再试。':'申请较多，请稍后再试。');
    else if(msg.status==='unsaved')end('服务器未能保存申请，请稍后再试。')
   }
   function read(op,b){
@@ -1414,7 +1679,8 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
   setup().catch(()=>end('申请通道暂不可用，请改用服务器邀请。'));
   return stop
  }
- window.openJoinRequest=(source,onJoin)=>{
+ window.openTemporaryKey=(source,onJoin,remember=true)=>window.openJoinRequest(source,onJoin,true,remember);
+ window.openJoinRequest=(source,onJoin,temporary=false,remember=true)=>{
   if(document.getElementById('joinRequest')||!['web','desktop'].includes(source))return;
   const dialog=document.createElement('dialog');
   dialog.id='joinRequest';dialog.setAttribute('aria-labelledby','joinHeading');
@@ -1424,26 +1690,31 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
    '<button type="submit" id="joinSend">发送申请</button></div></form>';
   const $=id=>dialog.querySelector('#'+id);
   const form=dialog.querySelector('form'),input=$('joinName'),submit=$('joinSend'),cancel=$('joinCancel'),info=$('joinFeedback');
+  if(temporary){
+   $('joinHeading').textContent='使用临时密钥';dialog.querySelector('label').textContent='6 位密钥 · 120 秒内有效';
+   input.inputMode='numeric';input.maxLength=6;input.autocomplete='one-time-code';input.type='password';input.name='key';
+  }
+  if(source==='desktop'){const line=document.createElement('label');line.className='rememberLine';line.innerHTML='<input type=checkbox id=joinKeep> 记住此设备';info.before(line);$('joinKeep').checked=remember}
   let stop;
   const message=(msg,error=false)=>{
    input.setAttribute('aria-invalid',String(error));info.classList.toggle('joinError',error);info.textContent=msg
   };
-  const busy=on=>{submit.disabled=input.disabled=on;cancel.textContent=on?'停止等待':'取消';submit.textContent=on?'等待回复':'发送申请'};
-  input.oninput=()=>message('');
+  const busy=on=>{submit.disabled=input.disabled=on;cancel.textContent=on?'停止等待':'取消';submit.textContent=on?'等待回复':temporary?'验证并连接':'发送申请'};
+  busy(false);input.oninput=()=>message('');
   dialog.onkeydown=e=>e.stopPropagation();
   dialog.addEventListener('close',()=>{stop?.();dialog.remove()},{once:true});
   cancel.onclick=()=>{stop?.();dialog.close()};
   form.onsubmit=e=>{
    e.preventDefault();
    if(submit.disabled)return;
-   const name=input.value.replace(/^ +| +$/g,''),invalid=nameError(name);
+   const name=input.value.replace(/^ +| +$/g,''),invalid=temporary?(/^\d{6}$/.test(name)?'':'请输入 6 位数字。'):nameError(name);
    if(invalid){message(invalid,true);input.focus();return}
    if(!window.crypto?.subtle){message('请使用支持安全连接的新版浏览器。',true);return}
-   busy(true);message('正在发送申请…');
+   busy(true);message(temporary?'正在验证密钥…':'正在发送申请…');
    stop=connect(source,name,message,reason=>{busy(false);message(reason,true);input.focus()},code=>{
     if(!dialog.open||!dialog.isConnected)return;
-    dialog.close();onJoin(code)
-   })
+    const keep=$('joinKeep')?.checked;input.value="";dialog.close();onJoin(code,keep)
+   },temporary)
   };
   document.body.append(dialog);
   dialog.showModal();input.focus()
@@ -1451,11 +1722,10 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
 })();
 
 // A member's display name and authorized shelves come only from the server.
-// Member references never double as invitations. No administrator notes here.
 function profileIssue(name){
  const s=name.replace(/^ +| +$/g,'');
  if(Array.from(s).length<2||Array.from(s).length>24)return '用户名须为 2–24 个字符。';
- if(/[^\p{L}\p{Nd} _]/u.test(s))return '只能使用汉字、字母、数字、空格和下划线。';
+ if(/[^\p{L}\p{Nd} _]/u.test(s))return '只能使用汉字、字母、数字、普通空格和下划线。';
  return ''
 }
 
@@ -2492,7 +2762,7 @@ function popup(anchor,items,align='left'){
  menu.hidden=false;position(menu,anchor.getBoundingClientRect?anchor.getBoundingClientRect():anchor,align)
 }
 function projectMenu(btn){
- popup(btn,[['plus','新建作品',()=>workDialog(null,true)],['people','协作状态',()=>window.directPanel()],['edit','作品信息',()=>projectDialog(P)],['backup','备份工程',()=>exportFile('json')],['history','版本记录',historyDialog],['focus','专注模式',toggleFocus],null,['chart','作品统计',stats],['keyboard','写作快捷键',help],['swatch','关于',aboutDialog],['exit','退出并锁定',()=>window.yhhDisconnect()]])
+ popup(btn,[['plus','新建作品',()=>workDialog(null,true)],['people','协作状态',()=>window.directPanel()],['edit','作品信息',()=>projectDialog(P)],['backup','备份工程',()=>exportFile('json')],['history','版本记录',historyDialog],['focus','专注模式',toggleFocus],null,['chart','作品统计',stats],['keyboard','写作快捷键',help],['swatch','关于',aboutDialog],['exit','退出并锁定',()=>window.yhhSignOut()]])
 }
 function sceneMenu(btn,s){
  if(P.kind==='memo')return Memo.menu(btn,s);
@@ -2536,19 +2806,24 @@ function startProject(p){
 function projectDialog(p){workDialog(p)}
 function duplicate(p){if(!notLive())return;closeDialog();const v=forkProject(p);v.title+=' · 副本';startProject(v)}
 function projects(){
+ if(live?.direct||typeof boot!=='undefined')return window.openSpace?.();
  const form=modal('我的作品',`<div class="flex spread"><button type="button" class="primary" data-do="new">${icon('plus')}新建作品</button><button type="button" class="secondary" data-do="import">${icon('import')}导入</button></div><div class="records">${db.projects.map((p,i)=>`<div class="record">
  <button type="button" data-open="${i}">${icon('file',22)}<span class="rowtext"><b>${esc(p.title)}${p===P?'　· 当前':''}</b><small>${kindName(p)} · ${p.scenes.length} ${p.kind==='memo'?'篇':p.kind==='novel'?'部分':'场'}　${total(p)} 字　${db.modified[p.id]?when(db.modified[p.id]):''}</small></span></button>
  <button type="button" data-copy="${i}" title="创建副本">${icon('copy',16)}</button><button type="button" data-remove="${i}" title="删除">${icon('trash',16)}</button></div>`).join('')}</div><p class="subtle">作品保存在${DESKTOP?'这台电脑':'本浏览器'}，重要稿件请定期导出工程备份。</p>`,null,'',520);
+ if(DESKTOP){
+  const bar=form.querySelector('.spread'),trash=document.createElement('button');
+  trash.type='button';trash.id='showLocalTrash';trash.className='secondary';trash.textContent='回收站';
+  trash.onclick=()=>window.openLocalBin();bar.style.flexWrap='wrap';bar.append(trash);
+  for(const button of form.querySelectorAll('[data-remove]')){
+   button.title=db.projects[+button.dataset.remove].kind==='memo'?'删除整本随笔':'删除本机作品';
+   button.setAttribute('aria-label',button.title)
+  }
+ }
  form.onclick=e=>{
   const d=e.target.closest('button')?.dataset;if(!d)return;
   if(d.open!=null){if(db.projects[d.open]!==P&&!notLive())return;closeDialog();filter='all';switchTo(db.projects[d.open])}
   if(d.copy!=null)duplicate(db.projects[d.copy]);
-  if(d.remove!=null&&notLive()){const p=db.projects[d.remove];ask('删除作品？',`「${p.title}」和它在本机的版本记录将永久删除。建议先导出工程。`,()=>{
-   db.projects=db.projects.filter(x=>x!==p);delete db.versions[p.id];delete db.modified[p.id];delete db.active[p.id];if(db.shelfLinks)delete db.shelfLinks[p.id];
-   for(const [grant,entry] of Object.entries(db.directDrafts||{}))if(entry.id===p.id)delete db.directDrafts[grant];
-   if(p===P){if(!db.projects.length)db.projects.push(makeProject());lastChange=0;switchTo(db.projects[0],null,false)}
-   schedule();flush()
-  },'删除')}
+  if(d.remove!=null)removeLocalWork(db.projects[+d.remove])
  }
 }
 function sceneDialog(s=null,after=null){
@@ -2607,7 +2882,7 @@ function settings(){
  ${input('每日写作目标（字）','goal',prefs.goal,'','type="number" required min="1" max="99999"')}
  <label class="check"><input type="checkbox" name="smart" ${prefs.smart?'checked':''}>已知人物名补全，回车识别「人物：对白」</label>
  <label class="check"><input type="checkbox" name="pics" ${prefs.pics?'checked':''}>在场景列表显示插图</label>
- <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Alpha 11230b</small></div>`,d=>{
+ <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Beta-1 11230c</small></div>`,d=>{
   Object.assign(prefs,{theme:d.theme,goal:+d.goal,smart:!!d.smart,pics:!!d.pics});applyPrefs();counts();renderSide();schedule()
  },'保存设置')
 }
@@ -2858,8 +3133,7 @@ function workDialog(p,preferServer=false,showSamples=false){
  const destination=!initial.web&&serverAvailable?
   '<div class="workLine"><span>保存位置</span><div class="workToggle">'+choice('destination','local','本机',!startOnline)+choice('destination','server','服务器',startOnline)+'</div></div>':'';
  const visibility=serverAvailable&&initial.canPublic?
-  '<div class="workLine" id="workVisibility"><span>谁可以看</span><div class="workToggle">'+choice('visibility','private','私人',true)+choice('visibility','public','公共',false)+'</div></div>'+
-  '<label class="workLine" id="workAccess"><span>全体成员</span><select name="publicRole"><option value="read">只读</option><option value="edit">可编辑</option></select></label>':'';
+  '<div class="workLine" id="workVisibility"><span>谁可以看</span><div class="workToggle">'+choice('visibility','private','私人',true)+choice('visibility','public','公开',false)+'</div></div>':'';
  const form=modal('新建作品',
   '<div class="workSource" role="group" aria-label="新建方式"><button id="workBlank" type="button">从模板新建</button><button id="workSamples" type="button">打开示例作品</button></div>'+
   '<div class="workDest">'+destination+visibility+'<small id="workPlace"></small></div>'+
@@ -2886,8 +3160,8 @@ function workDialog(p,preferServer=false,showSamples=false){
    if(!current.canCreate||(isPublic()&&!current.canPublic))return issue('权限已变更，请重新选择保存位置。');
    if(q.sample&&!catalog(current).some(x=>x.id===q.sample))return issue('该示例暂不可用。');
    if(!window.startServerWork)return issue('当前服务器版本不支持新建作品。');
-   const visible=isPublic()?'public':'private',role=isPublic()?fields.publicRole.value:'read';
-   if(window.startServerWork(q,visible,role)===false)return false
+   const visible=isPublic()?'public':'private';
+   if(window.startServerWork(q,visible,'read')===false)return false
   }else{
    if(current.web)return issue('网页版仅允许在服务器上新建。');
    const project=q.sample?localSampleProject(q.sample):q;
@@ -2905,8 +3179,7 @@ function workDialog(p,preferServer=false,showSamples=false){
   issue('');
   const online=toServer(),shared=isPublic(),kind=fields.kind.value;
   if(el('#workVisibility'))el('#workVisibility').hidden=!online;
-  if(el('#workAccess'))el('#workAccess').hidden=!shared;
-  el('#workPlace').textContent=!online?'仅保存在本机，不会自动上传。':shared?'公共作品对本服务器全体成员可见。':'私人作品保存在服务器。其他成员不可见，服务器所有者可查看。';
+  el('#workPlace').textContent=!online?'仅保存在本机，不会自动上传。':shared?'服务器所有成员均可阅读'+(kind==='memo'?'整本随笔（含后续篇目）':'整部作品')+'。可在「我的空间」中发起协作。':'保存在服务器的私人空间。';
   fields.title.placeholder=kind==='memo'?'我的随笔':'未命名作品';
   el('#workHint').textContent=kind==='memo'?'一本随笔可以写很多篇。作品名和作者都可以留空。':'所有信息都可留空，之后可从作品菜单补充。';
   el('#workBlank').setAttribute('aria-pressed',String(!samples));
@@ -2931,7 +3204,6 @@ function workDialog(p,preferServer=false,showSamples=false){
   if(!['kind','destination','visibility'].includes(key))return;
   if(key==='kind')el('#creditFold').open=fields.kind.value==='musical';
   if(key==='destination'&&fields.visibility)fields.visibility.value='private';
-  if(key!=='kind'&&fields.publicRole)fields.publicRole.value='read';
   refresh()
  };
  refresh();
@@ -2961,7 +3233,7 @@ function updateModes(){
 function sampleDialog(){workDialog(null,true,true)}
 function localWorkSamples(){return []}
 function localSampleProject(){throw Error('请从服务器载入示例')}
-function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Alpha 11230b · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
+function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Beta-1 11230c · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
 function parseWork(raw,name,kind,sample=false,names=[]){
  if(kind==='film'){const parsed=normalize(Formats.parse(raw,name,names));parsed.people=Array.from(new Set(parsed.scenes.flatMap(s=>s.blocks.filter(b=>b.type==='character'&&b.text.trim()).map(roleOf)))).map(name=>({id:uid(),name,note:''}));return parsed}
  const title=name.replace(/\.[^.]+$/,'').trim()||'未命名作品',p=makeProject(title);
@@ -3260,7 +3532,7 @@ const Memo=(()=>{
   goScene(s.id,true);changed();list(true)
  }
  function remove(s){
-  ask('删除这篇随笔？','「'+label(s)+'」将从这本随笔中移除。可用 Ctrl + Z 撤销。',()=>{
+  ask('删除本篇随笔？','将从'+(live?.direct?'服务器':'本机')+'的「'+P.title+'」中移除「'+label(s)+'」。只删除本篇，整本随笔仍保留。'+(live?.direct?'更改会同步给有权访问的成员。':'')+'可用 Ctrl + Z 撤销。',()=>{
    const i=P.scenes.findIndex(x=>x.id===s.id);if(!editable()||i<0)return;
    remember();P.scenes.splice(i,1);
    if(!P.scenes.length)P.scenes.push(newPart('memo'));
@@ -3269,7 +3541,7 @@ const Memo=(()=>{
   },'删除')
  }
  function menuFor(btn,s){
-  popup(btn,[...editable()?[['pin',s.marked?'取消置顶':'置顶',()=>pin(s)],['edit','修改标题',()=>rename(s)],['folder','移至文件夹',()=>move(s)],['copy','复制一篇',()=>create(s)],null]:[],['export','导出本篇',()=>exportOptions(s)],...editable()?[null,['trash','删除随笔',()=>remove(s),'danger']]:[]],'right')
+  popup(btn,[...editable()?[['pin',s.marked?'取消置顶':'置顶',()=>pin(s)],['edit','修改标题',()=>rename(s)],['folder','移至文件夹',()=>move(s)],['copy','复制一篇',()=>create(s)],null]:[],['export','导出本篇',()=>exportOptions(s)],...editable()?[null,['trash','删除本篇',()=>remove(s),'danger']]:[]],'right')
  }
  function rememberPlace(){places.set(S.id,{pos:selectionInfo(),scroll:scroller.scrollTop})}
  function resume(focus){
@@ -3922,13 +4194,14 @@ renderAll();
 // All lists, available actions and role checks originate on the connected server.
 function showAdminInvitation(link,back){
  const form=modal('私人邀请',input('邀请链接','issued',link,'','readonly autofocus')+
-  '<p class="subtle">请单独发给受邀成员。原成员换设备请联系服务器所有者重新授权。</p>'+
+  '<p class="subtle">请单独发给受邀成员。已有成员换设备可复制本人的重连邀请，或向服务器所有者申请临时密钥。</p>'+
   '<div class="spaceActions"><button id="copyAdminInvite" type="button" class="primary">复制邀请</button><button type="button" id="adminBack">返回管理</button></div>',null,'',475);
  $('#adminBack').onclick=back;
  $('#copyAdminInvite').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('已复制邀请')}catch{form.elements.issued.select();toast('请选择复制')}}
 }
-function adminTools(m,request,back,sharing){
- const all=!!m.serverAdmin&&!m.readOnlyAll,books=m.books.filter(b=>b.manage&&!m.readOnlyAll);
+function adminTools(m,request,back,sharing,remove){
+ const all=!!m.serverAdmin&&!m.readOnlyAll,books=m.books.filter(b=>b.manage&&b.visibility==='shared'&&!m.readOnlyAll);
+ const moderated=all?[...m.books.filter(b=>!b.owner&&!books.includes(b)&&b.canDelete),...(m.moderation||[]).map(b=>({...b,canDelete:true}))]:[];
  if(!all&&!books.length)return back();
  const btn=(id,name)=>'<button type="button" class="secondary" id="'+id+'">'+name+'</button>';
  const grantable=m.manage||[],current=$('#managePerson')?.value,selected=$('#manageWork')?.value;
@@ -3936,23 +4209,24 @@ function adminTools(m,request,back,sharing){
  const base='0'.repeat(32);
  const f=modal(all?'服务器管理':'项目管理',
   '<div id="memberTools" class="spaceWrap"><div id="spaceFeedback" role="alert"></div>'+
-  (all?'<p class="spaceNotice">在这里管理成员和公共作品。未向你共享的私人作品不可见。</p>':'')+
+  (all?'<p class="spaceNotice">管理服务器成员、公开作品和协作项目。删除权限不包含阅读未授权项目的权限。</p>':'')+
   (all&&members.length?'<section><h3>成员权限</h3><select id="managePerson" aria-label="选择成员">'+
    options(members.map(x=>[x.id,x.name||'未设置用户名']),current)+'</select><div id="personRights"></div></section>':'')+
   '<section><h3>邀请与作品权限</h3><select aria-label="选择管理范围" id="manageWork">'+
    options([...(all?[[base,'加入服务器']]:[]),...books.map(b=>[b.id,b.title])],selected)+'</select>'+
-   '<div id="bookRights" class="spaceActions">'+btn('manageShares','管理成员')+btn('createBackup','备份')+
-   '<select aria-label="备份时间" id="restoreSlot"></select>'+btn('restoreBook','恢复为副本')+'</div>'+
+   '<div id="bookRights" class="spaceActions">'+btn('manageShares','管理成员与备份')+'<button id="adminDeleteWork" type="button" class="spaceDanger">删除项目</button></div>'+
    '<div class="adminInvite">'+input('新成员备注','name','','填写备注','maxlength="24"')+'<select id="manageInviteRole" aria-label="邀请身份"></select>'+btn('createInvite','复制新邀请')+'</div></section>'+
+   (moderated.length?'<section id="moderation"><h3>其他公开作品与协作项目</h3>'+moderated.map((b,i)=>'<div class="spaceMember"><span>'+esc(b.title||'未命名作品')+'<small> · '+(b.visibility==='shared'?'协作项目':'公开作品')+' · '+esc(b.ownerName||'服务器')+'</small></span><button type="button" class="spaceDanger" data-moderate="'+i+'">删除</button></div>').join('')+'</section>':'')+
    '<div class="spaceActions">'+btn('returnSpace','返回我的空间')+'</div></div>',null,'',570);
  $('#returnSpace').onclick=back;
+ f.querySelectorAll('[data-moderate]').forEach(el=>el.onclick=()=>remove(m,moderated[+el.dataset.moderate]));
  const target=()=>$('#manageWork').value;
  const person=()=>members.find(x=>x.id===$('#managePerson')?.value);
  const action=(op,args)=>{if(!window.yhhSession()?.directory){return back()}request(op,args)};
  function paintMember(){
   const x=person();if(!x)return;
   const labels=[['disable','暂停访问',x.disabled],['memberReadOnly','全部只读',x.readOnlyAll],
-    ['memberCreate','新建作品',!x.noCreate],['memberPublic','创建公共作品',x.canPublic],['memberAI','使用 AI',!x.noAI]];
+    ['memberCreate','新建作品',!x.noCreate],['memberPublic','公开作品',x.canPublic],['memberAI','使用 AI',!x.noAI]];
   $('#personRights').innerHTML=labels.map(([key,label,on])=>'<label><input type="checkbox" data-right="'+key+'" '+(on?'checked':'')+'>'+label+'</label>').join('')+btn('withdrawMember','撤销授权');
   f.querySelectorAll('[data-right]').forEach(el=>el.onchange=()=>{
    const value=+el.checked;el.disabled=true;
@@ -3966,12 +4240,9 @@ function adminTools(m,request,back,sharing){
   const inviteAllowed=item?item.canInvite===true:all;
   f.querySelector('.adminInvite').hidden=$('#createInvite').disabled=!inviteAllowed;
   $('#manageInviteRole').innerHTML=options([['edit','编辑者'],['read','游客（只读）'],...(item&&all?[['admin','项目管理员']]:[])],'edit');
-  const slots=item?.slots||[];
-  $('#restoreSlot').innerHTML=options(slots.map(x=>[x.slot,(x.slot==='manual'?'手动备份':x.slot==='previous'?'上一版':'自动备份')+' · '+x.time]));
-  $('#restoreBook').disabled=$('#restoreSlot').hidden=!slots.length;
   $('#manageShares').onclick=()=>sharing(m,target());
-  $('#createBackup').onclick=()=>action('backup',{target:target()});
-  $('#restoreBook').onclick=()=>action('recover',{target:target(),slot:$('#restoreSlot').value})
+  $('#adminDeleteWork').hidden=!item?.canDelete;
+  $('#adminDeleteWork').onclick=()=>remove(m,item)
  }
  if($('#managePerson')){$('#managePerson').onchange=paintMember;paintMember()}
  $('#manageWork').onchange=paintBook;paintBook();
@@ -3984,153 +4255,366 @@ function adminTools(m,request,back,sharing){
 
 ;
 // A member's display name and authorized shelves come only from the server.
-// Member references never double as invitations. No administrator notes here.
 function profileIssue(name){
  const s=name.replace(/^ +| +$/g,'');
  if(Array.from(s).length<2||Array.from(s).length>24)return '用户名须为 2–24 个字符。';
- if(/[^\p{L}\p{Nd} _]/u.test(s))return '只能使用汉字、字母、数字、空格和下划线。';
+ if(/[^\p{L}\p{Nd} _]/u.test(s))return '只能使用汉字、字母、数字、普通空格和下划线。';
  return ''
 }
 window.resumeLocalWork=id=>{
  const p=db.projects.find(x=>x.id===id);
  if(p)switchTo(p,db.active[id]||p.scenes[0].id,false);
 };
+const YHH_BIN_TTL=7*86400000;
+const binStamp=t=>new Date(+t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+function binRemaining(t){
+ const min=Math.ceil((+t-Date.now())/60000);
+ return min<=0?'保留期已结束':min>1440?'剩余 '+Math.ceil(min/1440)+' 天':min>60?'剩余 '+Math.ceil(min/60)+' 小时':'剩余 '+min+' 分钟'
+}
+function localBin(){
+ if(!DESKTOP)return [];
+ const list=Array.isArray(db.localBin)?db.localBin:[];
+ const active=list.filter(x=>x?.project?.id&&x.expiresAt>Date.now());
+ if(active.length!==list.length){db.localBin=active;schedule();flush()}
+ return active
+}
+function removeLocalWork(p){
+ if(!p||!DESKTOP||!notLive())return;
+ const notebook=p.kind==='memo';
+ ask(notebook?'删除整本随笔？':'删除本机作品？',
+  '「'+p.title+'」'+(notebook?'中的全部 '+p.scenes.length+' 篇随笔':'及其本机版本')+'将移入本机回收站，保留 7 天。不影响服务器或已单独存入资料库的副本。',()=>{
+  if(!notLive()||!db.projects.includes(p))return;
+  if(p===P&&lastChange)checkpoint();
+  const id=p.id,now=Date.now();
+  db.localBin=[{project:p,deletedAt:now,expiresAt:now+YHH_BIN_TTL,versions:db.versions[id],modified:db.modified[id],active:db.active[id],link:db.shelfLinks?.[id]},...localBin()];
+  db.projects=db.projects.filter(x=>x!==p);
+  delete db.versions[id];delete db.modified[id];delete db.active[id];if(db.shelfLinks)delete db.shelfLinks[id];
+  for(const [grant,entry] of Object.entries(db.directDrafts||{}))if(entry.id===id)delete db.directDrafts[grant];
+  if(p===P){
+   if(!db.projects.length){const q=makeProject('我的随笔');q.kind='memo';q.blankTitle='1';q.scenes=[newPart('memo')];db.projects.push(q)}
+   lastChange=0;switchTo(db.projects[0],null,false)
+  }
+  schedule();flush();if(!failSave)toast('已移入本机回收站，7 天内可恢复。')
+ },'删除')
+}
+function restoreLocalWork(id){
+ const list=localBin(),x=list.find(item=>item.project.id===id);
+ if(!x)return toast('这份作品已恢复或保留期已结束。');
+ if(db.projects.some(p=>p.id===id))return toast('本机有相同编号的作品。为防止覆盖，已保留两份记录。');
+ const p=normalize(x.project);
+ db.projects.unshift(p);db.localBin=list.filter(item=>item!==x);
+ if(x.versions)db.versions[id]=x.versions;
+ if(x.modified)db.modified[id]=x.modified;
+ if(x.active)db.active[id]=x.active;
+ if(x.link)(db.shelfLinks??={})[id]=x.link;
+ schedule();flush();if(!failSave)toast('已恢复到本机作品。')
+}
 function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  const shortcut=document.createElement('button');
  shortcut.id='spaceOpen';shortcut.type='button';shortcut.hidden=true;
  $('#sideScroll').after(shortcut);
  const ready=()=>session()?.spaces&&session().state==='online'&&!session().switchTarget;
+ const btn=(key,label,extra='',style='secondary')=>'<button type="button" class="'+style+'" '+(key?'id="'+key+'" ':'')+extra+'>'+label+'</button>';
+ const byId=(key,id,label,style)=>btn('',label,'data-'+key+'="'+esc(id)+'"',style);
+ const name=b=>b.title||'未命名作品';
+ const owned=b=>b.owner;
+ const publicBook=b=>b.visibility==='public'&&!b.owner&&b.role==='read';
+ const collaboration=b=>b.visibility==='shared'||(b.visibility==='public'&&b.legacy&&b.role!=='read');
+ const status=b=>collaboration(b)?b.legacy?'已有协作':'协作项目':b.visibility==='public'?'公开作品':'私人作品';
+ const canManage=m=>!m.readOnlyAll&&(m.serverAdmin||m.books.some(b=>b.manage&&(!b.owner||collaboration(b))));
+ const countDown=b=>+b.deadline?' · 等待加入至 '+binStamp(b.deadline):'';
+ const categories=[['own','我的作品'],['public','查看他人公开作品'],['team','我的协作'],['trash','回收站']];
+ let current='own',bin='server',queued='',lastRead='',readingRev=0;
  function paint(){
   const l=session();
   shortcut.hidden=!l?.spaces;
+  if(!ready()&&dialog.open&&$('#publicReading')){closeDialog();lastRead=''}
   if(shortcut.hidden)return;
   const label=l.nickname||'设置用户名';
   shortcut.innerHTML=icon('library',18)+'<b>我的空间</b><span class="gap"></span><small class="cut">'+esc(label)+'</small>'+icon('right',14);
-  shortcut.title='我的空间 · '+label+' · '+(l.owner?'我的作品':'与我共享');
+  shortcut.title='我的空间 · '+label;
   shortcut.disabled=!ready()
  }
  function request(action,extra={}){
-  if(!ready())return toast('连接恢复后即可管理个人空间。');
-  send('space',{action,...extra})
+  if(!ready()){toast('连接恢复后即可管理个人空间。');return false}
+  send('space',{action,...extra});return true
  }
- function open(){
+ function open(key){
   if(!ready())return panel();
+  current=categories.some(([k])=>key===k)?key:'own';bin='server';lastRead='';queued='';
   if(session().directory)show(session().directory);
   else modal('我的空间','<p class="subtle" id="spaceLoading" role="status">正在读取作品列表…</p>',null,'',480);
   request('list')
  }
- shortcut.onclick=open;
+ shortcut.onclick=()=>open();
  ACTIONS.workspace=open;
  const local=ACTIONS.projects;ACTIONS.projects=(...args)=>session()?.spaces?open():local(...args);
  ACTIONS.new=()=>workDialog();
- const admin=()=>{const m=session()?.directory;if(!ready())return panel();if(m)adminTools(m,request,open,sharing);else open()};
- function show(m){
+ function admin(){
+  const m=session()?.directory;if(!ready())return panel();
+  if(m)adminTools(m,request,()=>open(),sharing,confirmDelete);else open()
+ }
+ function confirmAction(title,body,label,fn,returnTo){
+  const f=modal(title,'<p>'+esc(body)+'</p>',()=>{fn();if(dialog.open&&f.isConnected)return true;return false},label,445,label.startsWith('删除')?'solidDanger':'');
+  if(returnTo)f.querySelector('.modalFoot [data-dismiss]').onclick=returnTo
+ }
+ function confirmDelete(m,b){
+  if(!b?.canDelete||m.readOnlyAll)return;
+  const target=b.id,notebook=b.kind==='memo',title=notebook?'删除整本随笔':collaboration(b)?'删除协作项目':'删除作品';
+  const whom=b.owner?'你可在 7 天内从服务器回收站恢复。':'作品所有者可在 7 天内从服务器回收站恢复。';
+  const fromAdmin=!!$('#memberTools');
+  confirmAction(title+'？','服务器上的「'+name(b)+'」'+(notebook?'及其中全部篇目':'')+'将移入回收站。'+
+   (collaboration(b)?'所有合作者都将失去访问权限。':b.visibility==='public'?'其他成员不能再阅读。':'')+whom+'恢复后默认仅所有者可见。',
+   title,()=>{if(request('delete',{target})){queued=target;show(m)}},()=>fromAdmin?admin():show(m))
+ }
+ function restoreServer(m,b){
+  if(m.readOnlyAll)return;
+  confirmAction('恢复作品？','「'+name(b)+'」将作为私人作品恢复到你的服务器空间。原有共享和协作邀请不会恢复。','恢复',()=>{
+   if(request('restore',{target:b.id})){queued=b.id;show(m)}
+  },()=>show(m))
+ }
+ function trashRows(rows,offline,readOnly){
+  return [...rows].sort((a,b)=>b.deletedAt-a.deletedAt).map(x=>{
+   const p=x.project||x;
+   return '<div class="spaceBook spaceBinRow"><span class="rowtext"><b>'+esc(name(p))+'</b><small>'+esc(literature[p.kind]||'作品')+' · '+(offline?'本机':status(x))+
+    ' · '+binStamp(x.deletedAt)+' 删除'+(x.deletedBy&&!offline?' · '+esc(x.deletedBy):'')+'</small><small data-expiry="'+Number(x.expiresAt)+'">'+binRemaining(x.expiresAt)+' · '+binStamp(x.expiresAt)+' 到期</small></span>'+
+    byId(offline?'restore-local':'restore',p.id,'恢复',readOnly?'disabled secondary':'secondary')+'</div>'
+  }).join('')||'<p class="spaceEmpty">回收站里还没有作品。</p>'
+ }
+ function localTrash(){
+  if(web)return;
   const l=session();
-  function group(title,items){
-   if(!items.length)return '';
-   return '<div class="spaceSection"><h3>'+title+'</h3><small>'+items.length+' 部</small></div>'+items.map(b=>{
-    const here=b.id===l.wireId;
-    const label=b.visibility==='public'?'全体成员':b.visibility==='shared'?'指定成员':'私人';
-    return '<div class="spaceBook'+(here?' current':'')+'"><button type="button" data-book="'+esc(b.id)+'">'+icon(workIcons[b.kind]||'file',21)+
-     '<span class="rowtext"><b>'+esc(here?P.title:b.title||'未命名作品')+'</b><small>'+esc(literature[b.kind]||'作品')+' · '+(b.owner?label:roles[b.role]||'只读')+(b.saved?' · '+esc(b.saved.slice(0,16)):'')+'</small></span>'+(here?'<em>当前</em>':'')+'</button>'+
-     (b.owner&&!m.readOnlyAll?'<button type="button" class="secondary" data-share="'+esc(b.id)+'">共享</button>':'')+'</div>'
-   }).join('')
+  if(ready()&&l.directory){current='trash';bin='local';show(l.directory);return}
+  const f=modal('本机回收站','<div class="spaceWrap" id="localTrash"><p class="subtle">本机作品保留 7 天。连接服务器后可查看线上回收站。</p>'+trashRows(localBin(),true,false)+btn('backToLocal','返回本机作品')+'</div>',null,'',550);
+  $('#backToLocal').onclick=()=>local();
+  f.querySelectorAll('[data-restore-local]').forEach(el=>el.onclick=()=>{restoreLocalWork(el.dataset.restoreLocal);localTrash()})
+ }
+ window.openLocalBin=localTrash;
+ function bookRow(m,b){
+  const l=session(),here=b.id===l.wireId;
+  const actions=!m.readOnlyAll?[
+   b.owner||b.manage?byId('share',b.id,'管理'):'',
+   b.canDelete?byId('delete',b.id,'删除','spaceDanger'):''
+  ].join(''):'';
+  return '<div class="spaceBook'+(here?' current':'')+'"><button type="button" data-book="'+esc(b.id)+'">'+icon(workIcons[b.kind]||'file',21)+
+   '<span class="rowtext"><b>'+esc(here?P.title:name(b))+'</b><small>'+esc(literature[b.kind]||'作品')+' · '+esc(status(b))+
+   (b.owner?' · 我':b.ownerName?' · '+esc(b.ownerName):'')+(!b.owner?' · '+esc(roles[b.role]||'只读'):'')+
+   countDown(b)+(b.saved?' · '+esc(String(b.saved).slice(0,16)):'')+'</small></span>'+(here?'<em>当前</em>':'')+'</button>'+actions+'</div>'
+ }
+ function invitationRow(x){
+  return '<div class="spaceBook spaceBinRow"><span class="rowtext"><b>'+esc(name(x))+'</b><small>'+esc(x.ownerName||'项目管理员')+' 邀请你以'+esc(roles[x.role]||'只读')+'身份加入'+countDown(x)+'</small></span>'+
+   byId('accept',x.id,'接受','primary')+byId('decline',x.id,'拒绝')+'</div>'
+ }
+ function show(m,keep=false){
+  const l=session();if(!l)return;
+  const invitations=m.invitations||[],trash=m.trash||[],count=invitations.length;
+  const old=keep&&dialog.open&&$('#spaceList');
+  const y=old?old.closest('.modalBody').scrollTop:0;
+  const nameField=old&&$('#spaceName'),editing=nameField&&document.activeElement===nameField;
+  const draft=nameField&&m.action!=='rename'&&nameField.value!==nameField.defaultValue?nameField.value:null;
+  const cursor=editing?nameField.selectionStart:null;
+  const profile=old&&$('#spaceProfile')?.open;
+  const groups={own:m.books.filter(owned),team:m.books.filter(collaboration),public:m.books.filter(publicBook)};
+  const summary={own:'服务器 · 我的作品',public:'仅供本站成员阅读',team:'已参与的项目',trash:'删除后保留 7 天'};
+  const empty={own:'这里还没有作品。'+(m.canCreate?'新建一部作品，或从示例开始。':''),public:'目前没有其他成员公开的作品。',team:'还没有参与任何协作。'};
+  let list='';
+  if(current==='trash'){
+   if(!web)list+='<div class="binTabs">'+[['server','服务器'],['local','本机']].map(([k,t])=>btn('',t,'data-bin="'+k+'" aria-pressed="'+(bin===k)+'"','')).join('')+'</div>';
+   list+=bin==='local'?trashRows(localBin(),true,false):trashRows(trash,false,m.readOnlyAll)
+  }else{
+   if(current==='team'&&count)list+='<h3 class="spaceSub">待处理的邀请</h3>'+invitations.map(invitationRow).join('')+'<h3 class="spaceSub">项目</h3>';
+   list+=groups[current].map(b=>bookRow(m,b)).join('')||'<p class="spaceEmpty">'+empty[current]+'</p>'
   }
-  const owned=m.books.filter(b=>b.owner),shared=m.books.filter(b=>!b.owner);
-  const role=m.serverAdmin?'服务器管理员':m.books.some(b=>b.manage&&!b.owner)?'项目管理员':'';
-  const control=(id,text)=>'<button type="button" class="secondary" id="'+id+'">'+text+'</button>';
-  const f=modal('我的空间','<div class="spaceWrap" id="spaceList"><div class="spaceProfile">'+
-   input('用户名','nickname',l.nickname||'','','id="spaceName" maxlength="48" spellcheck="false"')+
-   '<button type="button" id="spaceRename" class="secondary">保存用户名</button></div>'+
-   '<p class="subtle">用户名会显示在协作和共享列表中，不用于登录。换设备时，请联系管理员重新签发邀请。</p>'+
-   '<p class="spaceNotice">私人作品默认仅本人可见。本版本中服务器所有者可以查看私人作品，服务器管理员不能查看未共享的私人作品。请勿转发个人邀请。</p>'+
+  const f=modal('我的空间','<div class="spaceWrap" id="spaceList">'+
+   '<div class="spaceBar"><details id="spaceProfile" '+(profile?'open':'')+'><summary title="设置用户名与设备">'+icon('character',17)+'<span class="cut">'+esc(l.nickname||'设置用户名')+'</span>'+icon('down',14)+'</summary>'+
+    '<div class="spaceProfile">'+input('用户名','nickname',draft??l.nickname??'','','id="spaceName" maxlength="48" spellcheck="false"')+btn('spaceRename','保存用户名')+'</div>'+
+    '<div class="spaceActions">'+btn('saveCredential','复制我的重连邀请')+btn('spaceDisconnect','断开连接')+btn('spaceSignOut','退出并忘记此设备','', 'spaceDanger')+'</div></details>'+
+    (canManage(m)?btn('spaceAdmin','管理'):'')+
+    (!l.lobby?btn('spaceCloseBook','关闭作品，保持在线'):'')+'</div>'+
    '<div id="spaceFeedback" role="status"></div>'+
-   (m.readOnlyAll?'<p class="subtle">管理员已将全部作品设为只读。仍可阅读作品和设置用户名。</p>':m.canCreate?'<button type="button" class="primary" id="spaceCreate">＋ 新建作品</button>':'<p class="subtle">管理员已暂停新建私人作品。已有作品仍可按权限打开。</p>')+
-   '<div class="spaceActions">'+(role?control('spaceAdmin','管理 · '+role):'')+
-   (!l.lobby?control('spaceCloseBook','关闭作品，保持在线'):'')+
-   (!web&&l.lobby?control('spaceLocal','本机作品'):'')+
-   (web&&boot.joinedCode?control('saveCredential','复制我的重连邀请'):'')+
-   control('spaceDisconnect',web?'退出并锁定':'断开连接')+'</div>'+
-   (!m.books.length?'<p class="subtle">还没有作品。'+(m.canCreate?'可以新建作品，或从示例开始。':'等待管理员分配作品。')+'</p>':'')+
-   group('我的作品',owned)+group('与我共享',shared)+'</div>',null,'',560);
+   (m.readOnlyAll?'<p class="subtle">当前只能阅读服务器作品。仍可设置用户名。</p>':'')+
+   '<div class="spaceTabs" role="group" aria-label="作品目录">'+categories.map(([key,title])=>btn('',title+(key==='team'&&count?' <em>'+count+'</em>':''),
+    'id="space-'+key+'" data-space-tab="'+key+'" aria-pressed="'+(current===key)+'"','')).join('')+'</div>'+
+   '<div class="spaceSection"><small>'+summary[current]+'</small><div class="spaceActions">'+
+    (!web&&l.lobby&&current==='own'?btn('spaceLocal','本机作品'):'')+
+    (m.canCreate&&current==='own'?btn('spaceCreate','＋ 新建作品','','primary'):'')+'</div></div>'+
+   '<div id="spaceRows">'+list+'</div></div>',null,'',680);
   if($('#spaceAdmin'))$('#spaceAdmin').onclick=admin;
   if($('#spaceCloseBook'))$('#spaceCloseBook').onclick=()=>switchTo(l,lobbyId);
   if($('#spaceLocal'))$('#spaceLocal').onclick=()=>local();
-  if($('#saveCredential'))$('#saveCredential').onclick=async()=>{
-   try{await navigator.clipboard.writeText(boot.joinedCode);toast('已复制私人邀请，请妥善保存，切勿转发。')}
-   catch{modal('保存我的重连邀请','<p>仅供本人下次登录。请妥善保存，不要转发。</p>'+input('我的邀请','invite',boot.joinedCode,'','readonly autofocus'),null,'',470)}
-  };
-  $('#spaceDisconnect').onclick=()=>l.leave();
-  const name=f.elements.nickname;
-  name.oninput=()=>{$('#spaceFeedback').textContent=''};
+  $('#saveCredential').onclick=()=>window.yhhCopyReconnect();
+  $('#spaceDisconnect').onclick=()=>window.yhhDisconnect();
+  $('#spaceSignOut').onclick=()=>window.yhhSignOut();
+  const field=f.elements.nickname;
+  field.defaultValue=l.nickname||'';
+  if(draft!==null)field.value=draft;
+  field.oninput=()=>{$('#spaceFeedback').textContent=''};
   const rename=()=>{
-   const nickname=name.value.replace(/^ +| +$/g,'');
-   if(profileIssue(nickname)){name.focus();$('#spaceFeedback').textContent=profileIssue(nickname);return}
+   const nickname=field.value.replace(/^ +| +$/g,'');
+   if(profileIssue(nickname)){field.focus();$('#spaceFeedback').textContent=profileIssue(nickname);return}
    request('rename',{nickname})
   };
   $('#spaceRename').onclick=rename;
-  f.onsubmit=e=>{e.preventDefault();rename()};
+  f.onsubmit=e=>{e.preventDefault();if($('#spaceProfile').open)rename()};
   if($('#spaceCreate'))$('#spaceCreate').onclick=()=>workDialog(null,true);
-  f.querySelectorAll('[data-book]').forEach(btn=>btn.onclick=()=>switchTo(l,btn.dataset.book));
-  f.querySelectorAll('[data-share]').forEach(btn=>btn.onclick=()=>sharing(m,btn.dataset.share))
+  f.querySelectorAll('[data-space-tab]').forEach(el=>el.onclick=()=>{current=el.dataset.spaceTab;lastRead='';show(m,true)});
+  f.querySelectorAll('[data-bin]').forEach(el=>el.onclick=()=>{bin=el.dataset.bin;show(m,true)});
+  f.querySelectorAll('[data-book]').forEach(el=>el.onclick=()=>{
+   const b=m.books.find(x=>x.id===el.dataset.book);
+   if(publicBook(b)){
+    if(!ready())return toast('连接已中断。重新连接后再阅读。');
+    lastRead=b.id;el.disabled=true;request('readPublic',{target:b.id});return
+   }
+   switchTo(l,b.id)
+  });
+  f.querySelectorAll('[data-share]').forEach(el=>el.onclick=()=>sharing(m,el.dataset.share));
+  f.querySelectorAll('[data-delete]').forEach(el=>el.onclick=()=>confirmDelete(m,m.books.find(b=>b.id===el.dataset.delete)));
+  f.querySelectorAll('[data-restore]').forEach(el=>{
+   el.disabled=!!m.readOnlyAll||queued===el.dataset.restore;
+   el.onclick=()=>restoreServer(m,trash.find(x=>x.id===el.dataset.restore))
+  });
+  f.querySelectorAll('[data-restore-local]').forEach(el=>el.onclick=()=>{restoreLocalWork(el.dataset.restoreLocal);show(m,true)});
+  for(const action of ['accept','decline'])f.querySelectorAll('[data-'+action+']').forEach(el=>el.onclick=()=>{
+   const invite=invitations.find(x=>x.id===el.dataset[action]);
+   if(invite&&request(action,{target:invite.id,token:invite.token}))el.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true)
+  });
+  if(editing){field.focus();field.setSelectionRange(cursor,cursor)}
+  if(old)f.querySelector('.modalBody').scrollTop=y
  }
  function sharing(m,id){
   const b=m.books.find(x=>x.id===id&&(x.owner||x.manage));
   if(!b||m.readOnlyAll)return show(m);
-  const shares=b.shares||[],all=b.canBroadcast??(b.manage&&(b.owner||!b.personal)&&b.visibility==='public');
-  const members=[...(all?[{id:'all',name:'服务器全体成员'}]:[]),...m.members];
-  for(const x of shares)if(x.member!=='all'&&!members.some(t=>t.id===x.member))members.push({id:x.member,name:'未命名或已暂停的成员'});
-  const form=modal('管理共享','<div class="spaceWrap" id="spaceSharing"><b class="spaceTitle">'+esc(b.title)+'</b>'+
-   '<p class="subtle">共享整部作品，包括其中的每一篇。列表只显示已设置用户名的可用成员。取消共享后，对方已保存的本机副本仍会保留。</p>'+
-   '<div id="spaceFeedback" role="status"></div>'+members.map((x,i)=>{
-    const role=shares.find(t=>t.member===x.id)?.role||'none';
-    return '<div class="spaceMember"><span>'+esc(x.name)+'</span>'+
-     (role==='admin'&&!m.serverAdmin?'<small>由管理员授权</small>':'<select aria-label="'+esc(x.name)+'的权限" data-grantee="'+i+'">'+options([['none','不单独授权'],['read','只读'],['edit','可编辑'],...(b.manage&&m.serverAdmin&&x.id!=='all'?[['admin','项目管理员']]:[])].map(([k,t])=>[k,x.id==='all'&&k==='none'?'不向全体共享':t]),role)+'</select>')+'</div>'
-   }).join('')+'<p class="subtle">向全体共享会同时开放给以后加入的成员。涉及私人内容时，建议只指定协作者。</p><button type="button" class="secondary" id="backToSpace">返回我的空间</button></div>',null,'',510);
-  form.dataset.sharing=id;
-  $('#backToSpace').onclick=open;
-  form.querySelectorAll('[data-grantee]').forEach(el=>el.onchange=()=>{
+  const before=$('#spaceSharing'),scroll=before?.closest('.modalBody').scrollTop||0;
+  const shares=b.shares||[],team=collaboration(b);
+  const members=m.members.filter(x=>x.id!==m.self&&x.id!==b.ownerId);
+  for(const x of shares)if(x.member!=='all'&&x.member!==m.self&&x.member!==b.ownerId&&!members.some(t=>t.id===x.member))members.push({id:x.member,name:'未命名或已暂停的成员'});
+  const slots=b.slots||[],canPublish=b.owner&&b.canBroadcast&&b.visibility==='private';
+  const activeAdmins=shares.filter(x=>x.role==='admin'&&!x.pending).map(x=>m.members.find(u=>u.id===x.member)?.name||m.manage?.find(u=>u.id===x.member)?.name||'项目管理员');
+  const f=modal('管理作品','<div class="spaceWrap" id="spaceSharing"><div><strong class="spaceTitle">'+esc(name(b))+'</strong>'+
+   '<p class="subtle">'+status(b)+' · 所有者 '+esc(b.ownerName||'服务器')+countDown(b)+'</p>'+
+   (team?'<p class="subtle">我的身份 · '+esc(roles[b.role]||'只读')+(activeAdmins.length?'　项目管理员 · '+esc(activeAdmins.join('、')):'')+'</p>':'')+'</div>'+
+   '<div id="spaceFeedback" role="alert"></div><div class="spaceActions">'+
+    (canPublish?btn('spacePublish','设为公开作品','','primary'):'')+
+    (b.canCollaborate?btn('startCollaboration','发起协作','','primary'):'')+
+    (b.owner&&b.visibility!=='private'?btn('makePrivate',team?'结束协作，转为私人':'取消公开'):'')+'</div>'+
+   (team&&b.manage?'<section><h3 class="spaceSub">协作成员</h3><p class="subtle">选择权限后向新成员发送邀请。已加入者的权限即时更新。只读成员不计入 24 小时加入条件。</p>'+
+     (members.map((x,i)=>{
+      const share=shares.find(t=>t.member===x.id),role=share?.role||'none';
+      return '<div class="spaceMember"><span>'+esc(x.name)+(share?.pending?' <small>等待接受</small>':'')+'</span>'+
+       '<select aria-label="'+esc(x.name)+'的权限" data-grantee="'+i+'">'+options([['none',share?'撤销权限':'未邀请'],['read','只读'],['edit','可编辑'],['admin','项目管理员']],role)+'</select></div>'
+     }).join('')||'<p class="subtle">还没有其他可邀请的成员。</p>')+'</section>':'')+
+   (b.canBackup?'<section class="spaceBackup"><h3 class="spaceSub">服务器备份</h3>'+btn('createBackup','立即备份')+
+    (slots.length?'<select aria-label="备份时间" id="restoreSlot">'+options(slots.map(x=>[x.slot,(x.slot==='manual'?'手动备份':x.slot==='previous'?'上一版':'自动备份')+' · '+x.time]))+'</select>'+btn('restoreBook','恢复为副本'):'<small>还没有可恢复的备份。</small>')+'</section>':'')+
+   '<div class="spaceActions">'+btn('backToSpace','返回我的空间')+'<span class="gap"></span>'+
+    (b.canDelete?btn('deleteWork',b.kind==='memo'?'删除整本随笔':'删除作品','','spaceDanger'):'')+'</div></div>',null,'',560);
+  f.dataset.sharing=id;
+  $('#backToSpace').onclick=()=>show(m);
+  if($('#deleteWork'))$('#deleteWork').onclick=()=>confirmDelete(m,b);
+  const save=(action,args={})=>{
+   if(b.id===session()?.wireId&&window.directPending?.()){
+    session()?.push();toast('正在保存，请在同步完成后再操作。');return
+   }
+   request(action,{target:id,...args})
+  };
+  function change(title,info,label,fn){
+   confirmAction(title,info,label,()=>{sharing(m,id);fn()},()=>sharing(m,id))
+  }
+  if($('#spacePublish'))$('#spacePublish').onclick=()=>change('设为公开作品？','服务器上现在和以后加入的所有成员均可阅读整部「'+name(b)+'」及后续更新。其他人不能编辑。','公开',()=>save('share',{member:'all',role:'read'}));
+  if($('#makePrivate'))$('#makePrivate').onclick=()=>change('转为私人作品？','其他成员将无法再打开「'+name(b)+'」。'+(team?'当前协作及其邀请也将结束。':''),'转为私人',()=>save('share',{member:'all',role:'none'}));
+  if($('#startCollaboration'))$('#startCollaboration').onclick=()=>change('发起协作？','发起后只有获准的合作者能访问。请在 24 小时内邀请至少一位编辑者或项目管理员实际加入。到期无人加入时，将恢复上次公开版，期间的新稿另存为私人作品。','发起协作',()=>save('collaborate'));
+  if($('#createBackup'))$('#createBackup').onclick=()=>save('backup');
+  if($('#restoreBook'))$('#restoreBook').onclick=()=>save('recover',{slot:$('#restoreSlot').value});
+  f.querySelectorAll('[data-grantee]').forEach(el=>el.onchange=()=>{
    const x=members[+el.dataset.grantee],role=el.value;
-   const yes=()=>{request('share',{target:id,member:x.id,role});el.disabled=true};
-   if(x.id==='all'&&role!=='none'&&!confirm('确定向服务器所有现有和未来成员开放整部《'+b.title+'》的'+(role==='edit'?'编辑':'阅读')+'权限吗？')){sharing(m,id);return}
+   const yes=()=>save('share',{member:x.id,role});
+   if(role==='admin')return change('授予项目管理权限？',x.name+' 将可以管理协作成员和删除此项目。作品所有权保持不变。','确认',yes);
+   if(role==='none')return change('撤销项目权限？',x.name+' 将不能再通过这份邀请访问本项目。','撤销',yes);
    yes()
-  })
+  });
+  f.querySelector('.modalBody').scrollTop=scroll
+ }
+ function readPublic(m,text,book){
+  const prev=$('#publicReading')?.closest('.modalBody').scrollTop||0;
+  const p=normalize(JSON.parse(text).project);
+  const doc=new DOMParser().parseFromString(Formats.printHtml(p),'text/html');
+  const f=modal('阅读公开作品','<div class="spaceWrap"><div class="spaceSection">'+btn('readerBack','返回公开作品')+'<small>'+esc(book.ownerName||'服务器')+' · 只读</small></div><article id="publicReading" aria-label="'+esc(name(book))+'"></article></div>',null,'',780);
+  $('#publicReading').replaceChildren(...doc.body.children);
+  $('#readerBack').onclick=()=>open('public');
+  readingRev=Number(m.rev??book.rev);f.querySelector('.modalBody').scrollTop=prev
  }
  function receive(l,m){
   if(!Array.isArray(m.books)||!Array.isArray(m.members))return;
+  if(m.workNotice)setTimeout(()=>{if(session()===l&&ready())toast(m.workNotice,6500)},0);
   if(m.readOnlyAll)m.canCreate=false;
+  const text=m.publicText;delete m.publicText;
   l.directory=m;l.nickname=m.nickname||'';if(l.nickname)l.name=l.nickname;
   l.canCreate=!!m.canCreate;l.serverAdmin=!!m.serverAdmin;l.canPublic=!!m.canPublic;l.samples=m.samples||l.samples;paint();
   if(m.invite&&!m.error){showAdminInvitation(m.invite,admin);return}
+  if(dialog.open&&lastRead&&($('#publicReading')||$('#spaceList'))){
+   const b=m.books.find(x=>x.id===lastRead&&publicBook(x));
+   if(!b||m.error&&m.action==='readPublic'){
+    lastRead='';show(m);toast(m.error||'此作品已停止公开。');l.paint();return
+   }
+   if(text&&m.target===lastRead){
+    try{readPublic(m,text,b)}catch{lastRead='';show(m);toast('这份作品暂时无法阅读。')}
+    l.paint();return
+   }
+   if($('#publicReading')){
+    if(+b.rev!==readingRev&&ready()){readingRev=+b.rev;request('readPublic',{target:b.id})}
+    l.paint();return
+   }
+  }
+  if(m.action==='delete'||m.action==='restore'||m.error)queued='';
   if(!m.error&&!m.created&&dialog.open&&$('#memberTools')){
-    if(!m.serverAdmin&&!m.books.some(b=>b.manage&&!b.owner)||m.action!=='update'||!$('#memberTools').contains(document.activeElement))admin();l.paint();return
+   if(!canManage(m)||m.action!=='update'||!$('#memberTools').contains(document.activeElement)||!$('#memberTools input[type=text]:focus'))admin();
+   l.paint();return
   }
   if(m.error){
    if(dialog.open&&$('#memberTools'))admin();
-   if(dialog.open&&$('#spaceFeedback')){$('#spaceFeedback').textContent=m.error;dialog.querySelectorAll('[data-grantee]').forEach(x=>x.disabled=false)}
+   if(dialog.open&&$('#spaceList'))show(m,true);
+   if(dialog.open&&$('#spaceSharing'))sharing(m,dialog.querySelector('form').dataset.sharing);
+   if(dialog.open&&$('#spaceFeedback'))$('#spaceFeedback').textContent=m.error;
    else toast(m.error,5000);
-   if(m.action==='share'&&dialog.open&&$('#spaceSharing')){sharing(m,dialog.querySelector('form').dataset.sharing);$('#spaceFeedback').textContent=m.error}
-   return
+   l.paint();return
   }
   if(m.created){switchTo(l,m.created);return}
   if(dialog.open){
    const target=dialog.querySelector('form')?.dataset.sharing;
    if(target)sharing(m,target);
-   else if($('#spaceLoading')||$('#spaceList')){
-    const field=$('#spaceName'),typing=field&&(field===document.activeElement||field.value!==l.nickname);
-    if(!typing||m.action==='rename'||!field)show(m);
-    else if(m.action==='update'){const old=field.value;show(m);$('#spaceName').value=old;$('#spaceName').focus()}
-   }
+   else if($('#spaceLoading')||$('#spaceList'))show(m,true);
    if(m.action==='rename'&&$('#spaceFeedback'))$('#spaceFeedback').textContent='用户名已保存。';
-   if(m.action==='share'&&$('#spaceFeedback'))$('#spaceFeedback').textContent='共享权限已更新。'
+   const notices={share:'共享权限已更新。',collaborate:'已发起协作，请邀请成员。',backup:'服务器备份已保存。',accept:'已加入，可从「我的协作」打开。',decline:'已拒绝邀请。',delete:'已移入服务器回收站。',restore:'已恢复为私人作品。'};
+   if(Object.hasOwn(notices,m.action))toast(notices[m.action])
   }
   l.paint()
  }
- window.startServerWork=(q,visibility='private',role='read')=>{
+ dialog.addEventListener('close',()=>{
+  if(dialog.open)return;
+  lastRead='';
+  if($('#publicReading')||$('#spaceList')||$('#spaceSharing')||$('#localTrash')||$('#memberTools')){
+   if(dialog.contains($('#toast')))document.body.append($('#toast'));
+   dialog.replaceChildren()
+  }
+ });
+ if(DESKTOP){
+  localBin();
+  window.addEventListener('focus',()=>localBin());
+ }
+ setInterval(()=>{
+  if(web&&!document.contains(shortcut))return;
+  if(DESKTOP)localBin();
+  if(!dialog.open)return;
+  dialog.querySelectorAll('[data-expiry]').forEach(el=>{
+   const t=+el.dataset.expiry;
+   if(t<=Date.now()&&el.closest('#localTrash')){el.closest('.spaceBinRow')?.remove();return}
+   el.textContent=binRemaining(t)+' · '+binStamp(t)+' 到期'
+  })
+ },60000);
+ window.startServerWork=(q,visibility='private')=>{
   const l=session();
   if(!ready()||!l.canCreate||visibility==='public'&&!l.canPublic){toast('当前无权创建这类作品。');return false}
   if(window.directPending?.()){l.push();toast('请等当前作品保存后再创建。');return false}
-  request('create',{visibility,role,...(q.sample?{sample:q.sample}:{source:JSON.stringify({format:'yhh-1',project:q})})})
+  request('create',{visibility,role:'read',...(q.sample?{sample:q.sample}:{source:JSON.stringify({format:'yhh-1',project:q})})})
  };
  window.newPrivateWork=q=>window.startServerWork(q);
  window.openSpace=open;
@@ -4156,10 +4640,10 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   const landing=document.createElement('section');landing.id='webLanding';
   landing.innerHTML='<img alt=""><h2>我的空间</h2><p>已连接服务器，可以打开作品或新建作品。</p><div class="spaceActions">'+
    '<button class="primary" id="landingOpen">打开作品</button><button class="secondary" id="landingNew">新建作品</button>'+
-   '<button id="landingQuit">退出并锁定</button></div>';
+   '</div><div class="landingLinks"><button id="landingPublic">查看他人公开作品</button><button id="landingTrash">回收站</button></div><button id="landingQuit">退出并忘记此设备</button>';
   landing.querySelector('img').src=$('.brand img').src;
   $('main').append(landing);$('#landingOpen').onclick=()=>spaces.open();
-  $('#landingNew').onclick=()=>workDialog(null,true);$('#landingQuit').onclick=()=>boot.lock()
+  $('#landingNew').onclick=()=>workDialog(null,true);$('#landingQuit').onclick=()=>window.yhhSignOut();$('#landingPublic').onclick=()=>window.openSpace('public');$('#landingTrash').onclick=()=>window.openSpace('trash')
  }
  const identity=document.createElement('button');
  identity.type='button';identity.id='memberIdentity';identity.hidden=true;identity.onclick=()=>spaces.open();
@@ -4171,16 +4655,22 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  if(!web){
   apply.innerHTML=icon('people',16)+'申请加入服务器';
   $('#libraryShortcut').before(apply);
-  apply.onclick=()=>window.openJoinRequest('desktop',code=>{panel();connect({invite:yhhInviteText(code)})})
+  const onInvite=(code,keep)=>{panel();connect({invite:yhhInviteText(code),memory:keep?'yes':'no'})};
+  apply.onclick=()=>window.openJoinRequest('desktop',onInvite);
+  const key=document.createElement('button');key.id='offlineKey';key.type='button';key.textContent='使用临时密钥';key.onclick=()=>window.openTemporaryKey('desktop',onInvite);apply.after(key)
  }
  function identityStatus(){
   const l=session(),enabled=l?.state==='online';
-  apply.hidden=web||!!l||!!joining;
+  apply.hidden=web||!!l||!!joining;if(!web)$('#offlineKey').hidden=apply.hidden;
   if(web){$('#landingNew').hidden=!l?.canCreate;$('#newWork').hidden=!l?.canCreate}
   identity.hidden=!l;identity.disabled=!enabled;
-  const title=l?.serverAdmin?'服务器管理员':l?.directory?.books?.some(b=>b.manage&&!b.owner)||l?.role==='admin'&&!l.owner?'项目管理员':'';
+  const title=l?.serverAdmin?'服务器管理员':l?.directory?.books?.some(b=>b.manage&&(!b.owner||b.visibility==='shared'))||l?.role==='admin'&&!l.owner?'项目管理员':'';
   identity.textContent=l?(l.nickname||l.name||'我的空间')+(title?' · '+title:''):'';
-  identity.title=identity.textContent;adminButton.hidden=!l||!title;adminButton.disabled=!enabled;
+  identity.title=identity.textContent;
+  if(l){const who=document.createElement('span');who.className='memberLabel';who.textContent=l.nickname||l.name||'我的空间';identity.replaceChildren(who);
+   if(title){const level=document.createElement('span');level.className='memberLevel';level.textContent=title;identity.append(level)}
+  }
+  adminButton.hidden=!l||!title;adminButton.disabled=!enabled;
  }
  function stopTimers(l){for(const t of [l.move,l.retry,l.timer,l.deadline])clearTimeout(t)}
  window.startLocalWork=q=>{
@@ -4198,7 +4688,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  const errors={
   upgrade:'请联系管理员更新服务器并刷新网页。',
   denied:'邀请无效、已撤销或不属于这份作品。请联系服务器管理员。',
-  revoked:'授权已撤销，已断开连接。你仍有本机副本。',
+  revoked:'授权已撤销，已断开连接。',
   input:'邀请格式不正确，请再次复制完整邀请。',
   unsupported:'请使用支持 Web Crypto 的浏览器，在 HTTPS 页面中加入协作。',
   occupied:'此邀请已有一台设备在用。请先退出原窗口，或稍后重试。',
@@ -4214,6 +4704,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   relay:'暂时联系不上 EMQX 中转或作品所在的电脑。请检查网络，确认服务器已启动后重试。',
   offline:'连接已中断或超时。请核对服务器地址、入站放行和网络路径。'
  };
+ let initialList=true;
  let cards=[],joining=null,issue='';
  const send=(op,params={},l=session())=>{
   if(op==='open'&&DESKTOP&&!params.endpoint){
@@ -4286,13 +4777,45 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   }
  }
  const spaces=spaceTools({send,roles,switchTo,panel,session,lobbyId,web});
+ // Keep unacknowledged edits separate from a revoked server project. Never
+ // resubmit them to a restored version or leave the work open under a new user.
+ let detachedEdits=null;
+ function revokeBook(l){
+  if(l.retired)return;
+  if(l.dirty||l.flight||l.noteComposing||composing){
+   const prior=l.shadow.read(),old=new Map(prior.scenes.flatMap(s=>[s,...s.blocks]).map(x=>[x.id,x]));
+   const pending=[];
+   if(P.title!==prior.title)pending.push(P.title);
+   for(const s of P.scenes){
+    const prev=old.get(s.id);
+    for(const field of ['location','note'])if(s[field]&&s[field]!==prev?.[field])pending.push(s[field]);
+    for(const b of s.blocks)if(b.text&&b.text!==old.get(b.id)?.text)pending.push(b.text)
+   }
+   if(pending.length)detachedEdits={grant:l.grant,text:pending.join('\n\n')}
+  }
+  l.retired=true;l.dirty=false;l.flight=l.single=null;l.queue=[];l.readOnly=true;l.unsub();
+  delete cache[l.cacheKey];delete db.versions[l.localId];delete db.active[l.localId];delete db.modified[l.localId];
+  lastChange=0;undoList.length=redoList.length=0;
+  app.classList.add('retiredWork');script.contentEditable='false';
+  const clear=makeProject('我的空间');P=clear;S=P.scenes[0];active=0;
+  renderAll(true);$('#printVersion').replaceChildren();printProject=null
+ }
+ function showDetached(l){
+  const slot=detachedEdits;detachedEdits=null;
+  if(!slot||slot.grant!==l.grant)return;
+  const f=modal('作品已关闭','<p>作品已移入回收站或你的访问权限已变化。下列改动尚未同步，可以复制保存，内容不会写回服务器。</p><textarea rows="7" readonly aria-label="未同步的文字"></textarea><div class="spaceActions"><button type="button" class="primary" id="copyDetached">复制文字</button><button type="button" class="secondary" id="closeDetached">返回我的空间</button></div>',null,'',510);
+  const field=f.querySelector('textarea');field.value=slot.text;
+  $('#copyDetached').onclick=async()=>{try{await navigator.clipboard.writeText(field.value);toast('已复制未同步文字。')}catch{field.focus();field.select()}};
+  $('#closeDetached').onclick=()=>{field.value='';spaces.open()};
+  dialog.addEventListener('close',()=>{field.value=''}, {once:true})
+ }
  function switchTo(l,target,revoked=false){
   if(l!==session()||!l.spaces||!target||l.switchTarget)return;
   if(target===l.wireId&&!revoked){closeDialog();return}
   if(!revoked&&l.state!=='online')return toast('请等连接恢复后再切换作品。');
   if(!revoked&&window.directPending()){l.push();return toast('还有修改正在同步，请保存完成后再切换。')}
   if(dialog.open)closeDialog();
-  if(revoked&&l.dirty)checkpoint('共享结束前的本机稿',true);
+  if(revoked)revokeBook(l);
   else if(lastChange)checkpoint();
   lastChange=0;if(!l.lobby)snapshot(l);schedule();flush();
   for(const t of [l.move,l.retry,l.timer,l.deadline])clearTimeout(t);
@@ -4333,7 +4856,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
     '<p class="subtle" style="overflow-wrap:anywhere"><span id="dcRoute"></span>　·　'+roles[l.role]+'</p><p id="dcError" role="alert"></p><div id="dcPeople"></div>'+
     '<details><summary>服务器证书指纹 · SHA-256</summary><code class="dcPin">'+esc(l.pin)+'</code></details>'+
     (l.spaces?'<button type="button" class="secondary" id="dcSpace">我的空间 · '+esc(l.nickname||'设置用户名')+'</button>':'')+
-    '<p class="subtle">协作期间请保持服务器运行。'+(l.readOnly?'你可以阅读和保存本机副本。':'待同步的修改会在重连后继续合并。')+'</p>'+
+    '<p class="subtle">协作期间请保持服务器运行。'+(l.readOnly?'当前仅可阅读。':'待同步的修改会在重连后继续合并。')+'</p>'+
     '<div class="flex spread"><button type="button" class="danger" id="dcLeave">断开连接</button>'+
     (!l.lobby&&l.role==='admin'?'<button type="button" class="secondary" id="dcBackup">备份服务器主稿</button>':'')+
     '<button type="button" class="primary" id="dcRetry">重新连接</button></div>',null,'',540);
@@ -4343,7 +4866,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
     closeBook.textContent='关闭作品，保持在线';closeBook.onclick=()=>switchTo(l,lobbyId);
     $('#dcSpace').after(closeBook)
    }
-   $('#dcLeave').onclick=()=>{closeDialog();l.leave()};
+   $('#dcLeave').onclick=()=>window.yhhDisconnect();
    $('#dcRetry').onclick=()=>reconnect(l);
    if($('#dcBackup'))$('#dcBackup').onclick=()=>send('snapshot');
    l.paint();return
@@ -4356,12 +4879,13 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   l.peers.clear();l.paint();send('open',{grant:l.grant,target:l.switchTarget||l.wireId,previous:l.session,relayFirst:l.relayFirst?1:0},l);l.relayFirst=false
  }
  function broken(l,m){
+  window.YhhAssistant?.reset?.();
   if(m.code==='failover'){
    l.relayFirst=true;
    schedule();flush();reconnect(l);return
   }
   if(m.code==='scope'&&l.spaces&&!l.lobby&&!l.switchTarget){
-   toast('共享已结束，正在返回我的空间。',4500);switchTo(l,lobbyId,true);return
+   toast('作品已删除或访问权限已变化，正在返回我的空间。',4500);switchTo(l,lobbyId,true);return
   }
   if(l.switchTarget){
    app.inert=false;l.switchTarget='';localNext=null;showSpaceOnArrival=true;
@@ -4374,6 +4898,11 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   l.state='offline';l.peers.clear();l.flight=null;l.single=null;l.queue=[];clearTimeout(l.retry);
   if(m.code==='conflict'){
    boot.lock('conflict');return
+  }
+  if(!web&&['revoked','denied','forbidden'].includes(m.code)){
+   if(dialog.open)closeDialog();
+   if(!l.lobby){if(l.dirty)checkpoint('授权变更前的本机稿',true);l.noteComposing=false;}
+   l.leave();toast(l.error,5200);return
   }
   if(l.lobby&&['revoked','denied','scope','forbidden'].includes(m.code)){l.leave();toast(l.error);return}
   if(['revoked','denied','scope','forbidden'].includes(m.code)){
@@ -4397,8 +4926,8 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   return false
  }
  function snapshot(l){
-  if(!l.ready)return;
-  cache[l.cacheKey]={id:l.localId,title:P.title,project:l.wireId,rev:l.rev,state:encode(l.doc.encode()),dirty:l.dirty,
+  if(!l.ready||l.retired)return;
+  cache[l.cacheKey]={id:l.localId,title:P.title,project:l.wireId,rev:l.rev,workEpoch:l.workEpoch,state:encode(l.doc.encode()),dirty:l.dirty,
    base:l.dirty?encode(l.shadow.encode()):undefined}
  }
  window.beforeDirectBackup=()=>{if(live?.direct)snapshot(live)};
@@ -4408,13 +4937,13 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    serverAdmin,canPublic,canCreate,rev,title,endpoint,endpoints,pin}=m;
   return {schema,spaces,project,lobby,home,grant,nickname,name,role,owner,readOnlyAll,
    serverAdmin,canPublic,canCreate,rev,title,endpoint,endpoints,pin,
-   session:m.session||grant,ai:m.ai===true,samples:m.samples||[]}
+   session:m.session||grant,chatVersion:m.chatVersion||0,ai:m.ai===true,samples:m.samples||[]}
  }
  function lobby(m,ticket){
   if(m.project!==lobbyId||!m.spaces)throw Error('无效的服务器会话');
   const l=parked={...lobbyInfo(m),ticket,wireId:lobbyId,state:'online',readOnly:m.role==='read',ready:true,direct:true,
     peers:new Map(),wait:1700,queue:[],unsub(){},cursor(){},cursors(){},push(){},drain(){}};
-  live=null;app.inert=false;app.classList.remove('directRead');
+  live=null;app.inert=false;app.classList.remove('directRead','retiredWork');
   if(dialog.open)closeDialog();
   if(web){
    app.classList.add('webLobby');
@@ -4441,21 +4970,46 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    }
   };
   l.leave=()=>{
-   if(web)return boot.lock();
-   stopTimers(l);send('close',{},l);parked=null;localNext=null;
+   window.YhhAssistant?.reset?.();
+   if(web)return boot.lock('paused');
+   stopTimers(l);send('close',{final:1},l);parked=null;localNext=null;
    $('#collab').className='';$('#collab').innerHTML=icon('people',18)+'<span>协作</span>';$('#collab').title='连接服务器';
    if(dialog.open)closeDialog();markStatus();window.shelfRefresh?.();toast('已断开连接，本机作品可继续编辑。')
   };
   l.paint();
   if(showSpaceOnArrival)spaces.open();else send('space',{action:'list'});
+  showDetached(l);
   showSpaceOnArrival=true
  }
  function begin(m,ticket){
   if(m.lobby)return lobby(m,ticket);
   if(!web&&!resumeLocal)resumeLocal=P.id;
-  app.classList.remove('webLobby');parked=null;
+  app.classList.remove('webLobby','retiredWork');parked=null;
   const cacheKey=DESKTOP&&m.home&&m.project!==m.home?m.grant+'@'+m.project:m.grant;
-  const d=cache[cacheKey];
+  const workEpoch=m.workEpoch||'';
+  let d=cache[cacheKey];
+  let recoveredLocal=false;
+  if(DESKTOP&&d?.legacyDetached&&d.project===m.project){
+   const old=normalize(d.legacyDetached);
+   let equal=false;
+   try{const saved=new SyncModel();saved.merge(unpack(d.state));equal=same(old,fromDoc(saved,d.id))}catch{}
+   if(!equal){
+    // Someone edited this former server copy while offline. Keep their local
+    // branch intact, without replaying it as a change to the server document.
+    const independent={...old,id:uid(),title:old.title+' · 独立稿'};
+    db.projects.unshift(independent);
+    if(db.versions[d.id])db.versions[independent.id]=db.versions[d.id].map(v=>({...v,project:{...v.project,id:independent.id}}));
+    if(db.active[d.id])db.active[independent.id]=db.active[d.id];
+    if(db.modified[d.id])db.modified[independent.id]=db.modified[d.id];
+    recoveredLocal=true
+   }
+   delete d.legacyDetached
+  }
+  if(d&&!d.dirty&&(d.workEpoch||'')!==workEpoch){
+   delete db.versions[d.id];delete db.active[d.id];delete db.modified[d.id];
+   if(web)db.projects=[];
+   delete cache[cacheKey];d=null
+  }
   let original=d&&db.projects.find(p=>p.id===d.id);
   let doc=new SyncModel(),shadow=new SyncModel(),pending=false,fork=false;
   const bytes=unpack(m.state),server=shadow.merge(bytes);
@@ -4463,7 +5017,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   if(d&&d.project===m.project){
    try{
     const savedDoc=doc.merge(unpack(d.state));
-    if(savedDoc.id!==m.project||d.rev>m.rev)throw Error();
+    if(savedDoc.id!==m.project||d.rev>m.rev||(d.workEpoch||'')!==workEpoch)throw Error();
     if(original&&!same(original,fromDoc(doc,d.id))){
      original=null;fork=true // This copy changed outside the session. Keep it independent.
     }
@@ -4480,9 +5034,13 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    }
   }else doc.merge(bytes);
   const l={ticket,cacheKey,home:m.home||m.project,spaces:!!m.spaces,nickname:m.nickname||'',owner:!!m.owner,canCreate:!!m.canCreate,doc,shadow,model:doc,direct:true,ready:true,state:'online',name:m.name,role:m.role,
-   serverAdmin:!!m.serverAdmin,canPublic:!!m.canPublic,samples:m.samples||[],ai:!!m.ai,wireId:m.project,grant:m.grant,session:m.session||m.grant,endpoint:m.endpoint,pin:m.pin,localId:original?.id||uid(),dirty:pending,
+   serverAdmin:!!m.serverAdmin,canPublic:!!m.canPublic,samples:m.samples||[],chatVersion:m.chatVersion||0,ai:!!m.ai,wireId:m.project,grant:m.grant,session:m.session||m.grant,endpoint:m.endpoint,pin:m.pin,localId:original?.id||uid(),dirty:pending,
    readOnly:m.role==='read',queue:[],peers:new Map(),wait:1700,rev:m.rev,seq:0,version:0};
   if(lastChange)checkpoint();
+  l.workEpoch=workEpoch;
+  // Server work belongs to its grant. Separate drafts deliberately saved by the
+  // user remain in the desktop library, but new online sessions are not copies.
+  if(DESKTOP&&d&&!fork&&!original&&d.project===m.project)l.localId=d.id;
   const project=fromDoc(doc,l.localId);
   if(fork&&d){
    // The browser cannot open a separate local library. Keep the conflicting
@@ -4494,13 +5052,13 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   }
   if(!original)db.projects=[];
   if(original)db.projects[db.projects.indexOf(original)]=project;
-  else db.projects.unshift(project);
+  else if(!DESKTOP)db.projects.unshift(project);
   live=l;P=project;S=P.scenes.find(x=>x.id===db.active[P.id])||P.scenes[0];
   active=0;filter='all';tab='scenes';lastChange=0;lastEdit='';undoList.length=redoList.length=0;
   install(l);
   if(dialog.open)closeDialog();renderAll(true);l.paint();checkpoint('进入协作');schedule();flush();l.cursor();l.plan();
   if(l.spaces)send('space',{action:'list'});
-  toast(fork?'检测到独立修改或合并冲突，本机稿已放入「版本记录」，可与服务器稿对照。':'已打开「'+P.title+'」',fork?8000:2400)
+  toast(fork||recoveredLocal?'检测到独立修改或合并冲突，本机稿已放入「版本记录」，可与服务器稿对照。':'已打开「'+(P.title.length>20?P.title.slice(0,18)+'…':P.title)+'」',fork||recoveredLocal?8000:2400)
  }
  function install(l){
   script.contentEditable=String(!l.readOnly);
@@ -4570,7 +5128,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    l.single=null;
    if(delta.length>7*1024*1024){broken(l,{code:'conflict'});return}
    l.flight={seq,bytes,version:l.version};
-   send('change',{seq,base:l.rev,delta});
+   send('change',{seq,base:l.rev,delta,workEpoch:l.workEpoch||''});
    clearTimeout(l.deadline);
    l.deadline=setTimeout(()=>{if(l===live&&l.flight?.seq===seq)reconnect(l)},relay(l)&&delta.length>32768?120000:23000)
   };
@@ -4607,22 +5165,25 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
     l.paint()
    }catch{broken(l,{code:'conflict'})}
   };
-  l.bye=()=>send('close',{},l);
+  l.bye=()=>send('close',{final:1},l);
   l.leave=(fork=false)=>{
    if(l!==live)return;
+   window.YhhAssistant?.reset?.();
    if(!fork){
     if(composing||l.noteComposing){toast('请先完成当前输入法选字');return}
     l.drain();if(l!==live)return;
     checkpoint('退出协作');snapshot(l)
    }
    for(const t of [l.move,l.retry,l.timer,l.deadline])clearTimeout(t);
-   boot.lock()
+   const resume=resumeLocal;
+   boot.lock('paused')
   }
  }
   bridge.addEventListener('message',e=>{
   const frame=e.data;if(frame?.type!=='direct')return;
   const m=frame.data;
   const l=session();if(!l?.direct||frame.ticket!==l.ticket)return;
+  if(m.op==='credential'){if(!web&&m.code)copyCredential(m.code);return}
   if(m.op==='space'){spaces.receive(l,m);identityStatus();return}
   if(m.op==='permission'){access(l,m);return}
   if(m.op==='welcome'&&l.switchTarget){
@@ -4642,10 +5203,13 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    if(!m.lobby||m.project!==lobbyId||m.grant!==l.grant)return broken(l,{code:'denied'});
    Object.assign(l,lobbyInfo(m),{state:'online',wait:1700,error:''});access(l,m);send('space',{action:'list'});return
   }
+  if(m.op==='welcome'&&(m.workEpoch||'')!==(l.workEpoch||'')){
+   toast('作品已恢复，旧版修改不会自动写回。',5000);switchTo(l,lobbyId,true);return
+  }
   if(m.op==='welcome')access(l,m);
   if(m.op==='aiStatus'||m.op==='welcome'){
    l.ai=!!m.ai;
-   if(m.op==='aiStatus'){aiRefresh();return}
+   if(m.op==='aiStatus'){aiRefresh();if(m.chatDirty)window.YhhAssistant?.sync?.();return}
   }
   if(m.op==='aiReply'){
    if(aiJob?.owner===l&&aiJob.ticket===l.ticket&&aiJob.job===m.job){
@@ -4671,7 +5235,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   if(l.queue.length>=256){reconnect(l);return}
   l.queue.push(m);l.drain()
  });
- function block(e){e.preventDefault();e.stopImmediatePropagation();toast('本次为只读访问。退出后可编辑本机副本。')}
+ function block(e){e.preventDefault();e.stopImmediatePropagation();toast('当前是只读访问。')}
  document.addEventListener('click',e=>{
   if(live?.direct&&live.readOnly&&e.target.closest('#types button,[data-person],[data-do=bookmark],[data-do=addScene],[data-do=sceneEdit],[data-do=sceneMenu],[data-do=person],#replaceOne,#replaceAll,#refAdd'))block(e)
  },true);
@@ -4687,7 +5251,22 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   live.push();schedule();flush()
  });
  window.directBadgeRefresh=markStatus;
- window.yhhDisconnect=()=>session()?.leave();
+ async function copyCredential(code){
+  if(!code)return toast('请先连接服务器。');
+  try{await navigator.clipboard.writeText(code);toast('已复制我的重连邀请，请妥善保管。')}
+  catch{modal('复制我的重连邀请','<p>仅供本人使用。请手动复制。</p>'+input('重连邀请','invite',code,'','readonly autofocus'),null,'',500)}
+ }
+ window.yhhCopyReconnect=()=>{if(web)return copyCredential(boot.joinedCode);const l=session();if(l?.state==='online')send('copy',{grant:l.grant},l);else toast('请先连接服务器。')};
+ function exitSession(forget){
+  const l=session();if(!l)return;
+  if(composing||l.noteComposing)return toast('请先完成当前输入法选字。');
+  l.drain?.();if(window.directPending()){l.push();return toast('还有未同步的修改，请先保存或导出。')}
+  if(web)return boot.lock(forget?'':'paused');
+  if(dialog.open)closeDialog();l.leave();
+  if(forget&&!session())send('forget',{grant:l.grant})
+ }
+ window.yhhDisconnect=()=>exitSession(false);
+ window.yhhSignOut=()=>exitSession(true);
  document.addEventListener('visibilitychange',()=>{
   if(!document.hidden||!live?.direct||!live.model||!live.ready)return;
   if(!live.readOnly&&!composing&&!live.noteComposing)live.model.write({...P,id:live.wireId});
@@ -4715,7 +5294,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   window.spaceMediaReset?.()
  };
  boot.saveNow=()=>{if(live){schedule();flush()}};
- $('#webSignOut').onclick=()=>session()?.leave();
+ $('#webSignOut').onclick=()=>window.yhhSignOut();
  boot.pushNow=()=>live?.push?.();
  window.shelfRefresh=()=>{
   const live=session();
@@ -4741,6 +5320,42 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  <button id="aiClose" title="收起，保留本次内容" aria-label="收起">`+icon('close',19)+`</button></div>
  <div class="modalBody">
   <div id="aiTabs" role="group" aria-label="写作任务"></div>
+  <section id="chatPane" aria-label="AI 对话" hidden>
+   <div class="chatBar">
+    <select id="chatScope" aria-label="对话类型"><option value="general">通用对话</option><option value="work">作品对话</option></select>
+    <select id="chatThreads" aria-label="历史对话"></select>
+    <button id="chatNew" class="secondary">新对话</button>
+    <button id="chatMore" aria-label="管理对话" aria-expanded="false">···</button>
+   </div>
+   <div id="chatActions" hidden>
+    <input type="text" id="chatName" maxlength="60" aria-label="对话名称" autocomplete="off">
+    <button id="chatRename" class="secondary">重命名</button><button id="chatDelete" class="danger">删除对话</button>
+    <div id="chatConfirm" hidden>将从所有设备删除这条对话。<button id="chatKeep">取消</button><button id="chatRemove" class="danger">确认删除</button></div>
+   </div>
+   <div id="chatWork" hidden>
+    <div class="chatActor">
+     <input type="text" id="chatActor" list="chatActors" maxlength="50" placeholder="作者视角 · 输入人物名对戏" aria-label="扮演的人物，留空为作者" autocomplete="off">
+     <datalist id="chatActors"></datalist>
+     <button id="chatAuthor">作者视角</button>
+     <button class="secondary" id="chatMemory">作品记忆</button>
+    </div>
+    <div id="chatTime" hidden><select id="chatScene" aria-label="故事场次"></select><select id="chatRow" aria-label="故事时点"></select></div>
+   </div>
+   <section id="chatNotes" hidden>
+    <div id="chatFacts"></div>
+    <div id="chatEditNote" hidden>
+     <input type="text" id="chatFact" maxlength="600" placeholder="作者确认的设定或人物知道的内容" autocomplete="off" aria-label="记忆内容">
+     <div class="chatLine">
+      <input type="text" id="chatSource" maxlength="55" placeholder="消息来源（选填）" autocomplete="off" aria-label="消息来源">
+      <select id="chatBelief" aria-label="相信程度"><option>确信</option><option>听说</option><option>怀疑</option><option>不信</option><option>未知</option><option>未获知</option></select>
+     </div>
+     <div id="chatEditHint"></div><button class="primary" id="chatSave">确认修正</button><button id="chatDiscard">撤销修正</button>
+    </div>
+    <button id="chatBack">返回对话</button>
+   </section>
+   <div id="chatLog" role="log" aria-label="当前对话"></div>
+   <label id="chatAttachLine" hidden><input id="chatAttach" type="checkbox"> 引用所选内容<span id="chatExcerpt"></span></label>
+  </section>
   <div><span id="aiWhere"></span><div id="aiDetail"></div></div>
   <label class="field" id="aiCompose"><span id="aiCaption"></span>
    <textarea id="aiPrompt" rows="3" maxlength="1800" spellcheck="false" autocomplete="off"></textarea>
@@ -4766,7 +5381,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   continue:['续写','接下来发生什么？（选填）','例如，让她在开门前听出对方的谎言。','插入段后'],
   polish:['润色','想怎么改？（选填）','例如，删去解释，让人物的语气更克制。','替换原文'],
   character:['人物卡','人物设想（选填）','例如，一位不敢看海的老船长，和主角有旧怨。','添加人物卡'],
-  ask:['问答','想问什么？','例如，主角在这一段的动机清楚吗？'],
+  ask:['AI 对话','想问什么？','例如，主角在这一段的动机清楚吗？'],
   review:['查设定','哪条设定变了？请写出改动前后。','例如，第 3 场里她从左撇子改成了右撇子，后面哪些场次需要核对？']
  };
  const prompt=$('#aiPrompt'),status=$('#aiStatus'),output=$('#aiText'),name=$('#aiName'),links=$('#aiLinks');
@@ -4783,7 +5398,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   const live=window.yhhSession?.()||null;
   if(disposed)return;
   if(!current()){
-   reset();desk.close();task='continue';owner=null;
+   clearChat();reset();desk.close();task='continue';owner=null;
    if(allowed()){
     owner=live;project=P.id;session=live.session;grant=live.grant
    }
@@ -4793,7 +5408,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  function dispose(){
   if(disposed)return;
   disposed=true;owner=project=session=grant=null;button.hidden=true;
-  reset();desk.close()
+  clearChat();reset();desk.close()
  }
  function badge(){
   const state=job?'busy':result?'done':notice?'error':'';
@@ -4813,7 +5428,9 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   links.replaceChildren();$('#aiResult').hidden=true;badge()
  }
  function controls(){
-  const busy=!!job,review=task==='review',canApply=tasks[task][3];
+  const busy=!!job,review=task==='review',canApply=tasks[task][3],chat=isChat();
+  $('#aiRun').disabled=false;
+  desk.classList.toggle('chatMode',chat);$('#chatPane').hidden=!chat;
   for(const btn of $('#aiTabs').children){
    btn.hidden=app.classList.contains('webLobby')&&btn.dataset.ai!=='ask';
    btn.disabled=busy||result;btn.setAttribute('aria-pressed',String(btn.dataset.ai===task))
@@ -4828,12 +5445,15 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   output.readOnly=!canApply;
   $('#aiCaption').textContent=tasks[task][1];prompt.placeholder=tasks[task][2];
   $('#aiScope').textContent=app.classList.contains('webLobby')?'只发送本次要求。生成后可复制。':(review?'服务器上的 AI 将分批检查全文。':'服务器上的 AI 会读取本'+unit()+'光标附近的正文。')+'协作者看不到预览。';
+  if(chat)chatControls();
+  else if(task==='ask')$('#aiScope').textContent+=' 此服务器仅支持单次问答，升级后可同步历史。';
   badge()
  }
  function pick(t){
   task=t;showStatus('');
+  if(isChat()){openChat();return}
   if(app.classList.contains('webLobby')){
-   task='ask';$('#aiWhere').textContent='自由问答';$('#aiDetail').textContent='';controls();return
+   task='ask';$('#aiWhere').textContent='AI 对话';$('#aiDetail').textContent='';controls();return
   }
   $('#aiWhere').textContent=task==='review'?('检查全文 · 共 '+P.scenes.length+' '+unit()):target.title+
    (task==='continue'?' · 从第 '+(target.j+1)+' 段后续写':target.selected?' · 所选文字':task==='polish'?' · 当前段落':' · 当前段落附近');
@@ -4854,8 +5474,9 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   if(i<j&&b===0)b=S.blocks[--j].text.length;
   const rows=clone(S.blocks.slice(i,j+1));
   const selected=rows.map((r,k)=>r.text.slice(k?0:a,k===j-i?b:undefined)).join('\n');
+  const cursor=a;
   if(!selected){a=0;b=rows[0].text.length}
-  target={scene:S.id,kind:genre(P),title:'第 '+sceneNo(S)+' '+unit()+' · '+sceneName(S),rows,i,j,a,b,selected};
+  target={scene:S.id,kind:genre(P),title:'第 '+sceneNo(S)+' '+unit()+' · '+sceneName(S),rows,i,j,a,b,selected,cursor};
   pick(task)
  }
  function locate(){
@@ -4917,6 +5538,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  async function run(){
   if(!current())return refresh();
   if(job||result)return;
+  if(isChat())return sendChat();
   const instruction=prompt.value.trim(),review=task==='review';
   if((review||task==='ask')&&!instruction){prompt.focus();return showStatus(review?'先写下改动前后的设定。':'请先写下问题。')}
   const draft={};job=draft;notice=false;controls();
@@ -5024,6 +5646,248 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   }
   reset();toast(task==='character'?'已添加人物卡，可在「人物」中查看。':'已写入正文，可撤销。')
  }
+
+ // Conversation payloads only live in this document's memory. The host
+ // authorizes each read and push separately. A sync notice contains no text.
+ const scope=$('#chatScope'),threads=$('#chatThreads'),log=$('#chatLog'),actor=$('#chatActor'),
+  times=$('#chatTime'),scenePick=$('#chatScene'),rowPick=$('#chatRow'),notes=$('#chatNotes'),
+  actions=$('#chatActions'),attachment=$('#chatAttach'),attachLine=$('#chatAttachLine');
+ let chatId='',dirtyChat=false,older=0,memoryStamp='',editSource='',runningChat=false;
+ const isChat=()=>task==='ask'&&owner?.chatVersion>=1;
+ const isWork=()=>scope.value==='work';
+ const asRole=()=>isWork()?actor.value.trim():'';
+ const home=()=>app.classList.contains('webLobby');
+ const serverWork=()=>!!owner&&!owner.lobby&&!!owner.wireId&&!home();
+ const option=(value,text)=>new Option(text,value);
+ const make=(tag,cls,text='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;return el};
+ const action=(label,run,cls='')=>{
+  const b=make('button',cls,label);b.type='button';b.onclick=()=>{if(current()&&!job)run()};return b
+ };
+ function clearChat(){
+  chatId=memoryStamp=editSource='';dirtyChat=runningChat=false;older=0;
+  for(const el of [log,threads,$('#chatActors'),scenePick,rowPick,$('#chatFacts')])el.replaceChildren();
+  for(const id of ['#chatActor','#chatName','#chatFact','#chatSource'])$(id).value='';
+  for(const id of ['#chatExcerpt','#chatEditHint','#aiScope'])$(id).textContent='';
+  scope.value='general';attachment.checked=false;notes.hidden=actions.hidden=$('#chatConfirm').hidden=true;
+  $('#chatMore').setAttribute('aria-expanded','false')
+ }
+ function chatControls(){
+  const busy=!!job,show=notes.hidden,work=isWork(),role=asRole();
+  $('#chatWork').hidden=!work;times.hidden=!work||(!role&&show);
+  $('#chatMemory').textContent=role?'人物记忆':'作品记忆';
+  $('#chatAuthor').hidden=!role;$('#chatMore').disabled=!chatId||busy;
+  $('#chatLog').hidden=!show;$('#aiCompose').hidden=!show;
+  $('#aiStop').hidden=$('#aiFold').hidden=!busy||!runningChat;
+  $('#aiRun').hidden=!show||busy&&runningChat;$('#aiRun').disabled=busy;$('#aiRun').textContent='发送';
+  prompt.disabled=busy&&runningChat;prompt.placeholder=role?'与'+role+'对戏…':work?'询问作品，或描述想要的修改…':'输入消息，或继续追问…';
+  $('#aiCaption').textContent=work?(role?'人物视角 · '+role:'作者视角')+' · '+P.title:'通用对话';
+  $('#aiWhere').textContent=$('#aiDetail').textContent='';
+  attachLine.hidden=!show||!!role||!target?.selected||home();
+  $('#aiScope').textContent=!show?'修正只更新记忆，不改变正文。':!attachLine.hidden&&attachment.checked?
+   '引用的文字将随私人对话保存在服务器。':work?'使用当前作品的已同步内容。对话仅本人可见。':'仅使用此对话中的内容。手机与电脑同步。';
+  for(const el of $$('#chatPane input,#chatPane select,#chatPane button'))el.disabled=busy;
+  $('#chatMore').disabled=!chatId||busy;
+  $('#chatDiscard').disabled=busy||!editSource;
+  $('#aiDesk').classList.toggle('memoryMode',!show)
+ }
+ function rowsAt(scene,row){
+  const chosen=P.scenes.find(s=>s.id===scene)||S;
+  scenePick.value=chosen.id;
+  rowPick.replaceChildren(...chosen.blocks.map((b,k)=>option(b.id,(k+1)+' 段 · '+head(b.text||'空段落',24))));
+  if(chosen.blocks.some(b=>b.id===row))rowPick.value=row
+ }
+ function openChat(){
+  scope.querySelector('[value=work]').disabled=!serverWork();
+  if(!serverWork())scope.value='general';
+  notes.hidden=actions.hidden=$('#chatConfirm').hidden=true;
+  $('#chatMore').setAttribute('aria-expanded','false');
+  if(serverWork()){
+   $('#chatActors').replaceChildren(...roleNames().map(v=>option(v,v)));
+   scenePick.replaceChildren(...P.scenes.map(s=>option(s.id,sceneNo(s)+' '+unit()+' · '+head(sceneName(s),24))));
+   rowsAt(target?.scene,target?.rows?.[0]?.id)
+  }
+  $('#chatExcerpt').textContent=head(target?.selected||'',90);attachment.checked=isWork()&&!!target?.selected;
+  controls();chatCall('list')
+ }
+ function switchChat(){
+  if(job||!current())return;
+  chatId='';prompt.value='';actor.value='';log.replaceChildren();threads.replaceChildren();
+  openChat()
+ }
+ function chatSync(){
+  if(!current()||!isChat()||!desk.open)return;
+  if(job||!notes.hidden){dirtyChat=true;return}
+  chatCall('list')
+ }
+ async function chatCall(op,extra={},instruction='',selection=''){
+  if(!current()||!isChat()||job)return;
+  const draft={};job=draft;dirtyChat=false;runningChat=op==='send'||op==='memory';
+  const valid=()=>job===draft&&current()&&isChat();
+  const meta={op,scope:scope.value,id:chatId,role:asRole(),at:isWork()?rowPick.value:'',...extra};
+  controls();
+  showStatus(op==='send'?'正在发送…':op==='memory'?'正在查看记忆…':'');
+  try{
+   draft.request=window.yhhAIRequest({task:'chat',instruction,selection,context:JSON.stringify(meta)},
+       msg=>{if(valid())showStatus(msg)});
+   const data=asJSON(await draft.request.promise);
+   if(!valid())return;
+   showStatus('');
+   if(op==='memory'||op==='correct')renderMemory(data);
+   else{
+    if(op==='send'){prompt.value='';attachment.checked=false}
+    renderChat(data,!!extra.offset);
+    if(op==='rename'||op==='delete'||op==='new'){
+      actions.hidden=$('#chatConfirm').hidden=true;$('#chatMore').setAttribute('aria-expanded','false')
+    }
+   }
+  }catch(e){if(valid())showStatus(e.message||'请求未完成，请重试。')}
+  finally{
+   if(job===draft){
+    job=null;runningChat=false;
+    if(!current())return refresh();
+    controls();if(dirtyChat&&notes.hidden)queueMicrotask(chatSync)
+   }
+  }
+ }
+ function sendChat(){
+  if(!prompt.value.trim()){prompt.focus();return showStatus('请写下想说的话。')}
+  const selection=attachment.checked&&!attachLine.hidden?target.selected:'';
+  if(selection.length>1800)return showStatus('请将引用范围缩小至 1,800 字以内。');
+  if(isWork()&&window.directPending?.()){live?.push?.();return showStatus('正文正在同步，请稍后发送。')}
+  if(selection){try{locate()}catch(e){return showStatus(e.message)}}
+  return chatCall('send',{},prompt.value.trim(),selection)
+ }
+ function jumpRef(ref){
+  const scene=P.scenes.find(s=>s.id===ref.scene),i=scene?.blocks.findIndex(b=>b.id===ref.id)??-1;
+  if(i<0)return showStatus('原文位置已变化。');
+  desk.close();goScene(scene.id,true);
+  requestAnimationFrame(()=>{if(current()&&S.id===scene.id)caret(i,Math.max(0,S.blocks[i].text.indexOf(ref.quote||'')))})
+ }
+ async function chatCopy(text){
+  try{await navigator.clipboard.writeText(text);if(current())showStatus('已复制。')}
+  catch{if(current())showStatus('请选中文字后使用系统复制。')}
+ }
+ function chatAdopt(text,replace,source){
+  if(!current()||home()||!target?.rows||composing||owner.readOnly)return;
+  let first;
+  try{first=locate()}catch(e){return showStatus(e.message)}
+  if(replace&&(!target.selected||source!==target.selected))return showStatus('原选段已变化，请重新选择并核对。');
+  const {rows}=target,r=rows[0];
+  const a=replace?target.a:target.cursor,b=replace?target.b:target.cursor;
+  const originals=replace?rows:[r],parts=originals.length>1?text.split('\n'):[text];
+  if(parts.length!==originals.length)return showStatus('选段跨越多行，行数不一致。请复制后分段粘贴。');
+  if(originals.some(b=>['character','singer','song','duet'].includes(b.type)))
+   return showStatus('请先选中正文段落，或复制后手动写入。');
+  parts[0]=r.text.slice(0,a)+parts[0];
+  const offset=parts.at(-1).length;
+  parts[parts.length-1]+=originals.at(-1).text.slice(b);
+  remember();
+  parts.forEach((value,k)=>{
+   const row=S.blocks[first+k];row.text=value;
+   if(row.linkWord&&value.slice(Number(row.linkAt),Number(row.linkAt)+row.linkWord.length)!==row.linkWord){
+    delete row.linkWord;delete row.linkAt;delete row.linkName
+   }
+  });
+  desk.close();commitRows(first+parts.length-1,offset,replace?0:chars(text));toast('已写入正文，可撤销。')
+ }
+ function renderChat(data,append){
+  if(chatId!==data.id){actions.hidden=$('#chatConfirm').hidden=true;$('#chatMore').setAttribute('aria-expanded','false')}
+  chatId=data.id;threads.replaceChildren(...data.threads.map(t=>option(t.id,t.title)));
+  if(!chatId)threads.prepend(option('','新对话'));threads.value=chatId;
+  if(actions.hidden)$('#chatName').value=threads.selectedOptions[0]?.textContent||'';
+  const fragment=document.createDocumentFragment(),height=log.scrollHeight;
+  if(!append){log.replaceChildren();older=0}
+  else log.querySelector('.chatOlder')?.remove();
+  older+=data.turns.length;
+  if(data.more)fragment.append(action('较早的消息',()=>chatCall('load',{offset:older}),'chatOlder'));
+  if(!data.turns.length&&!append)fragment.append(make('div','chatEmpty',isWork()?'询问人物或情节，也可以输入人物名开始对戏。':'随时提问，换台设备也能接着聊。'));
+  for(const t of data.turns){
+   const item=make('article','chatPair'),ask=make('div','chatQuestion',t.question);
+   if(t.selection)ask.prepend(make('blockquote','',head(t.selection,160)));
+   item.append(ask);
+   const tag=t.actor||'AI';
+   item.append(make('div','chatTag',tag+' · '+when(t.when)));
+   if(t.answer){
+    const buttons=make('div','chatTools'),body=make('div','chatAnswer',t.answer);
+    buttons.append(action('复制',()=>chatCopy(t.answer)));
+    if(!home()&&target?.rows){
+     buttons.append(action('插入光标处',()=>chatAdopt(t.answer,false)));
+     if(target.selected&&target.selected===t.selection)buttons.append(action('替换选段',()=>chatAdopt(t.answer,true,t.selection)))
+    }
+    item.append(body,buttons);
+    if(t.refs?.length&&isWork()){
+     const evidence=make('details','chatEvidence');
+     evidence.append(make('summary','',t.refs.length+' 条参考原文'));
+     for(const r of t.refs)evidence.append(action('['+r.n+'] '+r.label+'　'+r.quote,()=>jumpRef(r)));
+     item.append(evidence)
+    }
+   }else{
+    item.append(make('div','chatError',t.error||'等待回复 · 尚未完成'));
+    item.append(action('引用问题',()=>{prompt.value=t.question;prompt.focus()}))
+   }
+   fragment.append(item)
+  }
+  if(append)log.prepend(fragment);else log.append(fragment);
+  requestAnimationFrame(()=>{log.scrollTop=append?log.scrollHeight-height:log.scrollHeight})
+ }
+ function resetMemoryEdit(){
+  editSource='';$('#chatFact').value=$('#chatSource').value='';$('#chatBelief').value='确信';
+  $('#chatEditHint').textContent=asRole()?'来源默认为当前所选段落，获知时点可在上方调整。':'设定绑定到上方所选的原文段落。'
+ }
+ function renderMemory(data){
+  memoryStamp=data.stamp;notes.hidden=false;actions.hidden=true;
+  const list=$('#chatFacts');list.replaceChildren();resetMemoryEdit();
+  $('#chatEditNote').hidden=!data.editable;
+  $('#chatBelief').parentElement.hidden=!asRole();
+  if(!data.entries.length)list.append(make('p','chatEmpty',asRole()?'尚未找到此时点可确认的经历。':'作品记忆按已同步的原文检索。可在这里补充作者设定。'));
+  for(const e of data.entries){
+   const el=make('div','chatRecord');
+   el.append(make('small','',(e.manual?'作者修正':'原文推断')+' · '+e.label+(e.stale?' · 原文已变化，暂不引用':'')));
+   el.append(make('div','',e.quote||'未获知'));
+   if(asRole())el.append(make('small','',[e.belief,e.source,'获知于 '+e.when].filter(Boolean).join(' · ')));
+   if(e.scene)el.append(action('原文 · '+head(e.evidence,36),()=>jumpRef(e)));
+   if(data.editable&&e.scene)el.append(action('修正',()=>{
+    editSource=e.id;$('#chatFact').value=e.quote;$('#chatSource').value=e.source;$('#chatBelief').value=e.belief;
+    const s=P.scenes.find(s=>s.blocks.some(b=>b.id===e.at));if(s)rowsAt(s.id,e.at);
+    $('#chatEditHint').textContent='修正来源 · '+e.label+'。请在上方选择获知时点。';
+    $('#chatDiscard').disabled=false;$('#chatFact').focus()
+   }));
+   list.append(el)
+  }
+ }
+ function correctMemory(remove){
+  chatCall('correct',{row:editSource||rowPick.value,stamp:memoryStamp,quote:$('#chatFact').value.trim(),
+    source:$('#chatSource').value.trim(),belief:asRole()?$('#chatBelief').value:'设定',remove:remove?'yes':''})
+ }
+ scope.onchange=switchChat;
+ threads.onchange=()=>{prompt.value='';chatCall('load',{id:threads.value})};
+ $('#chatMore').onclick=()=>{
+  actions.hidden=!actions.hidden;$('#chatConfirm').hidden=true;
+  $('#chatMore').setAttribute('aria-expanded',String(!actions.hidden));
+  $('#chatName').value=threads.selectedOptions[0]?.textContent||''
+ };
+ $('#chatNew').onclick=()=>{prompt.value='';chatCall('new')};
+ $('#chatRename').onclick=()=>chatCall('rename',{title:$('#chatName').value});
+ $('#chatDelete').onclick=()=>$('#chatConfirm').hidden=false;
+ $('#chatKeep').onclick=()=>$('#chatConfirm').hidden=true;
+ $('#chatRemove').onclick=()=>chatCall('delete');
+ $('#chatMemory').onclick=()=>chatCall('memory');
+ $('#chatSave').onclick=()=>correctMemory(false);
+ $('#chatDiscard').onclick=()=>correctMemory(true);
+ $('#chatBack').onclick=()=>{notes.hidden=true;showStatus('');controls();if(dirtyChat)chatSync()};
+ $('#chatAuthor').onclick=()=>{actor.value='';actor.oninput()};
+ actor.oninput=()=>{notes.hidden=true;prompt.value='';attachment.checked=false;chatControls()};
+ attachment.onchange=chatControls;
+ scenePick.onchange=()=>{rowsAt(scenePick.value,'')};
+ function fitChat(){
+  const view=window.visualViewport;if(!view)return;
+  desk.style.setProperty('--chat-screen',Math.floor(view.height)+'px');
+  desk.style.setProperty('--chat-inset',Math.floor(view.offsetTop)+'px');
+  desk.classList.toggle('shortChat',view.height<560)
+ }
+ window.visualViewport?.addEventListener('resize',fitChat);
+ window.visualViewport?.addEventListener('scroll',fitChat);fitChat();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chatSync()});
  button.addEventListener('mousedown',e=>e.preventDefault());
  button.onclick=()=>{
   if(!current())return refresh();
@@ -5057,7 +5921,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
    if(old===target){output.focus();output.select();showStatus('请使用系统的复制功能。')}
   }
  };
- window.YhhAssistant={refresh,dispose};refresh()
+ window.YhhAssistant={refresh,dispose,reset(){clearChat();reset();desk.close();owner=project=session=grant=null;button.hidden=true},sync:chatSync};refresh()
 })();
 
 ;
@@ -5914,6 +6778,52 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  ACTIONS.media=()=>openMedia()
 })();
 
+;
+// The document owns its toolbar. Account and library commands stay accessible in the lobby too.
+;(()=>{
+ const extra=document.createElement('button');
+ extra.id='compactMenu';extra.type='button';extra.title='更多操作';extra.setAttribute('aria-label',extra.title);
+ extra.innerHTML=icon('more',21);$('.head').append(extra);
+ extra.addEventListener('click',()=>{
+  const l=window.yhhSession?.();
+  const items=[];
+  const command=(selector,id,label)=>{
+   const b=document.querySelector(selector);
+   if(b&&!b.hidden&&!b.disabled)items.push([id,label,()=>b.click()])
+  };
+  if(l){
+   items.push(['library','我的空间',()=>window.openSpace('own')],['folder','查看他人公开作品',()=>window.openSpace('public')],['trash','回收站',()=>window.openSpace('trash')]);
+   items.push(null)
+  }
+  if(!app.classList.contains('webLobby')){
+   command('[data-do=find]','search','查找与替换');
+   command('#referencesButton','link','关联索引');
+   command('[data-do=history]','history','版本记录');
+   command('[data-do=media]','audio','素材');
+   command('[data-do=font]','swatch','整篇格式');
+   command('[data-do=focus]','focus','专注模式');
+   command('[data-do=settings]','settings','写作设置');
+   command('[data-do=export]','export','导出')
+  }
+  items.push(null,['people',l?'服务器连接':'连接服务器',()=>window.directPanel()],['swatch','关于',aboutDialog]);
+  popup(extra,items,'right')
+ });
+ const title=$('#projectTitle');
+ function updateTitle(){
+  const b=title.closest('button');
+  b.title=title.textContent||'作品菜单';b.setAttribute('aria-label',b.title+' · 作品菜单')
+ }
+ new MutationObserver(updateTitle).observe(title,{childList:true,characterData:true,subtree:true});updateTitle();
+ const viewport=window.visualViewport;
+ function fit(){
+  if(!viewport||viewport.scale!==1)return;
+  const root=document.documentElement;
+  root.style.setProperty('--usable-height',Math.floor(viewport.height)+'px');
+  root.style.setProperty('--viewport-offset',Math.max(0,Math.round(viewport.offsetTop))+'px')
+ }
+ viewport?.addEventListener('resize',fit);viewport?.addEventListener('scroll',fit);fit()
+})();
+
 }
 ;(()=>{
  'use strict';
@@ -5941,7 +6851,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   status('已忘记此设备。',true)
  };
  $('deviceRetry').onclick=()=>{if(!current&&!entered)resumeDevice()};
- const errors={
+ const errors={paused:'已暂时断开连接。可使用已记住的邀请重连。',
   occupied:'此邀请已在另一个网页打开。请先退出原网页，再试一次。',
   revoked:'授权已失效。请联系管理员获取新邀请。',
   denied:'邀请无效或已撤销，请核对后再试。',
@@ -5954,7 +6864,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  let current=null,entered=false,closing=false,sessionCard=null,grace=0;
  const setName=$('profileForm'),firstName=$('firstName'),apply=$('gateApply');
  function profile(show,feedback=''){
-  setName.hidden=!show;form.hidden=show;apply.hidden=show;
+  setName.hidden=!show;form.hidden=show;apply.hidden=$('gateKey').hidden=show;
   $('gateTitle').textContent=show?'设置用户名':'输入邀请码';
   document.querySelector('.inviteHint').hidden=show;$('privateNote').hidden=show;
   $('profileJoin').disabled=false;$('profileError').textContent=feedback;
@@ -5970,6 +6880,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  };
  firstName.oninput=()=>$('profileError').textContent='';
  $('profileCancel').onclick=()=>{end();busy(false);field.focus()};
+ $('gateKey').onclick=()=>{if(current||entered||closing)return;attempt++;window.openTemporaryKey('web',code=>{if(!current&&!entered&&!closing){field.value=code;form.requestSubmit()}})};
  apply.onclick=()=>{
   if(entered||current||closing)return;
   attempt++;
@@ -5981,7 +6892,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  const status=(s,note=false)=>{info.dataset.tone=note?'note':'error';info.textContent=s};
  function busy(on){
   remember.disabled=on;actions.hidden=on||!deviceAccess.id();
-  if(!on)profile(false);apply.disabled=on;field.disabled=submit.disabled=on;cancel.hidden=!on;
+  if(!on)profile(false);apply.disabled=$('gateKey').disabled=on;field.disabled=submit.disabled=on;cancel.hidden=!on;
   submit.textContent=on?'正在验证…':'验证并进入';
   form.setAttribute('aria-busy',String(on))
  }
@@ -6075,10 +6986,10 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   if(op==='close'){end();return}
   if(!c.ready)return;
   const msg={op,project:c.card.target||c.card.project};
-  if(op==='change')Object.assign(msg,{seq:m.seq,base:m.base,delta:m.delta});
+  if(op==='change')Object.assign(msg,{seq:m.seq,base:m.base,delta:m.delta,workEpoch:m.workEpoch||""});
   else if(op==='cursor')Object.assign(msg,{scene:m.scene,row:m.row,n:m.n,number:m.number});
   else if(op==='ai'||op==='aiCancel')Object.assign(msg,{job:m.job,task:m.task,context:m.context,selection:m.selection,instruction:m.instruction});
-    else if(op==='space')Object.assign(msg,{action:m.action,nickname:m.nickname,member:m.member,target:m.target,role:m.role,source:m.source,visibility:m.visibility,sample:m.sample,name:m.name,field:m.field,value:m.value,slot:m.slot});
+    else if(op==='space')Object.assign(msg,{action:m.action,nickname:m.nickname,member:m.member,target:m.target,role:m.role,source:m.source,visibility:m.visibility,sample:m.sample,name:m.name,field:m.field,value:m.value,slot:m.slot,token:m.token});
     else if(op!=='snapshot')return;
   c.link.message(msg)
  };
