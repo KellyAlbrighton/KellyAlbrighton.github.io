@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; media-src blob:; frame-src blob:; connect-src wss://broker.emqx.io:8084; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="version" content="Beta-1 11230c">
+<meta name="version" content="Beta 1.1 11231a">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>圆乎乎</title>
 <meta name="apple-mobile-web-app-title" content="圆乎乎">
@@ -898,6 +898,18 @@ body[data-locking] *{visibility:hidden!important}
 #mnFolder{padding:0;min-width:0;font-size:17px;font-weight:650;justify-content:flex-start;flex:1;gap:6px}
 #mnFolder small{font-size:12px;color:var(--muted);font-weight:400}
 #mnAdd{color:var(--rose);background:var(--soft)}
+#mnSelect{color:var(--rose);padding-inline:6px}
+#mnActions{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;white-space:nowrap}
+#mnActions[hidden],#mnActions [hidden],#mnSelect[hidden]{display:none!important}
+#mnActions label{display:flex;align-items:center;gap:4px;min-height:34px;cursor:pointer}
+#mnActions button{font-size:13px;padding:0 7px;min-height:34px}
+#mnPickCount{flex:1;min-width:0;color:var(--muted);text-align:center}
+#mnActions input,.mnPicking input{width:17px;height:17px;flex:none;accent-color:var(--btn);margin:0;cursor:pointer}
+#app .mnRow.mnPicking{padding-left:38px}
+.mnPicking input{position:absolute;left:11px;top:50%;transform:translateY(-50%)}
+.mnPicking:has(:checked){background:var(--soft);border-color:var(--edge)}
+.mnPicking:focus-within{outline:2px solid var(--pink);outline-offset:-2px}
+.mnRemoveList{padding:0 0 0 1.5em;max-height:32vh;overflow:auto;color:var(--text);overflow-wrap:anywhere;line-height:1.8}
 .mnSearch{display:flex;align-items:center;gap:8px;background:var(--desk);border:1px solid transparent;padding:0 11px;border-radius:11px;color:var(--muted);margin:10px 0}
 .mnSearch:focus-within{background:var(--paper);border-color:var(--pink)}
 #mnQuery{width:100%;min-width:0;background:none;color:var(--ink);font:inherit;font-size:13px;border:none;outline:none;padding:0;height:35px}
@@ -1145,6 +1157,50 @@ body[data-locking] *{visibility:hidden!important}
 
 @media(min-width:701px) and (max-width:1199px){#app .head:has(#memberIdentity[hidden]) #referencesButton{display:inline-flex}}
 @media(max-width:700px){#app #toolbar [data-do=media] span{display:none}#app #toolbar [data-do=media]{display:flex;min-width:33px}}
+
+.yb{display:flex;flex-direction:column;gap:14px;color:var(--text);font-size:14px;min-width:0}
+.yb-head,.yb-top,.yb-actions,.yb-summary,.yb-row,.yb label,.yb-tabs{display:flex;align-items:center;gap:10px;min-width:0}
+.yb-head,.yb-actions,.yb-top{flex-wrap:wrap}
+.yb-head{justify-content:space-between;font-size:13px;color:var(--muted)}
+.yb-tabs{gap:3px;max-width:100%;flex-wrap:wrap;padding:3px;background:var(--desk);border-radius:10px}
+.yb-tabs button{white-space:nowrap;font-size:13px;border-radius:7px;padding:7px 11px;color:var(--muted)}
+.yb-tabs [aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 4px #532d4015;color:var(--rose);font-weight:600}
+#dialog .yb-hint,.yb-footnote{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.yb-warn:empty{display:none}
+.yb-warn,.yb-fail small{color:var(--rose)}
+.yb-warn button{margin-left:8px}
+.yb label{cursor:pointer}
+.yb input[type=checkbox]{appearance:auto;width:17px;height:17px;margin:0;accent-color:var(--rose);flex:none}
+.yb-top{padding:0 13px;min-height:32px}
+.yb-top span{margin-right:auto;color:var(--muted);font-size:13px}
+.yb select{font:inherit;background:var(--paper);color:var(--text);min-width:76px;width:auto;margin:0;padding:5px 8px;border:1px solid var(--line);border-radius:8px}
+.yb-list{max-height:min(42vh,390px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.yb-row,.yb-summary{padding:10px 12px;border-bottom:1px solid var(--line2);min-height:54px}
+.yb-row:last-child,.yb-summary:last-child{border-bottom:0}
+.yb-row:has(input:checked){background:var(--soft)}
+.yb-row label{flex:1;min-height:36px}
+.yb-row span{min-width:0}
+.yb-row b,.yb-row small,.yb-summary b,.yb-summary small{display:block;overflow-wrap:anywhere;line-height:1.45}
+.yb-row small,.yb-summary small{font-size:12px;margin-top:2px}
+.yb-row small,.yb-summary:not(.yb-fail) small{color:var(--muted)}
+.yb-summary{justify-content:space-between}.yb-summary small{text-align:right;max-width:53%}
+.yb-empty{padding:18px;text-align:center;color:var(--muted)}
+.yb-actions{justify-content:flex-end}
+.yb-actions .yb-danger{padding:8px 12px;border-radius:8px;color:var(--rose)}
+.yb-actions .yb-danger:hover{background:var(--soft)}
+.yb button:disabled{opacity:.48;cursor:not-allowed}
+#ybMeter{width:100%;accent-color:var(--rose)}
+#ybProgress{overflow-wrap:anywhere}
+#ybBrowse{align-self:flex-start}
+#spaceList .spaceSection:has(#spaceUpload){flex-wrap:wrap;gap:8px}
+#spaceList .spaceSection .spaceActions{flex-wrap:wrap}
+@media(max-width:590px){
+ .yb-tabs button{padding:7px 8px;font-size:12px}.yb{font-size:13px;gap:11px}.yb-top{padding:0 6px;gap:6px}.yb-top,.yb-actions{font-size:12px}
+ .yb-top label{gap:6px}.yb select{font-size:14px;min-width:60px}
+ .yb-row{padding:9px 7px}.yb-actions{gap:6px}.yb-actions button{padding:9px 10px;font-size:13px}
+ .yb-actions .gap{display:none}.yb-actions .yb-danger{margin-right:auto}.yb-list{max-height:36dvh}
+ #webLanding .spaceActions{flex-wrap:wrap}
+}
 </style><style id="printStyle"></style></head>
 <body><section id="entryGate" aria-labelledby="gateTitle">
  <div class="welcomeCard">
@@ -2762,7 +2818,7 @@ function popup(anchor,items,align='left'){
  menu.hidden=false;position(menu,anchor.getBoundingClientRect?anchor.getBoundingClientRect():anchor,align)
 }
 function projectMenu(btn){
- popup(btn,[['plus','新建作品',()=>workDialog(null,true)],['people','协作状态',()=>window.directPanel()],['edit','作品信息',()=>projectDialog(P)],['backup','备份工程',()=>exportFile('json')],['history','版本记录',historyDialog],['focus','专注模式',toggleFocus],null,['chart','作品统计',stats],['keyboard','写作快捷键',help],['swatch','关于',aboutDialog],['exit','退出并锁定',()=>window.yhhSignOut()]])
+ popup(btn,[['plus','新建作品',()=>workDialog(null,true)],['import','上传至服务器',()=>window.yhhBatch.open('files')],['people','协作状态',()=>window.directPanel()],['edit','作品信息',()=>projectDialog(P)],['backup','备份工程',()=>exportFile('json')],['history','版本记录',historyDialog],['focus','专注模式',toggleFocus],null,['chart','作品统计',stats],['keyboard','写作快捷键',help],['swatch','关于',aboutDialog],['exit','退出并锁定',()=>window.yhhSignOut()]])
 }
 function sceneMenu(btn,s){
  if(P.kind==='memo')return Memo.menu(btn,s);
@@ -2814,6 +2870,9 @@ function projects(){
   const bar=form.querySelector('.spread'),trash=document.createElement('button');
   trash.type='button';trash.id='showLocalTrash';trash.className='secondary';trash.textContent='回收站';
   trash.onclick=()=>window.openLocalBin();bar.style.flexWrap='wrap';bar.append(trash);
+  const batch=document.createElement('button');
+  batch.type='button';batch.className='secondary';batch.id='batchLocal';batch.textContent='多选 · 上传至服务器';
+  batch.onclick=()=>window.yhhBatch.open('local');bar.append(batch);
   for(const button of form.querySelectorAll('[data-remove]')){
    button.title=db.projects[+button.dataset.remove].kind==='memo'?'删除整本随笔':'删除本机作品';
    button.setAttribute('aria-label',button.title)
@@ -2882,7 +2941,7 @@ function settings(){
  ${input('每日写作目标（字）','goal',prefs.goal,'','type="number" required min="1" max="99999"')}
  <label class="check"><input type="checkbox" name="smart" ${prefs.smart?'checked':''}>已知人物名补全，回车识别「人物：对白」</label>
  <label class="check"><input type="checkbox" name="pics" ${prefs.pics?'checked':''}>在场景列表显示插图</label>
- <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Beta-1 11230c</small></div>`,d=>{
+ <div class="flex spread"><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Beta 1.1 11231a</small></div>`,d=>{
   Object.assign(prefs,{theme:d.theme,goal:+d.goal,smart:!!d.smart,pics:!!d.pics});applyPrefs();counts();renderSide();schedule()
  },'保存设置')
 }
@@ -3233,7 +3292,7 @@ function updateModes(){
 function sampleDialog(){workDialog(null,true,true)}
 function localWorkSamples(){return []}
 function localSampleProject(){throw Error('请从服务器载入示例')}
-function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Beta-1 11230c · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
+function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Beta 1.1 11231a · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
 function parseWork(raw,name,kind,sample=false,names=[]){
  if(kind==='film'){const parsed=normalize(Formats.parse(raw,name,names));parsed.people=Array.from(new Set(parsed.scenes.flatMap(s=>s.blocks.filter(b=>b.type==='character'&&b.text.trim()).map(roleOf)))).map(name=>({id:uid(),name,note:''}));return parsed}
  const title=name.replace(/\.[^.]+$/,'').trim()||'未命名作品',p=makeProject(title);
@@ -3436,15 +3495,84 @@ const Memo=(()=>{
  const stamp=s=>{const d=new Date(+s.edited);return Number.isFinite(d.getTime())?d:null};
  const date=s=>stamp(s)?.toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})||'';
  let folder=null,tag='',manual=false,owner,timer;
+ // Selection belongs to the displayed notebook. Never act on hidden search results.
+ let picked=null;
+ const localNotebook=()=>DESKTOP&&!live&&db.projects.includes(P);
+ const pickable=()=>editable()&&!live?.switchTarget&&!live?.retired;
+ function markPicked(){
+  const boxes=Array.from(side.querySelectorAll('input[data-pick-note]')),all=$('#mnAll');
+  const n=picked.size;
+  all.checked=n>0&&n===boxes.length;all.indeterminate=n>0&&n<boxes.length;all.disabled=!boxes.length;
+  $('#mnAllLabel').textContent=(folder!==null||tag||$('#mnQuery').value.trim())?'全选结果':'全选';
+  $('#mnPickCount').textContent='已选 '+n+' 篇';
+  $('#mnUpload').disabled=$('#mnDelete').disabled=n===0;
+  for(const el of boxes)el.checked=picked.has(el.dataset.pickNote)
+ }
+ function togglePick(){
+  picked=picked||!pickable()?null:new Set();list()
+ }
+ function selectedNotes(){
+  return pickable()&&owner===P.id&&picked?P.scenes.filter(s=>picked.has(s.id)):[]
+ }
+ function uploadNotes(scenes){
+  if(!scenes.length||!localNotebook()||!pickable())return;
+  if(!window.yhhBatch?.notes)return toast('上传功能暂不可用，请重新打开客户端。');
+  // Project-wide notes, people, folders, unpublished text and history stay local.
+  const names=scenes.map(label),count=scenes.length;
+  const title=names[0].slice(0,80)+(count>1?' 等 '+count+' 篇':'');
+  const project=normalize({...makeProject(title,P.author),kind:'memo',
+   memoFolders:JSON.stringify([...new Set(scenes.map(s=>s.folder).filter(Boolean))]),
+   scenes:scenes.map(({location,folder,marked,edited,memoPhotos,blocks})=>({
+    location,folder,marked,edited,memoPhotos,blocks:blocks.map(({type,text,rich,media})=>({type,text,rich,media}))
+   }))},false);
+  const submit=()=>{window.yhhBatch.notes(project,count);return false};
+  if(new Set(names).size===count)return submit();
+  const original=P;
+  ask('所选随笔中有同名篇目','同名篇目会分别保留在同一本随笔里。用标题关联的链接可能需要手动选择目标。',()=>{
+   if(original!==P||!localNotebook()||!pickable())return;
+   return submit()
+  },'继续')
+ }
+ function removePicked(){
+  const pages=selectedNotes();if(!pages.length)return;
+  const session=live,book=P.id,ids=new Set(pages.map(s=>s.id)),before=JSON.stringify(pages);
+  const scope=live?.direct?'服务器':'本机';
+  modal('删除所选 '+pages.length+' 篇随笔？','<p>从'+scope+'随笔本「'+esc(P.title)+'」中删除以下篇目。整本仍会保留，删除后可立即按 Ctrl + Z 撤销。</p>'+
+   '<ul class="mnRemoveList">'+pages.map(s=>'<li>'+esc(label(s))+(s.folder?' · '+esc(s.folder):'')+'</li>').join('')+'</ul>'+
+   (live?.direct?'<p class="danger">更改将同步给有权访问的成员。</p>':''),()=>{
+    const now=selectedNotes();
+    if(session!==live||book!==P.id||JSON.stringify(now)!==before||live?.noteComposing||live?.direct&&live.state!=='online'){
+     closeDialog();toast('内容、连接或权限已变化，请核对后重新选择。');return false
+    }
+    remember();
+    const i=P.scenes.indexOf(S);
+    P.scenes=P.scenes.filter(s=>!ids.has(s.id));
+    if(!P.scenes.length)P.scenes.push(newPart('memo'));
+    if(ids.has(S.id)){S=P.scenes[Math.min(i,P.scenes.length-1)];active=0}
+    picked=null;changedOnly();renderAll(true)
+   },'删除',440,'solidDanger')
+ }
  function filterBy(f,t='',q=''){folder=f;tag=t;$('#mnQuery').value=q;side.scrollTop=0;list()}
  function mode(kind){
   nav.hidden=kind!=='memo';
-  if(nav.hidden){owner=null;return}
+  if(nav.hidden){owner=null;picked=null;return}
   tab='scenes';
   if(owner===P.id)return;
-  owner=P.id;folder=null;tag='';manual=!!prefs.memoManual;
+  owner=P.id;folder=null;tag='';picked=null;manual=!!prefs.memoManual;
   nav.innerHTML=`<div class="mnBar"><button id="mnFolder" title="切换或管理文件夹"></button><button id="mnSort" title="随笔排序">${icon('list')}</button><button id="mnAdd" data-do="addScene" title="新建随笔　Ctrl + Enter">${icon('addNote',21)}</button></div>
-   <label class="mnSearch">${icon('search',16)}<input id="mnQuery" type="search" aria-label="搜索随笔" placeholder="搜索标题、正文或标签"></label><div id="mnTags"></div>`;
+   <label class="mnSearch">${icon('search',16)}<input id="mnQuery" type="search" aria-label="搜索随笔" placeholder="搜索标题、正文或标签"></label><div id="mnTags"></div>
+   <div id="mnActions" hidden><label><input type="checkbox" id="mnAll"><span id="mnAllLabel">全选</span></label><span id="mnPickCount" aria-live="polite"></span>
+    <button id="mnUpload" class="tinted" title="上传至服务器" hidden>上传</button><button id="mnDelete" class="danger">删除</button></div>`;
+  $('#mnSort').insertAdjacentHTML('beforebegin','<button id="mnSelect" title="多选随笔" aria-pressed="false">多选</button>');
+  $('#mnSelect').onclick=togglePick;
+  $('#mnAll').onchange=e=>{
+   if(!picked)return;
+   picked.clear();
+   if(e.target.checked)for(const el of side.querySelectorAll('input[data-pick-note]'))picked.add(el.dataset.pickNote);
+   markPicked()
+  };
+  $('#mnUpload').onclick=()=>uploadNotes(selectedNotes());
+  $('#mnDelete').onclick=removePicked;
   $('#mnQuery').oninput=()=>{side.scrollTop=0;list()};
   $('#mnFolder').onclick=e=>{
    const item=(v,n)=>[v===folder?'check':'folder',n,()=>filterBy(v),v===folder?'tinted':''];
@@ -3460,7 +3588,12 @@ const Memo=(()=>{
   const available=P.scenes.filter(s=>folder===null||(s.folder||'')===folder);
   const rows=available.filter(s=>(!q||[s.location,...s.blocks.map(b=>b.text)].join('\n').toLowerCase().includes(q))&&(!tag||(tag==='待办'?s.blocks.some(b=>b.type==='task'):tags(s).includes(tag))));
   $('#mnFolder').innerHTML=`<span class="cut">${esc(folder===null?'全部随笔':folder||'未分类')}</span><small>${rows.length}</small>${icon('down',14)}`;
-  $('#mnAdd').hidden=!!live?.readOnly;
+  if(live?.readOnly)picked=null;
+  $('#mnSelect').hidden=!!live?.readOnly;$('#mnSelect').textContent=picked?'取消':'多选';
+  $('#mnSelect').setAttribute('aria-pressed',String(!!picked));
+  $('#mnAdd').hidden=!!live?.readOnly||!!picked;
+  $('#mnActions').hidden=!picked;$('#mnUpload').hidden=!localNotebook();
+  if(picked)picked=new Set(rows.filter(s=>picked.has(s.id)).map(s=>s.id));
   const strip=$('#mnTags'),scroll=strip.scrollLeft;
   strip.innerHTML=[...new Set(['','待办',...available.flatMap(tags),tag])].map(t=>`<button class="${t===tag?'tinted':''}" data-tag="${esc(t)}">${t==='待办'?icon('task',13):''}${esc(t||'全部')}</button>`).join('');
   strip.scrollLeft=scroll;
@@ -3471,14 +3604,23 @@ const Memo=(()=>{
    const t=stamp(s),ago=t?(today-day(t))/86400000:Infinity,g=s.marked?'置顶':manual?'随笔':ago<=0?'今天':ago===1?'昨天':ago<7?'过去七天':'更早',head=prev===g?'':`<div class="mnGroup">${g==='置顶'?icon('pin',13):''}${g}</div>`;
    prev=g;
    const todo=tasks(s),body=lines(s),preview=body.slice(s.location.trim()?0:1,3).join('　')||(!s.location.trim()&&body[0].length>38?body[0].slice(38):'暂无正文');
-   return `${head}<div class="scene mnRow ${s===S?'current':''}" aria-current="${s===S}" role="button" tabindex="0" draggable="${manual&&editable()}" data-scene="${esc(s.id)}"><b class="cut">${esc(label(s))}</b>
-    <span class="mnPreview cut">${esc(preview.slice(0,150))}</span><small>${esc(date(s))}${s.folder?`<span class="cut">${icon('folder',12)} ${esc(s.folder)}</span>`:''}${todo.length?`<span>${icon('task',13)} ${todo.filter(b=>b.type==='checked').length}/${todo.length}</span>`:''}${s.memoPhotos?icon('image',14):''}</small>
+   const bodyHtml=`<b class="cut">${esc(label(s))}</b>
+    <span class="mnPreview cut">${esc(preview.slice(0,150))}</span><small>${esc(date(s))}${s.folder?`<span class="cut">${icon('folder',12)} ${esc(s.folder)}</span>`:''}${todo.length?`<span>${icon('task',13)} ${todo.filter(b=>b.type==='checked').length}/${todo.length}</span>`:''}${s.memoPhotos?icon('image',14):''}</small>`;
+   if(picked)return `${head}<label class="scene mnRow mnPicking"><input type="checkbox" data-pick-note="${esc(s.id)}" aria-label="选择 ${esc(label(s))}">${bodyHtml}</label>`;
+   return `${head}<div class="scene mnRow ${s===S?'current':''}" aria-current="${s===S}" role="button" tabindex="0" draggable="${manual&&editable()}" data-scene="${esc(s.id)}">${bodyHtml}
     <button class="options" data-do="sceneMenu" title="随笔选项">${icon('more',17)}</button></div>`
   }).join('')||'<p class="emptyTip">这里还没有匹配的随笔</p><button class="addScene" id="mnReset">查看全部随笔</button>';
+  if(picked)markPicked();
   if($('#mnReset'))$('#mnReset').onclick=()=>filterBy(null);
   side.scrollTop=top;
   if(reveal)side.querySelector('.current')?.scrollIntoView({block:'nearest'})
  }
+ side.addEventListener('change',e=>{
+  if(!picked||!e.target.matches('[data-pick-note]'))return;
+  const id=e.target.dataset.pickNote;
+  if(e.target.checked)picked.add(id);else picked.delete(id);
+  markPicked()
+ });
  function manualSort(s,to,after){
   if(!manual||!editable())return;
   if(P.scenes[to].marked!==s.marked)return toast('请在同一组中拖动，也可以使用置顶功能');
@@ -3541,7 +3683,9 @@ const Memo=(()=>{
   },'删除')
  }
  function menuFor(btn,s){
-  popup(btn,[...editable()?[['pin',s.marked?'取消置顶':'置顶',()=>pin(s)],['edit','修改标题',()=>rename(s)],['folder','移至文件夹',()=>move(s)],['copy','复制一篇',()=>create(s)],null]:[],['export','导出本篇',()=>exportOptions(s)],...editable()?[null,['trash','删除本篇',()=>remove(s),'danger']]:[]],'right')
+  popup(btn,[...editable()?[['pin',s.marked?'取消置顶':'置顶',()=>pin(s)],['edit','修改标题',()=>rename(s)],['folder','移至文件夹',()=>move(s)],['copy','复制一篇',()=>create(s)],null]:[],
+   ...localNotebook()&&editable()?[['export','上传至服务器',()=>{if(P.scenes.includes(s))uploadNotes([s])}]]:[],
+   ['export','导出本篇',()=>exportOptions(s)],...editable()?[null,['trash','删除本篇',()=>remove(s),'danger']]:[]],'right')
  }
  function rememberPlace(){places.set(S.id,{pos:selectionInfo(),scroll:scroller.scrollTop})}
  function resume(focus){
@@ -4284,6 +4428,10 @@ function removeLocalWork(p){
  ask(notebook?'删除整本随笔？':'删除本机作品？',
   '「'+p.title+'」'+(notebook?'中的全部 '+p.scenes.length+' 篇随笔':'及其本机版本')+'将移入本机回收站，保留 7 天。不影响服务器或已单独存入资料库的副本。',()=>{
   if(!notLive()||!db.projects.includes(p))return;
+  moveLocalToBin(p);if(!failSave)toast('已移入本机回收站，7 天内可恢复。')
+ },'删除')
+}
+function moveLocalToBin(p){
   if(p===P&&lastChange)checkpoint();
   const id=p.id,now=Date.now();
   db.localBin=[{project:p,deletedAt:now,expiresAt:now+YHH_BIN_TTL,versions:db.versions[id],modified:db.modified[id],active:db.active[id],link:db.shelfLinks?.[id]},...localBin()];
@@ -4294,8 +4442,7 @@ function removeLocalWork(p){
    if(!db.projects.length){const q=makeProject('我的随笔');q.kind='memo';q.blankTitle='1';q.scenes=[newPart('memo')];db.projects.push(q)}
    lastChange=0;switchTo(db.projects[0],null,false)
   }
-  schedule();flush();if(!failSave)toast('已移入本机回收站，7 天内可恢复。')
- },'删除')
+  schedule();flush();
 }
 function restoreLocalWork(id){
  const list=localBin(),x=list.find(item=>item.project.id===id);
@@ -4310,6 +4457,7 @@ function restoreLocalWork(id){
  schedule();flush();if(!failSave)toast('已恢复到本机作品。')
 }
 function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
+ window.yhhBatch?.connect(session,request);
  const shortcut=document.createElement('button');
  shortcut.id='spaceOpen';shortcut.type='button';shortcut.hidden=true;
  $('#sideScroll').after(shortcut);
@@ -4437,8 +4585,12 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
     'id="space-'+key+'" data-space-tab="'+key+'" aria-pressed="'+(current===key)+'"','')).join('')+'</div>'+
    '<div class="spaceSection"><small>'+summary[current]+'</small><div class="spaceActions">'+
     (!web&&l.lobby&&current==='own'?btn('spaceLocal','本机作品'):'')+
+    (current==='own'&&m.canCreate?btn('spaceUpload','上传至服务器'):'')+
+    (current==='own'&&!m.readOnlyAll&&groups.own.some(b=>b.canDelete)?btn('spaceMulti','多选'):'')+
     (m.canCreate&&current==='own'?btn('spaceCreate','＋ 新建作品','','primary'):'')+'</div></div>'+
    '<div id="spaceRows">'+list+'</div></div>',null,'',680);
+  if($('#spaceUpload'))$('#spaceUpload').onclick=()=>window.yhhBatch.open(web?'files':'local');
+  if($('#spaceMulti'))$('#spaceMulti').onclick=()=>window.yhhBatch.open('server');
   if($('#spaceAdmin'))$('#spaceAdmin').onclick=admin;
   if($('#spaceCloseBook'))$('#spaceCloseBook').onclick=()=>switchTo(l,lobbyId);
   if($('#spaceLocal'))$('#spaceLocal').onclick=()=>local();
@@ -4549,6 +4701,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   const text=m.publicText;delete m.publicText;
   l.directory=m;l.nickname=m.nickname||'';if(l.nickname)l.name=l.nickname;
   l.canCreate=!!m.canCreate;l.serverAdmin=!!m.serverAdmin;l.canPublic=!!m.canPublic;l.samples=m.samples||l.samples;paint();
+  if(window.yhhBatch?.receive(l,m)){l.paint();return}
   if(m.invite&&!m.error){showAdminInvitation(m.invite,admin);return}
   if(dialog.open&&lastRead&&($('#publicReading')||$('#spaceList'))){
    const b=m.books.find(x=>x.id===lastRead&&publicBook(x));
@@ -4622,6 +4775,291 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
 }
 
 ;
+// One sequential queue per editor. The server creates fresh IDs, and echoes
+// the per-upload target in its normal space reply. No server upgrade required.
+;(()=>{
+ let session=()=>null, request=()=>false, pending=null, running=false, view=null;
+ const labels={local:'本机作品',shelf:'本机资料库',files:'工程文件',server:'服务器作品',notes:'选定随笔'};
+ const online=l=>!!(l?.spaces&&l.ready&&l.state==='online'&&!l.switchTarget&&!l.retired);
+ const account=l=>l?.nickname||l?.name||'当前成员';
+ const origin=l=>[l?.ticket,l?.session,l?.grant,l?.pin].join('/');
+ const receiver=l=>online(l)?account(l)+' · '+(l.pin?'服务器 '+l.pin.slice(-8):'当前服务器'):'尚未连接服务器';
+ const button=(id,name,cls='secondary',extra='')=>'<button type="button" class="'+cls+'" id="'+id+'" '+extra+'>'+name+'</button>';
+ const formatDate=n=>+n?when(+n):'';
+ const serverBook=(l,id)=>l?.directory?.books?.find(b=>b.id===id&&b.owner&&b.canDelete);
+ const isHere=v=>view===v&&dialog.open&&v.form?.isConnected;
+ const targetStatus=x=>x==='public'?'公开':'私人';
+ const choices=(value)=>options([['private','私人'],['public','公开']],value);
+ const failure=(reason,uncertain=false)=>Object.assign(new Error(reason),{uncertain});
+ const lastResponses=new Set();
+ function exchange(v,action,args){
+  const l=session(),target=args.target;
+  if(!online(l)||l!==v.l||v.identity!==origin(l))throw Error('连接或身份变化，请重新打开。');
+  if(pending)throw Error('请等待上一次操作完成。');
+  return new Promise((resolve,reject)=>{
+   let deadline=Date.now()+45000;
+   function end(e,m){
+    if(pending?.end!==end)return;
+    clearInterval(timer);pending=null;
+    if(e?.uncertain&&action==='create'){
+     lastResponses.add(target);
+     if(lastResponses.size>80)lastResponses.delete(lastResponses.values().next().value)
+    }
+    if(e)reject(e);else resolve(m)
+   }
+   const timer=setInterval(()=>{
+    if(!online(l)||l!==session()||origin(l)!==v.identity||Date.now()>deadline)
+     end(failure('未收到确认。请先到「我的空间」核对，避免重复提交。',true))
+   },350);
+   pending={l,action,target,end};
+   try{if(!request(action,args))end(Error('请求未发送，请重新连接。'))}
+   catch{end(failure('连接中断，请到「我的空间」核对结果。',true))}
+  })
+ }
+ function receive(l,m){
+  if(m.action==='create'&&m.target&&lastResponses.delete(m.target))return true;
+  const a=pending;
+  if(!a||a.l!==l||a.action!==m.action)return false;
+  if(m.target!==a.target&&(!m.error||m.target))return false;
+  if(m.error)a.end(Error(m.error));
+  else if(a.action==='create'&&(!m.created||!m.books.some(b=>b.id===m.created&&b.owner)))
+   a.end(failure('保存未确认，请在「我的空间」核对。',true));
+  else if(a.action==='delete'&&m.books.some(b=>b.id===a.target))
+   a.end(failure('移除未确认，请检查回收站。',true));
+  else a.end(null,m);
+  return true
+ }
+ function row(project,extra={}){
+  const unit=project.kind==='memo'?' 篇':project.kind==='novel'?' 章':' 场';
+  return {id:project.id,project,title:project.title||'未命名作品',kind:genre(project),
+   desc:kindName(project)+' · '+project.scenes.length+unit,vis:'private',...extra}
+ }
+ function localRows(){
+  const drafts=new Set(Object.values(db.directDrafts||{}).map(d=>d?.id).filter(Boolean));
+  return db.projects.filter(p=>!drafts.has(p.id)&&!(live&&p===P)).map(p=>row(p,{stamp:formatDate(db.modified[p.id])}))
+ }
+ function open(source='local',preselect,notes,count){
+  if(running)return toast('请等待当前批次完成。');
+  if(!DESKTOP&&source!=='server')source='files';
+  const l=session();
+  if(!DESKTOP&&!online(l))return toast('请先连接服务器。');
+  if(source==='server'&&(!online(l)||!l.directory))return toast('请先打开「我的空间」。');
+  const v=view={source,l,identity:origin(l),rows:[],vis:'private',count,rev:0,allowPublic:online(l)&&l.canPublic,
+   server:source==='server',hasUpload:source!=='server',deletable:['local','shelf','server'].includes(source)};
+  if(source==='local')v.rows=localRows();
+  if(source==='server')v.rows=l.directory.books.filter(b=>b.owner&&b.canDelete).map(b=>({
+   id:b.id,title:b.title,kind:b.kind||'film',desc:(literature[b.kind]||'作品')+' · '+({shared:'协作项目',public:'公开作品'}[b.visibility]||'私人作品'),
+   stamp:b.saved?.slice(0,16)||'',rev:b.rev,visibility:b.visibility,locked:b.id===l.wireId?'请先关闭当前作品':''
+  }));
+  if(source==='notes')v.rows=[row(notes,{selected:true})];
+  if(preselect)for(const r of v.rows)r.selected=preselect===r.id;
+  v.loading=source==='shelf';
+  render(v);
+  if(v.loading)loadShelf(v)
+ }
+ async function loadShelf(v){
+  try{
+   const list=await window.yhhShelf.list();
+   v.rows=list.map(b=>({id:b.id,title:b.title||'未命名作品',rev:b.rev,kind:b.kind,
+    desc:(literature[b.kind]||'归档')+' · v'+b.rev,stamp:formatDate(b.updated),vis:'private'}))
+  }catch(e){v.error=e.message||'暂时无法读取资料库，请先启动新版资料库。'}
+  if(isHere(v)){v.loading=false;render(v)}
+ }
+ async function readFiles(v,files){
+  if(!files.length||!isHere(v))return;
+  const load=++v.rev;v.loading=true;v.error='';v.rows=[];render(v);
+  for(const file of files){
+   if(!isHere(v)||load!==v.rev)return;
+   try{
+    if(!/\.(json|yhh)$/i.test(file.name))throw Error('请选择 .json 或 .yhh 工程');
+    if(file.size>12*1024*1024)throw Error('文件超过 12 MB');
+    const data=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+    if(data.projects||data.format&&data.format!=='yhh-1')throw Error('请选择单部作品的工程备份');
+    const project=normalize(data.project||data);
+    v.rows.push(row(project,{stamp:file.name,selected:true}))
+   }catch(e){v.rows.push({title:file.name,desc:'读取失败',locked:e instanceof SyntaxError?'文件格式有误':e.message})}
+  }
+  if(isHere(v)){v.loading=false;v.vis='private';render(v)}
+ }
+ const selected=v=>v.rows.filter(r=>r.selected&&!r.locked);
+ function render(v){
+  const {source,l,server,hasUpload,allowPublic}=v;
+  const tabs=DESKTOP&&!server&&source!=='notes'?'<div class="yb-tabs" role="group" aria-label="选择来源">'+['local','shelf','files'].map(k=>
+   '<button type="button" data-yb-source="'+k+'" aria-pressed="'+(source===k)+'">'+labels[k]+'</button>').join('')+'</div>':'';
+  const hint=server?'仅管理自己名下的服务器作品。删除后，其他成员将无法继续访问。':
+   source==='notes'?'已选 '+v.count+' 篇，合成一本独立随笔上传。原本及未选篇目留在本机。':
+   source==='files'?'选择小窝工程备份（.json / .yhh），支持多选。原文件保留。':
+   source==='shelf'?'上传库中的归档版本。若刚修改了正文，请改选「本机作品」。':
+   '每部作品在服务器另存一份，保留本机原稿。同名作品不会被覆盖。';
+  const rows=v.rows.map((r,i)=>'<div class="yb-row">'+
+   '<label><input type="checkbox" class="yb-check" data-i="'+i+'" '+(r.locked?'disabled':r.selected?'checked':'')+'>'+
+   '<span><b>'+esc(r.title)+'</b><small>'+esc([r.desc,r.stamp,r.locked].filter(Boolean).join(' · '))+'</small></span></label>'+
+   (allowPublic&&hasUpload&&!r.locked?'<select class="yb-vis" aria-label="'+esc(r.title)+'的可见范围" data-i="'+i+'">'+choices(r.vis)+'</select>':'')+'</div>').join('');
+  const empty=source==='files'?'尚未选择工程文件。':'当前没有可选的作品。';
+  const can=online(l)&&l.canCreate&&!l.readOnlyAll;
+  const off=online(l)?'当前成员没有新建作品权限。':'请先连接服务器，再上传作品。';
+  const vbox=allowPublic&&hasUpload?'<label class="yb-bulk">统一设置<select id="ybVisibility">'+choices(v.vis)+'<option value="mixed" disabled>分别设置</option></select></label>':hasUpload?'<small>仅私人</small>':'';
+  v.form=modal(server?'多选服务器作品':'上传至服务器','<section class="yb" id="ybPanel">'+
+   '<div class="yb-head"><span>'+esc(receiver(l))+'</span>'+tabs+'</div><p class="yb-hint">'+hint+'</p>'+
+   (source==='files'?'<input type="file" hidden multiple accept=".json,.yhh" id="ybFile">'+button('ybBrowse','选择工程文件'):'')+
+   (hasUpload&&!can?'<div class="yb-warn">'+off+(!l?button('ybConnect','连接服务器'):'')+'</div>':'')+
+   '<div class="yb-top"><label><input type="checkbox" id="ybAll">全选</label><span id="ybCount"></span>'+vbox+'</div>'+
+   '<div class="yb-list">'+(rows||'<p class="yb-empty">'+esc(v.loading?'正在读取…':v.error||empty)+'</p>')+'</div>'+
+   (hasUpload?'<small class="yb-footnote">整本随笔包含全部篇目。音频和 PDF 只保留关联。公开后本站成员可阅读。</small>':'')+
+   '<div class="yb-warn" id="ybError" role="alert"></div><div class="yb-actions">'+
+   (v.deletable?button('ybDelete','删除所选','yb-danger'):'')+'<span class="gap"></span>'+
+   button('ybCancel','取消')+(hasUpload?button('ybUpload','上传所选','primary'):'')+'</div></section>',null,'',666);
+  const f=v.form,q=s=>f.querySelector(s), all=q('#ybAll');
+  function update(){
+   const choices=v.rows.filter(x=>!x.locked),n=selected(v).length,len=choices.length,def=new Set(choices.map(x=>x.vis));
+   all.indeterminate=n>0&&n<len;all.checked=n===len&&!!n;all.disabled=!len||v.loading;
+   q('#ybCount').textContent='已选 '+n+' / '+len;
+   if(q('#ybVisibility'))q('#ybVisibility').value=def.size>1?'mixed':choices[0]?.vis||v.vis;
+   if(q('#ybDelete'))q('#ybDelete').disabled=!n||v.loading;
+   if(q('#ybUpload')){
+    q('#ybUpload').disabled=!can||!len||v.loading;
+    q('#ybUpload').textContent=n?'上传所选（'+n+'）':'全部上传（'+len+'）'
+   }
+  }
+  all.onchange=()=>{for(const x of f.querySelectorAll('.yb-check:enabled')){x.checked=all.checked;v.rows[x.dataset.i].selected=x.checked}update()};
+  f.onchange=e=>{
+   const el=e.target,r=v.rows[el.dataset.i];
+   if(el.id==='ybFile')return readFiles(v,Array.from(el.files));
+   if(el.classList.contains('yb-check'))r.selected=el.checked;
+   if(el.classList.contains('yb-vis')){r.vis=el.value;r.selected=true;q('.yb-check[data-i="'+el.dataset.i+'"]').checked=true}
+   if(el.id==='ybVisibility'){
+    v.vis=el.value;
+    for(const s of f.querySelectorAll('.yb-vis')){s.value=el.value;v.rows[s.dataset.i].vis=el.value}
+   }
+   update()
+  };
+  f.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.ybSource)return open(b.dataset.ybSource);
+   if(b.id==='ybBrowse')q('#ybFile').click();
+   if(b.id==='ybConnect')window.directPanel();
+   if(b.id==='ybCancel')closeDialog();
+   if(b.id==='ybUpload'||b.id==='ybDelete'){
+    let rows=selected(v);const remove=b.id==='ybDelete',allMode=!remove&&!rows.length;
+    if(allMode)rows=v.rows.filter(r=>!r.locked);
+    if(!rows.length)return;
+    if(!remove&&(!online(session())||v.identity!==origin(session())))return q('#ybError').textContent='连接已变化，请重新打开上传窗口。';
+    review(v,rows,remove,allMode)
+   }
+  };
+  update()
+ }
+ function review(v,rows,remove,allMode){
+  if(!isHere(v)||running)return;
+  const count=rows.filter(r=>r.vis==='public').length;
+  if(!remove&&!count&&!allMode)return apply(v,rows,false);
+  const label=remove?'删除 '+rows.length+' 部作品？':(allMode?'全部上传':'确认上传')+' · '+rows.length+' 部';
+  const warning=remove?'从「'+labels[v.source]+'」移入回收站，保留 7 天。'+
+   (v.server?'已公开或协作的作品将停止共享。':'不影响服务器或其他位置的副本。'):
+   '上传至 '+receiver(v.l)+'。私人 '+(rows.length-count)+' 部，公开 '+count+' 部。'+
+   (count?'本站所有成员都能阅读公开作品，包括整本随笔中的全部篇目。':'原稿保留，不会覆盖同名作品。');
+  const body='<section class="yb"><p class="yb-hint">'+esc(warning)+'</p><div class="yb-list">'+
+   rows.map(r=>'<div class="yb-summary"><b>'+esc(r.title)+'</b><small>'+esc(remove?r.desc:targetStatus(r.vis))+'</small></div>').join('')+
+   '</div><div class="yb-actions">'+button('ybBack',v.jobs?'返回结果':'返回选择')+'<span class="gap"></span>'+button('ybConfirm',remove?'确认删除':'确认上传',remove?'primary solidDanger':'primary')+'</div></section>';
+  v.form=modal(label,body,null,'',560);
+  $('#ybBack').onclick=()=>v.jobs?results(v):render(v);
+  $('#ybConfirm').onclick=()=>apply(v,rows,remove)
+ }
+ function progress(v){
+  v.form=modal(v.remove?'移入回收站':'正在上传','<section class="yb"><p class="yb-hint" id="ybProgress" role="status"></p><progress id="ybMeter" max="'+v.jobs.length+'" value="0"></progress><div class="yb-actions">'+button('ybStop','完成当前项后停止')+'</div></section>',null,'',480);
+  const stop=()=>{v.stop=true;if(isHere(v)){$('#ybStop').disabled=true;$('#ybStop').textContent='正在等待当前项…'}};
+  v.form.querySelector('[data-dismiss]').onclick=stop;
+  $('#ybStop').onclick=stop;
+ }
+ function verify(v,job){
+  const l=session();
+  if(!online(l)||l!==v.l||v.identity!==origin(l))throw Error('身份或连接已变化。请重新打开。');
+  if(window.directPending?.()){l.push?.();throw Error('当前作品待同步，请等保存后重试。')}
+  if(l.readOnlyAll||l.directory?.readOnlyAll)throw Error('当前成员只读。');
+  if(v.remove){
+   const book=serverBook(l,job.id);
+   if(!book||job.id===l.wireId||book.rev!==job.rev||book.visibility!==job.visibility)throw Error('作品或权限已变化，请重新选择。')
+  }else if(!l.canCreate||job.vis==='public'&&!l.canPublic)throw Error('当前成员无此权限，请重新选择。')
+ }
+ async function execute(v,job){
+  if(v.remove){
+   if(v.source==='shelf')return window.yhhShelf.remove(job.id,job.rev);
+   if(v.source==='local'){
+    if(!db.projects.includes(job.project)||live&&job.project===P)throw Error('原稿已变化，请重新选择。');
+    moveLocalToBin(job.project);
+    if(failSave)throw failure('保存异常，请检查本机回收站。',true);
+    return
+   }
+   verify(v,job);
+   return exchange(v,'delete',{target:job.id})
+  }
+  verify(v,job);
+  const project=normalize(v.source==='shelf'?await window.yhhShelf.read(job.id,job.rev):job.project);
+  for(const s of project.scenes)for(const b of s.blocks)if(b.media){
+   const clean=window.yhhMediaRefs(b.media);
+   if(!Object.keys(clean).length)throw Error('素材关联格式无效，请先核对原稿。');
+   b.media=JSON.stringify(clean)
+  }
+  const source=JSON.stringify({format:'yhh-1',project});
+  const args={source,visibility:job.vis,role:'read',target:uid()};
+  if(new TextEncoder().encode(JSON.stringify(args)).length>8*1024*1024-4096)throw Error('单部工程过大，请缩减配图或拆分后再上传。');
+  if(!isHere(v))throw Error('已取消。');
+  verify(v,job);
+  const m=await exchange(v,'create',args);
+  job.created=m.created;
+  const saved=m.books.find(b=>b.id===m.created);
+  if(saved.visibility!==job.vis)throw failure('已创建，请核对可见范围。',true)
+ }
+ async function apply(v,rows,remove){
+  if(running||!isHere(v))return;
+  running=true;v.remove=remove;v.stop=false;v.jobs??=rows;
+  const cancel=e=>{if(isHere(v)){e.preventDefault();v.stop=true}};
+  dialog.addEventListener('cancel',cancel);
+  try{
+   progress(v);
+   for(const job of rows){
+    if(v.stop||!isHere(v))break;
+    if(job.ok||job.uncertain)continue;
+    $('#ybProgress').textContent=(rows.indexOf(job)+1)+' / '+rows.length+'　'+job.title;
+    try{await execute(v,job);job.ok=true;job.error=''}
+    catch(e){
+     job.uncertain=!!e.uncertain;job.error=e.message||'操作未完成';
+     if(job.uncertain||(!remove||v.server)&&(!online(v.l)||session()!==v.l))v.stop=true
+    }
+    if(isHere(v))$('#ybMeter').value=v.jobs.filter(r=>r.ok||r.error).length;
+   }
+  }finally{
+   dialog.removeEventListener('cancel',cancel);running=false;
+   if(isHere(v))results(v)
+  }
+ }
+ function results(v){
+  const jobs=v.jobs,n=jobs.filter(x=>x.ok).length,action=v.remove?'已移入回收站':'已上传';
+  const retry=jobs.filter(j=>!j.ok&&!j.uncertain);
+  const html=jobs.map(j=>'<div class="yb-summary '+(j.ok?'yb-ok':'yb-fail')+'"><b>'+esc(j.title)+'</b><small>'+esc(j.ok?v.remove?'已移入回收站':targetStatus(j.vis)+' · 已保存':j.error||'未执行')+'</small></div>').join('');
+  v.form=modal(action+' '+n+' / '+jobs.length+' 部','<section class="yb">'+
+   '<p class="yb-hint">'+(v.remove?'可在对应的回收站恢复，保留 7 天。':'原稿已保留。请到「我的空间」查看服务器副本。')+'</p>'+
+   '<div id="ybResults" class="yb-list" role="status">'+html+'</div><div class="yb-actions">'+
+   (retry.length?button('ybRetry',v.remove?'重新确认未完成项':'重试未完成项'):'')+'<span class="gap"></span>'+
+   (!v.remove&&n?button('ybSpace','我的空间'):'')+button('ybDone','完成','primary')+'</div></section>',null,'',580);
+  if($('#ybSpace'))$('#ybSpace').onclick=()=>window.openSpace('own');
+  if($('#ybRetry'))$('#ybRetry').onclick=()=>review(v,retry,v.remove,false);
+  $('#ybDone').onclick=()=>{
+   if(v.remove&&v.source==='shelf')return window.openShelf();
+   if(v.server)return window.openSpace('own');
+   closeDialog()
+  }
+ }
+ document.getElementById('dialog').addEventListener('close',()=>{
+  if(dialog.open||!view)return;
+  // Release parsed files, old member session & event handlers together.
+  if(view.form?.isConnected)view.form.remove();
+  view=null
+ });
+ window.yhhBatch={connect(get,send){session=get;request=send},receive,open,notes(project,count){open('notes',null,project,count)}}
+})();
+
+;
 // Both clients connect only to a server named by a private invitation. Local drafts
 // contain a grant identifier and Yjs history, never a bearer secret or an address.
 ;(()=>{
@@ -4639,10 +5077,11 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  if(web){
   const landing=document.createElement('section');landing.id='webLanding';
   landing.innerHTML='<img alt=""><h2>我的空间</h2><p>已连接服务器，可以打开作品或新建作品。</p><div class="spaceActions">'+
-   '<button class="primary" id="landingOpen">打开作品</button><button class="secondary" id="landingNew">新建作品</button>'+
+   '<button class="primary" id="landingOpen">打开作品</button><button class="secondary" id="landingNew">新建作品</button><button class="secondary" id="landingUpload">上传至服务器</button>'+
    '</div><div class="landingLinks"><button id="landingPublic">查看他人公开作品</button><button id="landingTrash">回收站</button></div><button id="landingQuit">退出并忘记此设备</button>';
   landing.querySelector('img').src=$('.brand img').src;
   $('main').append(landing);$('#landingOpen').onclick=()=>spaces.open();
+  $('#landingUpload').onclick=()=>window.yhhBatch.open('files');
   $('#landingNew').onclick=()=>workDialog(null,true);$('#landingQuit').onclick=()=>window.yhhSignOut();$('#landingPublic').onclick=()=>window.openSpace('public');$('#landingTrash').onclick=()=>window.openSpace('trash')
  }
  const identity=document.createElement('button');
@@ -4662,7 +5101,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
  function identityStatus(){
   const l=session(),enabled=l?.state==='online';
   apply.hidden=web||!!l||!!joining;if(!web)$('#offlineKey').hidden=apply.hidden;
-  if(web){$('#landingNew').hidden=!l?.canCreate;$('#newWork').hidden=!l?.canCreate}
+  if(web){$('#landingUpload').hidden=!l?.canCreate;$('#landingNew').hidden=!l?.canCreate;$('#newWork').hidden=!l?.canCreate}
   identity.hidden=!l;identity.disabled=!enabled;
   const title=l?.serverAdmin?'服务器管理员':l?.directory?.books?.some(b=>b.manage&&(!b.owner||b.visibility==='shared'))||l?.role==='admin'&&!l.owner?'项目管理员':'';
   identity.textContent=l?(l.nickname||l.name||'我的空间')+(title?' · '+title:''):'';
@@ -6406,6 +6845,7 @@ function spaceTools({send,roles,switchTo,panel,session,lobbyId,web}){
   }catch{}
   return media
  };
+ window.yhhMediaRefs=parse;
  function clock(s,exact=false){
   if(!Number.isFinite(s))return '—';
   const t=Math.max(0,Math.round(s*1000));
