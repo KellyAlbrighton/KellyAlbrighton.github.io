@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; manifest-src 'self'; media-src blob:; frame-src blob:; connect-src wss://broker.emqx.io:8084; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="version" content="Beta 1.2">
+<meta name="version" content="Beta 1.3">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>圆乎乎</title>
 <meta name="apple-mobile-web-app-title" content="圆乎乎">
@@ -1270,7 +1270,7 @@ body[data-locking] *{visibility:hidden!important}
    <input id="dcInvite" placeholder="邀请码或邀请链接" type="password" maxlength="512" required autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="dcError">
    </div><div id="nestLogin" hidden><label class="gateLabel" for="nestId">用户名 ID</label><input id="nestId" placeholder="输入你的 ID" maxlength="48" autocomplete="username" spellcheck="false" autocapitalize="off">
 <small>首次使用将创建账号，ID 会作为初始昵称。</small><label class="gateLabel" for="nestSecret">密码 Password</label>
-<div class="nestPw"><input type="password" id="nestSecret" placeholder="8 至 128 个字符" autocomplete="current-password" maxlength="128"><button id="eye12" type="button" aria-label="显示密码" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash12" d="M3 3L21 21"/></svg></button></div></div><label class="rememberLine"><input type="checkbox" id="rememberDevice" checked autocomplete="off">记住此设备</label>
+<div class="nestPw"><input type="password" id="nestSecret" placeholder="6 至 32 个字符 " autocomplete="current-password"                ><button id="eye12" type="button" aria-label="显示密码" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash12" d="M3 3L21 21"/></svg></button></div></div><label class="rememberLine"><input type="checkbox" id="rememberDevice" checked autocomplete="off">记住此设备</label>
    <div id="rememberActions" hidden><button type="button" id="deviceRetry">使用已记住的邀请重连</button><button type="button" id="deviceForget">忘记此设备</button></div>
    <div id="dcError" role="status" aria-live="polite"></div>
    <button id="gateJoin" type="submit" disabled>验证并进入</button>
@@ -1671,7 +1671,7 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
   const n=[...text].length;
   return n<2||n>24?'用户名须为 2–24 个字符。':''
  }
- const notDelivered='登录超时，请确认服务器已启动并更新至 Beta 1.2。';
+ const notDelivered='登录超时，请确认服务器已启动并更新至 Beta 1.3。';
  // Retry a lost receipt or resume waiting in the same tab without creating
  // another approval row. Never put this temporary secret in Web Storage.
  const attempts=new Map();
@@ -1858,9 +1858,9 @@ const YHH_REQUEST_HOST={"pin":"32BEB3223BA13C6D68CCC790BF98B1F6E7CD1EAE4898697AB
    e.preventDefault();e.stopImmediatePropagation();if(pending||disposed)return;
    const name=id.value.trim(),issue=nameError(name);
    if(issue)return fail(issue);
-   if(pw.value.length<8||pw.value.length>128)return fail('密码长度为 8 至 128 个字符。');
+   if(pw.value.length<6||pw.value.length>32)return fail('密码长度为 6 至 32 个字符。');
    busy(true);
-   try{const proof=token(new Uint8Array(await digest('yhh/1/password/'+pw.value)));authenticate(name,proof)}
+   try{const proof=token(utf(pw.value));authenticate(name,proof)                                           }
    catch{fail('无法启动安全登录，请更新浏览器后重试。')}
   },true);
   return {dispose,reset:()=>show(false),isTest:()=>test}
@@ -3087,7 +3087,7 @@ function settings(){
  ${input('每日写作目标（字）','goal',prefs.goal,'','type="number" required min="1" max="99999"')}
  <label class="check"><input type="checkbox" name="smart" ${prefs.smart?'checked':''}>已知人物名补全，回车识别「人物：对白」</label>
  <label class="check"><input type="checkbox" name="pics" ${prefs.pics?'checked':''}>在场景列表显示插图</label>
- <div class="flex spread"><button id="settingsDelete" type="button" class="danger">删除账户</button><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Beta 1.2</small></div>`,d=>{
+ <div class="flex spread"><button id="settingsDelete" type="button" class="danger">删除账户</button><button type="button" data-do="help" class="secondary">${icon('keyboard')}快捷键</button><small>圆乎乎创作小窝　Beta 1.3</small></div>`,d=>{
   Object.assign(prefs,{theme:d.theme,goal:+d.goal,smart:!!d.smart,pics:!!d.pics});applyPrefs();counts();renderSide();schedule()
  },'保存设置')
  $('#settingsDelete').onclick=()=>window.yhhCloseAccount()
@@ -3440,7 +3440,7 @@ function sampleDialog(){workDialog(null,true,true)}
 function localWorkSamples(){return []}
 function localSampleProject(){throw Error('请从服务器载入示例')}
 function openManual(){const link=document.createElement('a');link.href=new URL('manual.pdf',location.href).href;link.target='_blank';link.rel='noopener noreferrer';document.body.appendChild(link);link.click();link.remove()}
-function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Beta 1.2 · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
+function aboutDialog(){modal('关于圆乎乎创作小窝','<p>Beta 1.3 · 网页协作</p><p>连接方式 · '+esc(window.yhhWorkContext().transport)+'</p><p>仅显示已授权的作品。记住设备后，重开会自动验证。退出并锁定会清除本机授权。离线写作请使用客户端。</p><p>小说与音乐剧示例 · wwwCATmore　版权归属 · 可可</p>',null,'',460)}
 function parseWork(raw,name,kind,sample=false,names=[]){
  if(kind==='film'){const parsed=normalize(Formats.parse(raw,name,names));parsed.people=Array.from(new Set(parsed.scenes.flatMap(s=>s.blocks.filter(b=>b.type==='character'&&b.text.trim()).map(roleOf)))).map(name=>({id:uid(),name,note:''}));return parsed}
  const title=name.replace(/\.[^.]+$/,'').trim()||'未命名作品',p=makeProject(title);
